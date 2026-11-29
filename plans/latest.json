@@ -1,14 +1,14 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-30",
  "session": "asia",
  "runType": "pre-asia",
- "generatedAt": "2026-11-27T16:36:00-06:00",
+ "generatedAt": "2026-11-29T15:21:44-06:00",
  "schema": "sa-plan-2",
  "cleanest": "ES",
  "focus": {
   "sym": "ES",
   "verdict": "WAIT",
-  "window": "domingo 17:00 - 02:00 CT",
+  "window": "hoy 17:00 - 02:00 CT",
   "setup": {
    "es": "pullback EMA20/50 5m 7290.75-7295.75 antes de un retest del máximo de la semana",
    "en": "5m EMA20/50 pullback 7290.75-7295.75 before a retest of the week's high"
@@ -22,73 +22,69 @@
    "en": "1h close below 7254.50 (1h EMA50)"
   },
   "note": {
-   "es": "ES es el más limpio de los 5 (sin frameConflict) pero sin dato fresco de fin de semana no hay GO; no fuerces nada hasta que reabra el domingo",
-   "en": "ES is the cleanest of the 5 (no frame conflict) but without fresh weekend data there's no GO; don't force anything until Sunday's reopen"
+   "es": "ES es el más limpio de los 5 (sin frameConflict) y el gap de fin de semana de IG lo respalda (~+0.47% por proxy), pero sin dato fresco todavía no hay GO; no fuerces nada hasta que reabra en poco más de 1h",
+   "en": "ES is the cleanest of the 5 (no frame conflict) and IG's weekend gap backs it (~+0.47% by proxy), but without fresh data yet there's no GO; don't force anything until it reopens in just over 1h"
   }
  },
  "alarm": null,
  "dataHealth": {
   "snapshot": "OK",
-  "builtAtAgeMin": 51,
+  "builtAtAgeMin": 10,
   "stale": [],
   "missing": [],
   "notes": {
-   "es": "feed por símbolo congelado desde el cierre anticipado de Black Friday (~12:00-13:45 CT, NQ/ES/YM; ~13:45 CT GC/CL) hasta la reapertura del domingo 17:00 CT: no es una caída del cron, es el parón de fin de semana. Conviccion de los 5 instrumentos capada a 'baja' esta corrida por la regla dura de datos (sin feed fresco no hay GO). El calendario de noticias tampoco trae eventos nuevos para la semana que entra (puede no estar refrescado aún).",
-   "en": "per-symbol feed frozen since Black Friday's early close (~12:00-13:45 CT for NQ/ES/YM; ~13:45 CT for GC/CL) until Sunday's 17:00 CT reopen: this is not a cron outage, it's the weekend pause. All 5 instruments' conviction is capped at 'low' this run under the hard data rule (no fresh feed, no GO). The news calendar also carries no new events for the coming week yet (it may not have refreshed)."
+   "es": "feed por símbolo sigue congelado desde el cierre anticipado de Black Friday (~12:00-13:45 CT NQ/ES/YM, ~13:45 CT GC/CL); reabre hoy domingo a las 17:00 CT, en poco más de 1h. No es caída del cron (el parón de fin de semana es normal), por eso el snapshot va OK y no 'VIEJO': conviccion de los 5 sigue capada a 'baja' por la regla dura de datos (sin feed fresco no hay GO). Sin calificación nueva esta corrida: el viernes 27-nov ya se calificó en la pre-asia del propio viernes (reviews/2026-11-27.md) y no hay día nuevo cerrado entre medias (sábado sin sesión); emCalibration sigue con _lastDate 2026-11-27. Hipótesis H-2026-11-27-viernes-corto-rompe-fade-asia (evidenceN=1) se pone a prueba precisamente esta noche. weekendGap leído hoy por WebFetch en las páginas de IG de fin de semana para los 5 instrumentos (ES por proxy NQ/YM).",
+   "en": "per-symbol feed is still frozen from Black Friday's early close (~12:00-13:45 CT NQ/ES/YM, ~13:45 CT GC/CL); it reopens today, Sunday, at 17:00 CT, just over 1h away. This isn't a cron outage (the weekend pause is normal), hence snapshot stays OK rather than 'STALE': all 5 instruments' conviction remains capped at 'low' under the hard data rule (no fresh feed, no GO). No new grading this run: Friday Nov 27 was already graded by Friday's own pre-asia (reviews/2026-11-27.md) and no new day has closed in between (Saturday has no session); emCalibration still shows _lastDate 2026-11-27. Hypothesis H-2026-11-27-viernes-corto-rompe-fade-asia (evidenceN=1) gets tested tonight specifically. weekendGap was read today via WebFetch from IG's weekend market pages for all 5 instruments (ES by NQ/YM proxy)."
   }
  },
  "calendarContext": {
-  "tags": [],
+  "tags": [
+   "fin-de-mes",
+   "semana-nfp"
+  ],
   "note": {
-   "es": "sin FOMC/NFP/CPI para la reapertura del domingo; fin de mes cae el lunes 30-nov, fuera de esta sesión",
-   "en": "no FOMC/NFP/CPI for Sunday's reopen; month-end falls on Monday Nov 30, outside this session"
+   "es": "mañana lunes 30-nov es el último día hábil del mes (flujos de rebalanceo en la última hora de NY y en el fix de Londres 10:00 CT, fía menos de la dirección intradía); la semana que entra es semana de NFP (viernes 4-dic). Sin FOMC/NFP/CPI hoy ni mañana.",
+   "en": "tomorrow, Monday Nov 30, is the month's last business day (rebalancing flows in NY's last hour and at the London 10:00 CT fix, trust the intraday direction less); the coming week is NFP week (Friday Dec 4). No FOMC/NFP/CPI today or tomorrow."
   }
  },
  "newsRisk": {
-  "level": "NINGUNA",
+  "level": "MEDIA",
   "session": "asia",
-  "events": [],
+  "events": [
+   {
+    "title": "BOJ Gov Ueda Speaks",
+    "ct": "19:05",
+    "impact": "high",
+    "currency": "JPY",
+    "handsOff": "18:50-19:15"
+   }
+  ],
   "note": {
-   "es": "sin eventos de alto impacto cargados para la reapertura; revisar en la corrida del domingo cuando el calendario de la semana entre al feed",
-   "en": "no high-impact events loaded for the reopen; check again on Sunday's run once the coming week's calendar loads into the feed"
+   "es": "único evento dentro de la sesión: discurso del gobernador del BOJ (JPY, alto impacto) a las 19:05 CT. Al ser JPY y no USD, el riesgo de la sesión no pasa de MEDIA aunque sea 'alto impacto' (regla dura de la sección 3); afecta sobre todo cruces de yen y el carry trade, con algún contagio posible a risk-on/risk-off general. Manos fuera 18:50-19:15 CT. Sin eventos USD de alto/medio impacto para esta sesión; se revisa newsRisk de NY en la corrida de pre-ny (CAD GDP alto impacto a las 07:30 CT del lunes, tampoco USD).",
+   "en": "only event inside the session: the BOJ governor's speech (JPY, high impact) at 19:05 CT. Being JPY and not USD, the session's risk doesn't go above MEDIUM even though it's 'high impact' (hard rule from section 3); it mostly affects yen crosses and the carry trade, with some possible spillover into broad risk-on/risk-off. Hands-off 18:50-19:15 CT. No USD high/medium-impact events for this session; NY's newsRisk gets reviewed in the pre-ny run (Canadian GDP, high impact, 07:30 CT Monday, also not USD)."
   }
  },
  "macroContext": {
   "risk": "BAJO",
-  "drivers": [
-   {
-    "theme": "earnings",
-    "headline": "US stock futures rise across the board Friday; HP earnings beat expectations",
-    "source": "futuros/earnings",
-    "ageH": 10.1,
-    "affects": [
-     "NQ",
-     "ES",
-     "YM"
-    ],
-    "dir": "risk-on",
-    "note": {
-     "es": "futuros subieron en bloque el viernes, consistente con el día de ruptura de los 4 índices/metal",
-     "en": "futures rallied across the board Friday, consistent with the 4 indices/metal's breakout day"
-    }
-   }
-  ],
+  "drivers": [],
   "earnings": [],
   "crossAsset": {
    "tone": "risk-on",
    "notes": {
-    "es": "VIX 23.81, -11.16% en el día y rompiendo su mínimo previo, curva en contango: el miedo de la semana se desinfló de golpe. US10Y +1.82% (rendimientos subiendo, viento leve en contra de NQ/GC); BTC -1.23% sin confirmar del todo el risk-on.",
-    "en": "VIX 23.81, -11.16% on the day and breaking its prior low, curve in contango: the week's fear deflated all at once. US10Y +1.82% (yields rising, a mild headwind for NQ/GC); BTC -1.23%, not fully confirming the risk-on."
+    "es": "VIX/DXY/US10Y/ZN siguen en su lectura del cierre del viernes (no operan fin de semana): VIX 23.81 (-11.16% en el día, rompiendo mínimo previo, curva en contango) y US10Y +1.82% (rendimientos subiendo, viento leve en contra de NQ/GC) no tienen dato nuevo. BTC sí cotiza 24/7 y su lectura es de hoy: +1.17% (60012.99, sin romper extremos), apoyando débilmente que el tono risk-on del viernes se sostuvo el fin de semana.",
+    "en": "VIX/DXY/US10Y/ZN are still at Friday's close reading (no weekend trading): VIX 23.81 (-11.16% on the day, breaking its prior low, curve in contango) and US10Y +1.82% (yields rising, a mild headwind for NQ/GC) have no new data point. BTC does trade 24/7 and its reading is from today: +1.17% (60012.99, no extremes broken), weakly supporting that Friday's risk-on tone held over the weekend."
    }
   },
-  "flows": [],
+  "flows": [
+   "month-end"
+  ],
   "cot": {
    "GC": "largo cargado 40.7% OI (no extremo)",
    "CL": "crowded-short (percentil 7 en 3 años)"
   },
   "note": {
-   "es": "el colapso del VIX explica buena parte del rally de los 4; CL fue idiosincrático (squeeze de cortos, no macro) y lo devolvió todo sin catalizador",
-   "en": "the VIX collapse explains much of the 4-symbol rally; CL was idiosyncratic (a short squeeze, not macro) and gave it all back with no catalyst"
+   "es": "sin catalizadores nuevos fuera del gráfico desde el cierre del viernes; el rally de los 4 índices/metal y el round-trip de CL ya quedaron incorporados en la tesis y el prior del día anterior. Único evento real de la sesión: el discurso del BOJ a las 19:05 CT (ver newsRisk).",
+   "en": "no new off-chart catalysts since Friday's close; the 4-index/metal rally and CL's round trip are already folded into the thesis and the prior day's prior. The session's only real event: the BOJ speech at 19:05 CT (see newsRisk)."
   }
  },
  "instruments": {
@@ -127,11 +123,20 @@
      "en": "no gap"
     },
     "note": {
-     "es": "el día nuevo aún no abre (cierre del viernes, reapertura domingo 17:00 CT); el gap real se mide entonces",
-     "en": "the new day hasn't opened yet (Friday's close, Sunday 17:00 CT reopen); the real gap is measured then"
+     "es": "el día nuevo aún no abre; reabre hoy domingo a las 17:00 CT (en poco más de 1h), el gap real se mide entonces",
+     "en": "the new day hasn't opened yet; it reopens today, Sunday, at 17:00 CT (just over 1h from now), the real gap is measured then"
     }
    },
-   "weekendGap": null,
+   "weekendGap": {
+    "pct": 0.75,
+    "pts": 200.7,
+    "dir": "arriba",
+    "source": "IG Weekend US Tech 100",
+    "note": {
+     "es": "El mercado de fin de semana de IG marca ~+0.75% sobre el cierre del viernes: apoya el lado del giro alcista para la reapertura de hoy, pero es una lectura sintética (CFD con basis) de peso bajo, nunca gatillo de GO.",
+     "en": "IG's weekend market shows ~+0.75% above Friday's close: it supports the bullish turn's side for today's reopen, but it's a synthetic (basis CFD) read with low weight, never a GO trigger."
+    }
+   },
    "smt": {
     "state": "bajista",
     "note": {
@@ -149,8 +154,8 @@
    "whipsawRisk": {
     "score": 0.35,
     "note": {
-     "es": "estructura limpia, pero reapertura de fin de semana con gap desconocido: riesgo moderado, no bajo",
-     "en": "clean structure, but a weekend reopen with an unknown gap: moderate, not low, risk"
+     "es": "estructura limpia, pero reapertura de hoy, el gap ya se puede leer en IG: riesgo moderado, no bajo (el gap de IG de fin de semana apunta arriba, en línea con la estructura)",
+     "en": "clean structure, but today's reopen, the gap can already be read on IG: moderate, not low, risk (IG's weekend gap points up, in line with the structure)"
     },
     "tag": null
    },
@@ -163,20 +168,20 @@
     }
    },
    "counterCase": {
-    "es": "bajista pese al giro: NQ está 5.95 ATR estirado y el SMT es bajista (ES no confirmó del todo el último máximo); si el domingo abre con un hueco a la baja y pierde el cluster EMA20/50 26612-26658 con cierre 1h, el giro de hoy queda en duda y el rango vuelve a abrirse. Lo mantengo pero degrado: sin dato fresco de fin de semana, la convicción no puede subir aunque la estructura esté limpia.",
-    "en": "bearish despite the turn: NQ is 5.95 ATR stretched and the SMT is bearish (ES didn't fully confirm the last high); if Sunday opens with a downside gap and loses the EMA20/50 cluster 26612-26658 on a closing basis, today's turn comes back into question and the range reopens. I'm keeping it but downgrading: without fresh weekend data, conviction can't rise even though the structure looks clean."
+    "es": "bajista pese al giro: NQ está 5.95 ATR estirado y el SMT es bajista (ES no confirmó del todo el último máximo); si el domingo abre con un hueco a la baja y pierde el cluster EMA20/50 26612-26658 con cierre 1h, el giro de hoy queda en duda y el rango vuelve a abrirse. Lo mantengo pero degrado: sin dato fresco todavía (faltan ~1h40 para la reapertura de hoy), la convicción no puede subir aunque la estructura esté limpia.",
+    "en": "bearish despite the turn: NQ is 5.95 ATR stretched and the SMT is bearish (ES didn't fully confirm the last high); if Sunday opens with a downside gap and loses the EMA20/50 cluster 26612-26658 on a closing basis, today's turn comes back into question and the range reopens. I'm keeping it but downgrading: without fresh data yet (about 1h40 left until today's reopen), conviction can't rise even though the structure looks clean."
    },
    "verdict": {
     "signal": "WAIT",
     "mode": null,
     "reason": {
-     "es": "sin dato fresco (feed congelado desde el cierre anticipado de Black Friday hasta la reapertura del domingo 17:00 CT): la convicción no puede pasar de baja ni hay GO aunque la estructura sea A+ de continuación [regla dura de datos]",
-     "en": "no fresh data (feed frozen since Black Friday's early close until Sunday's 17:00 CT reopen): conviction can't go above low and there's no GO even though the structure reads as a continuation A+ [hard data rule]"
+     "es": "sin dato fresco todavía (feed congelado desde el cierre anticipado de Black Friday; reabre hoy a las 17:00 CT, en poco más de 1h): la convicción no puede pasar de baja ni hay GO aunque la estructura sea A+ de continuación [regla dura de datos]",
+     "en": "no fresh data yet (feed frozen since Black Friday's early close; reopens today at 17:00 CT, just over 1h away): conviction can't go above low and there's no GO even though the structure reads as a continuation A+ [hard data rule]"
     }
    },
    "context": {
-    "es": "NQ cerró el viernes de cierre anticipado (Black Friday) en 26756.25, 5.95 ATR estirado tras romper con autoridad el cluster PDH/loH 26344-26351 y el nivel 26400 que la tesis de la semana pedía para girar: el conflicto de marcos que llevaba toda la semana sin resolver (diario bajista vs 1h/4h alcistas) se cerró hoy a favor del lado largo. El rango del día (871.25pts, 85% del ATR) terminó en el tercio alto (dPos 0.87). VIX 23.81, -11.16% en el día y rompiendo su mínimo previo (curva en contango): el miedo de la semana se desinfló. Sin mercado hasta la reapertura del domingo 17:00 CT, esto es referencia para esa sesión, no un plan operable esta noche.",
-    "en": "NQ closed Black Friday's early session at 26756.25, 5.95 ATR stretched after authoritatively breaking the PDH/loH cluster 26344-26351 and the 26400 level the week's thesis needed to turn: the frame conflict that had gone unresolved all week (daily bearish vs 1h/4h bullish) closed today in favor of the long side. The day's range (871.25pts, 85% of ATR) finished in the top third (dPos 0.87). VIX 23.81, -11.16% on the day and breaking its prior low (curve in contango): the week's fear deflated. With no market until Sunday's 17:00 CT reopen, this is reference for that session, not a tradeable plan tonight."
+    "es": "NQ cerró el viernes de cierre anticipado (Black Friday) en 26756.25, 5.95 ATR estirado tras romper con autoridad el cluster PDH/loH 26344-26351 y el nivel 26400 que la tesis de la semana pedía para girar: el conflicto de marcos que llevaba toda la semana sin resolver (diario bajista vs 1h/4h alcistas) se cerró hoy a favor del lado largo. El rango del día (871.25pts, 85% del ATR) terminó en el tercio alto (dPos 0.87). VIX 23.81, -11.16% en el día y rompiendo su mínimo previo (curva en contango): el miedo de la semana se desinfló. Sin mercado hasta la reapertura de hoy a las 17:00 CT, esto es referencia para esa sesión, no un plan operable esta noche. El mercado de fin de semana de IG ya apunta ~+0.75% sobre ese cierre para la reapertura de hoy, en la misma línea del giro; peso bajo, no cambia la convicción.",
+    "en": "NQ closed Black Friday's early session at 26756.25, 5.95 ATR stretched after authoritatively breaking the PDH/loH cluster 26344-26351 and the 26400 level the week's thesis needed to turn: the frame conflict that had gone unresolved all week (daily bearish vs 1h/4h bullish) closed today in favor of the long side. The day's range (871.25pts, 85% of ATR) finished in the top third (dPos 0.87). VIX 23.81, -11.16% on the day and breaking its prior low (curve in contango): the week's fear deflated. With no market until today's 17:00 CT reopen, this is reference for that session, not a tradeable plan tonight. IG's weekend market already points ~+0.75% above that close for today's reopen, in line with the turn; low weight, it doesn't change conviction."
    },
    "scenarioA": {
     "text": {
@@ -219,30 +224,30 @@
     {
      "id": "NQ-1",
      "kind": "range",
-     "resolveAt": "reapertura domingo / cierre Asia",
+     "resolveAt": "reapertura 17:00 CT / cierre Asia",
      "text": {
-      "es": "una vez reabra el domingo, el rango de Asia cae entre 384.19 y 741.43 pts",
-      "en": "once Sunday reopens, Asia's range falls between 384.19 and 741.43 pts"
+      "es": "una vez reabra hoy a las 17:00 CT, el rango de Asia cae entre 422.61 y 815.57 pts (banda ya con la prima de fin de mes de mañana)",
+      "en": "once it reopens today at 17:00 CT, Asia's range falls between 422.61 and 815.57 pts (band already carrying tomorrow's month-end premium)"
      }
     },
     {
      "id": "NQ-2",
      "kind": "direction",
      "resolveAt": "cierre Asia (domingo/lunes)",
-     "prob": 0.55,
+     "prob": 0.58,
      "text": {
-      "es": "dirección neta de la próxima Asia LONG (sigue la estructura, no el fade default) salvo gap en contra al abrir",
-      "en": "next Asia's net direction LONG (follows structure, not the default fade) unless it gaps against it at the open"
+      "es": "dirección neta de la próxima Asia LONG (sigue la estructura, no el fade default) salvo gap en contra al abrir; el gap de fin de semana de IG ya apunta en esa misma dirección",
+      "en": "next Asia's net direction LONG (follows structure, not the default fade) unless it gaps against it at the open; IG's weekend gap already points the same way"
      }
     },
     {
      "id": "NQ-3",
      "kind": "level_first",
      "resolveAt": "cierre Asia",
-     "prob": 0.6,
+     "prob": 0.66,
      "text": {
-      "es": "se toca primero el cluster EMA20/50 26612-26658 que un nuevo máximo sobre 26937.25",
-      "en": "the EMA20/50 cluster 26612-26658 gets touched before a new high above 26937.25"
+      "es": "se toca primero el cluster EMA20/50 26612-26658 que un nuevo máximo sobre 26937.25 (la distancia al cluster EMA20/50 es un tercio de la que pide un máximo nuevo: llamada de convicción real)",
+      "en": "the EMA20/50 cluster 26612-26658 gets touched before a new high above 26937.25 (the distance to the EMA20/50 cluster is a third of what a fresh high needs: a real-conviction call)"
      }
     },
     {
@@ -258,7 +263,7 @@
     {
      "id": "NQ-5",
      "kind": "conditional",
-     "resolveAt": "apertura domingo 17:00 CT",
+     "resolveAt": "apertura 17:00 CT hoy",
      "text": {
       "es": "si el domingo abre con hueco a la baja y pierde 26612 con cierre 1h, el giro de hoy queda en duda y vuelve el intento bajista",
       "en": "if Sunday opens with a downside gap and loses 26612 on an hourly close, today's turn is called into question and the bearish attempt returns"
@@ -285,8 +290,8 @@
      "role": "tactical",
      "reach": {
       "distPts": 98.5,
-      "budgetPts": 534.73,
-      "ratio": 0.184,
+      "budgetPts": 588.2,
+      "ratio": 0.167,
       "class": "TACTICAL"
      },
      "fvg": [],
@@ -343,8 +348,8 @@
      "role": "tactical",
      "reach": {
       "distPts": 83.75,
-      "budgetPts": 534.73,
-      "ratio": 0.157,
+      "budgetPts": 588.2,
+      "ratio": 0.142,
       "class": "TACTICAL"
      },
      "fvg": [],
@@ -388,16 +393,16 @@
     26056.61
    ],
    "expectedMove": {
-    "low": 384.19,
-    "base": 534.73,
-    "high": 741.43,
-    "lowTk": 1537,
-    "baseTk": 2139,
-    "highTk": 2966,
-    "dayBudget": 1021.25,
+    "low": 422.61,
+    "base": 588.2,
+    "high": 815.57,
+    "lowTk": 1690,
+    "baseTk": 2353,
+    "highTk": 3262,
+    "dayBudget": 1123.38,
     "dayUsed": 0,
     "dayUsedPct": 0,
-    "dayRemaining": 1021.25,
+    "dayRemaining": 1123.38,
     "flag": "EXPANSIÓN",
     "mult": 2.38,
     "underCal": null
@@ -477,11 +482,20 @@
      "en": "no gap"
     },
     "note": {
-     "es": "el día nuevo aún no abre; el gap real se mide en la reapertura del domingo 17:00 CT",
-     "en": "the new day hasn't opened yet; the real gap is measured at Sunday's 17:00 CT reopen"
+     "es": "el día nuevo aún no abre; reabre hoy domingo a las 17:00 CT (en poco más de 1h), el gap real se mide entonces",
+     "en": "the new day hasn't opened yet; it reopens today, Sunday, at 17:00 CT (just over 1h from now), the real gap is measured then"
     }
    },
-   "weekendGap": null,
+   "weekendGap": {
+    "pct": 0.47,
+    "pts": 34.0,
+    "dir": "arriba",
+    "source": "proxy NQ/YM",
+    "note": {
+     "es": "ES no tiene mercado de fin de semana propio; por proxy del promedio NQ/YM el gap apunta ~+0.47% arriba, en la misma línea que el giro alcista, peso bajo.",
+     "en": "ES has no weekend market of its own; by the NQ/YM average proxy the gap points ~+0.47% up, in line with the bullish turn, low weight."
+    }
+   },
    "smt": {
     "state": "ninguna",
     "note": {
@@ -499,8 +513,8 @@
    "whipsawRisk": {
     "score": 0.35,
     "note": {
-     "es": "el más limpio de los 5 hoy, pero reapertura de fin de semana con gap desconocido",
-     "en": "the cleanest of the 5 today, but a weekend reopen with an unknown gap"
+     "es": "el más limpio de los 5 hoy, pero reapertura de hoy, el gap ya se puede leer en IG (el gap de IG por proxy apunta arriba, en línea con la estructura)",
+     "en": "the cleanest of the 5 today, but today's reopen, the gap can already be read on IG (IG's proxy gap points up, in line with the structure)"
     },
     "tag": null
    },
@@ -513,20 +527,20 @@
     }
    },
    "counterCase": {
-    "es": "bajista pese al giro: ES lleva 6.23 ATR estirado y es el día más indeciso de los últimos en términos de cuánto corrió sin pausa; si el domingo abre con hueco a la baja y pierde el cluster EMA20/50 7290.75-7295.75 con cierre 1h, el giro queda en duda. Lo mantengo pero degrado: sin dato fresco de fin de semana, la convicción no sube aunque ES sea el instrumento más limpio de los 5.",
-    "en": "bearish despite the turn: ES is 6.23 ATR stretched and the most indecisive in terms of how far it ran without a pause; if Sunday opens with a downside gap and loses the EMA20/50 cluster 7290.75-7295.75 on an hourly close, the turn comes into question. I'm keeping it but downgrading: without fresh weekend data, conviction doesn't rise even though ES is the cleanest of the 5."
+    "es": "bajista pese al giro: ES lleva 6.23 ATR estirado y es el día más indeciso de los últimos en términos de cuánto corrió sin pausa; si el domingo abre con hueco a la baja y pierde el cluster EMA20/50 7290.75-7295.75 con cierre 1h, el giro queda en duda. Lo mantengo pero degrado: sin dato fresco todavía (faltan ~1h40 para la reapertura de hoy), la convicción no sube aunque ES sea el instrumento más limpio de los 5.",
+    "en": "bearish despite the turn: ES is 6.23 ATR stretched and the most indecisive in terms of how far it ran without a pause; if Sunday opens with a downside gap and loses the EMA20/50 cluster 7290.75-7295.75 on an hourly close, the turn comes into question. I'm keeping it but downgrading: without fresh data yet (about 1h40 left until today's reopen), conviction doesn't rise even though ES is the cleanest of the 5."
    },
    "verdict": {
     "signal": "WAIT",
     "mode": null,
     "reason": {
-     "es": "sin dato fresco (feed congelado hasta la reapertura del domingo 17:00 CT): la convicción no pasa de baja ni hay GO, aunque ES cierre el más limpio de los 5 [regla dura de datos]",
-     "en": "no fresh data (feed frozen until Sunday's 17:00 CT reopen): conviction can't go above low and there's no GO, even though ES closes as the cleanest of the 5 [hard data rule]"
+     "es": "sin dato fresco todavía (feed congelado hasta la reapertura de hoy 17:00 CT, en poco más de 1h): la convicción no pasa de baja ni hay GO, aunque ES cierre el más limpio de los 5 [regla dura de datos]",
+     "en": "no fresh data yet (feed frozen until today's 17:00 CT reopen, just over 1h away): conviction can't go above low and there's no GO, even though ES closes as the cleanest of the 5 [hard data rule]"
     }
    },
    "context": {
-    "es": "ES cerró Black Friday (sesión acortada) en 7310.50, dejó de ser el indeciso de los 3 índices y rompió con autoridad su techo de 12 toques (ONH/ASH/TDO 7254.75-7261.5) y el nivel 7263 que la tesis pedía: el conflicto de marcos de toda la semana se cerró a favor del largo, sin fisuras al cierre (1h y 4h alineados). Rango del día 156pts (88% del ATR), cierre en el tercio alto (dPos 0.79), estiramiento 6.23 ATR. Sin mercado hasta el domingo 17:00 CT, referencia para esa sesión.",
-    "en": "ES closed Black Friday's shortened session at 7310.50, stopped being the most indecisive of the 3 indices and authoritatively broke its 12-touch ceiling (ONH/ASH/TDO 7254.75-7261.5) and the 7263 level the thesis needed: the week-long frame conflict closed in favor of the long side, with no cracks at the close (1h and 4h aligned). The day's range was 156pts (88% of ATR), closing in the top third (dPos 0.79), 6.23 ATR stretched. With no market until Sunday's 17:00 CT reopen, this is reference for that session."
+    "es": "ES cerró Black Friday (sesión acortada) en 7310.50, dejó de ser el indeciso de los 3 índices y rompió con autoridad su techo de 12 toques (ONH/ASH/TDO 7254.75-7261.5) y el nivel 7263 que la tesis pedía: el conflicto de marcos de toda la semana se cerró a favor del largo, sin fisuras al cierre (1h y 4h alineados). Rango del día 156pts (88% del ATR), cierre en el tercio alto (dPos 0.79), estiramiento 6.23 ATR. Sin mercado hasta el domingo 17:00 CT, referencia para esa sesión. Por proxy NQ/YM, el gap de fin de semana apunta ~+0.47% arriba para la reapertura; peso bajo, no cambia la convicción.",
+    "en": "ES closed Black Friday's shortened session at 7310.50, stopped being the most indecisive of the 3 indices and authoritatively broke its 12-touch ceiling (ONH/ASH/TDO 7254.75-7261.5) and the 7263 level the thesis needed: the week-long frame conflict closed in favor of the long side, with no cracks at the close (1h and 4h aligned). The day's range was 156pts (88% of ATR), closing in the top third (dPos 0.79), 6.23 ATR stretched. With no market until today's 17:00 CT reopen, this is reference for that session. By NQ/YM proxy, the weekend gap points ~+0.47% up for the reopen; low weight, it doesn't change conviction."
    },
    "scenarioA": {
     "text": {
@@ -569,30 +583,30 @@
     {
      "id": "ES-1",
      "kind": "range",
-     "resolveAt": "reapertura domingo / cierre Asia",
+     "resolveAt": "reapertura 17:00 CT / cierre Asia",
      "text": {
-      "es": "una vez reabra el domingo, el rango de Asia cae entre 59.49 y 105.38 pts",
-      "en": "once Sunday reopens, Asia's range falls between 59.49 and 105.38 pts"
+      "es": "una vez reabra hoy a las 17:00 CT, el rango de Asia cae entre 65.44 y 115.92 pts (banda ya con la prima de fin de mes de mañana)",
+      "en": "once it reopens today at 17:00 CT, Asia's range falls between 65.44 and 115.92 pts (band already carrying tomorrow's month-end premium)"
      }
     },
     {
      "id": "ES-2",
      "kind": "direction",
      "resolveAt": "cierre Asia (domingo/lunes)",
-     "prob": 0.55,
+     "prob": 0.57,
      "text": {
-      "es": "dirección neta de la próxima Asia LONG, salvo gap en contra al abrir",
-      "en": "next Asia's net direction LONG, unless it gaps against it at the open"
+      "es": "dirección neta de la próxima Asia LONG, salvo gap en contra al abrir; el gap de fin de semana de IG ya apunta en esa misma dirección",
+      "en": "next Asia's net direction LONG, unless it gaps against it at the open; IG's weekend gap already points the same way"
      }
     },
     {
      "id": "ES-3",
      "kind": "level_first",
      "resolveAt": "cierre Asia",
-     "prob": 0.6,
+     "prob": 0.66,
      "text": {
-      "es": "se toca primero el cluster EMA20/50 7290.75-7295.75 que un nuevo máximo sobre 7361.5",
-      "en": "the EMA20/50 cluster 7290.75-7295.75 gets touched before a new high above 7361.5"
+      "es": "se toca primero el cluster EMA20/50 7290.75-7295.75 que un nuevo máximo sobre 7361.5 (la distancia al cluster EMA20/50 es muchísimo menor que la que pide un máximo nuevo: llamada de convicción real)",
+      "en": "the EMA20/50 cluster 7290.75-7295.75 gets touched before a new high above 7361.5 (the distance to the EMA20/50 cluster is far shorter than what a fresh high needs: a real-conviction call)"
      }
     },
     {
@@ -608,7 +622,7 @@
     {
      "id": "ES-5",
      "kind": "conditional",
-     "resolveAt": "apertura domingo 17:00 CT",
+     "resolveAt": "apertura 17:00 CT hoy",
      "text": {
       "es": "si el domingo abre con hueco a la baja y pierde 7290.75 con cierre 1h, el giro de hoy queda en duda",
       "en": "if Sunday opens with a downside gap and loses 7290.75 on an hourly close, today's turn is called into question"
@@ -635,8 +649,8 @@
      "role": "tactical",
      "reach": {
       "distPts": 14.75,
-      "budgetPts": 78.55,
-      "ratio": 0.188,
+      "budgetPts": 86.4,
+      "ratio": 0.171,
       "class": "TACTICAL"
      },
      "fvg": [],
@@ -693,8 +707,8 @@
      "role": "tactical",
      "reach": {
       "distPts": 9.5,
-      "budgetPts": 78.55,
-      "ratio": 0.121,
+      "budgetPts": 86.4,
+      "ratio": 0.11,
       "class": "TACTICAL"
      },
      "fvg": [
@@ -752,16 +766,16 @@
     7193.17
    ],
    "expectedMove": {
-    "low": 59.49,
-    "base": 78.55,
-    "high": 105.38,
-    "lowTk": 238,
-    "baseTk": 314,
-    "highTk": 422,
-    "dayBudget": 176.75,
+    "low": 65.44,
+    "base": 86.4,
+    "high": 115.92,
+    "lowTk": 262,
+    "baseTk": 346,
+    "highTk": 464,
+    "dayBudget": 194.43,
     "dayUsed": 0,
     "dayUsedPct": 0,
-    "dayRemaining": 176.75,
+    "dayRemaining": 194.43,
     "flag": "EXPANSIÓN",
     "mult": 2.02,
     "underCal": null
@@ -841,11 +855,20 @@
      "en": "no gap"
     },
     "note": {
-     "es": "el día nuevo aún no abre; el gap real se mide en la reapertura del domingo 17:00 CT",
-     "en": "the new day hasn't opened yet; the real gap is measured at Sunday's 17:00 CT reopen"
+     "es": "el día nuevo aún no abre; reabre hoy domingo a las 17:00 CT (en poco más de 1h), el gap real se mide entonces",
+     "en": "the new day hasn't opened yet; it reopens today, Sunday, at 17:00 CT (just over 1h from now), the real gap is measured then"
     }
    },
-   "weekendGap": null,
+   "weekendGap": {
+    "pct": -0.41,
+    "pts": -15.1,
+    "dir": "abajo",
+    "source": "IG Weekend Gold",
+    "note": {
+     "es": "El fin de semana de IG marca ~-0.41% bajo el cierre del viernes: va en contra del rebote justo cuando el 4h todavía no confirma, resta un poco de convicción pero sigue siendo peso bajo.",
+     "en": "IG's weekend market shows ~-0.41% below Friday's close: it runs against the bounce right as the 4h still hasn't confirmed, trims a bit of conviction but remains low weight."
+    }
+   },
    "smt": {
     "state": "ninguna",
     "note": {
@@ -863,8 +886,8 @@
    "whipsawRisk": {
     "score": 0.55,
     "note": {
-     "es": "frameConflict abierto + estiramiento extremo (8.98 ATR) + reapertura de fin de semana: el más frágil de los 5 esta noche",
-     "en": "open frame conflict + extreme stretch (8.98 ATR) + weekend reopen: the most fragile of the 5 tonight"
+     "es": "frameConflict abierto + estiramiento extremo (8.98 ATR) + reapertura de fin de semana: el más frágil de los 5 esta noche (el gap de IG de fin de semana apunta ligeramente abajo, en contra; suma al riesgo)",
+     "en": "open frame conflict + extreme stretch (8.98 ATR) + weekend reopen: the most fragile of the 5 tonight (IG's weekend gap points slightly down, against it; adds to the risk)"
     },
     "tag": null
    },
@@ -884,13 +907,13 @@
     "signal": "WAIT",
     "mode": null,
     "reason": {
-     "es": "frameConflict abierto (4h sin confirmar) + sin dato fresco de fin de semana: conviccion no pasa de baja y no hay GO aunque el rechazo en 3712.8 sea real [regla dura de marcos + regla dura de datos]",
-     "en": "open frame conflict (4h unconfirmed) + no fresh weekend data: conviction can't go above low and there's no GO even though the rejection at 3712.8 is real [frame-conflict hard rule + data hard rule]"
+     "es": "frameConflict abierto (4h sin confirmar) + sin dato fresco todavía (faltan ~1h40 para la reapertura de hoy): conviccion no pasa de baja y no hay GO aunque el rechazo en 3712.8 sea real [regla dura de marcos + regla dura de datos]",
+     "en": "open frame conflict (4h unconfirmed) + no fresh data yet (about 1h40 left until today's reopen): conviction can't go above low and there's no GO even though the rejection at 3712.8 is real [frame-conflict hard rule + data hard rule]"
     }
    },
    "context": {
-    "es": "GC cerró Black Friday en 3681.1 tras marcar un máximo de ciclo nuevo (3712.8, 19% sobre su ATR diario) y rechazar con fuerza real hasta cerrar en el tercio alto (dPos 0.76). Es el único de los 5 con el 4h todavía sin confirmar el giro alcista del 25-nov (frameConflict abierto) y el más estirado (8.98 ATR). COT sigue con 40.7% del interés abierto en largos. Sin mercado hasta el domingo 17:00 CT, el rechazo de hoy en 3712.8 es la referencia táctica de esa sesión.",
-    "en": "GC closed Black Friday at 3681.1 after printing a new cycle high (3712.8, 19% over its daily ATR) and rejecting with real force to close in the top third (dPos 0.76). It's the only one of the 5 with the 4h still not confirming the Nov-25 bullish turn (open frame conflict) and the most stretched (8.98 ATR). COT still shows 40.7% of open interest long. With no market until Sunday's 17:00 CT reopen, today's rejection at 3712.8 is the tactical reference for that session."
+    "es": "GC cerró Black Friday en 3681.1 tras marcar un máximo de ciclo nuevo (3712.8, 19% sobre su ATR diario) y rechazar con fuerza real hasta cerrar en el tercio alto (dPos 0.76). Es el único de los 5 con el 4h todavía sin confirmar el giro alcista del 25-nov (frameConflict abierto) y el más estirado (8.98 ATR). COT sigue con 40.7% del interés abierto en largos. Sin mercado hasta el domingo 17:00 CT, el rechazo de hoy en 3712.8 es la referencia táctica de esa sesión. El mercado de fin de semana de IG apunta ~-0.41% bajo ese cierre, en contra del rebote justo cuando el 4h sigue sin confirmar; peso bajo, pero suma cautela.",
+    "en": "GC closed Black Friday at 3681.1 after printing a new cycle high (3712.8, 19% over its daily ATR) and rejecting with real force to close in the top third (dPos 0.76). It's the only one of the 5 with the 4h still not confirming the Nov-25 bullish turn (open frame conflict) and the most stretched (8.98 ATR). COT still shows 40.7% of open interest long. With no market until today's 17:00 CT reopen, today's rejection at 3712.8 is the tactical reference for that session. IG's weekend market points ~-0.41% below that close, against the bounce right as the 4h still hasn't confirmed; low weight, but it adds caution."
    },
    "scenarioA": {
     "text": {
@@ -934,20 +957,20 @@
      "id": "GC-2",
      "kind": "direction",
      "resolveAt": "cierre Asia (domingo/lunes)",
-     "prob": 0.55,
+     "prob": 0.52,
      "text": {
-      "es": "dirección neta de la próxima Asia LONG, pero con más riesgo de fallo que NQ/ES/YM por el 4h sin confirmar",
-      "en": "next Asia's net direction LONG, but with more fail risk than NQ/ES/YM given the unconfirmed 4h"
+      "es": "dirección neta de la próxima Asia LONG, pero con más riesgo de fallo que NQ/ES/YM por el 4h sin confirmar; el gap de fin de semana de IG apunta ligeramente en contra, por eso no sube más",
+      "en": "next Asia's net direction LONG, but with more fail risk than NQ/ES/YM given the unconfirmed 4h; IG's weekend gap points slightly against it, which is why this doesn't go higher"
      }
     },
     {
      "id": "GC-3",
      "kind": "level_first",
      "resolveAt": "cierre Asia",
-     "prob": 0.58,
+     "prob": 0.68,
      "text": {
-      "es": "se toca primero el cluster EMA20/50 3668.1-3670.3 que un nuevo máximo sobre 3712.8",
-      "en": "the EMA20/50 cluster 3668.1-3670.3 gets touched before a new high above 3712.8"
+      "es": "se toca primero el cluster EMA20/50 3668.1-3670.3 que un nuevo máximo sobre 3712.8 (el cluster EMA20/50 está a dos tercios de la distancia del máximo nuevo: llamada de convicción real)",
+      "en": "the EMA20/50 cluster 3668.1-3670.3 gets touched before a new high above 3712.8 (the EMA20/50 cluster sits at two-thirds the distance of the fresh high: a real-conviction call)"
      }
     },
     {
@@ -963,7 +986,7 @@
     {
      "id": "GC-5",
      "kind": "conditional",
-     "resolveAt": "apertura domingo 17:00 CT",
+     "resolveAt": "apertura 17:00 CT hoy",
      "text": {
       "es": "si el domingo abre y pierde 3668 con cierre 1h, la corrección se profundiza hacia 3612 (EMA50 1h/4h)",
       "en": "if Sunday opens and loses 3668 on an hourly close, the correction deepens toward 3612 (1h/4h EMA50)"
@@ -990,8 +1013,8 @@
      "role": "tactical",
      "reach": {
       "distPts": 10.8,
-      "budgetPts": 65.91,
-      "ratio": 0.164,
+      "budgetPts": 72.5,
+      "ratio": 0.149,
       "class": "TACTICAL"
      },
      "fvg": [],
@@ -1048,8 +1071,8 @@
      "role": "tactical",
      "reach": {
       "distPts": 15.9,
-      "budgetPts": 65.91,
-      "ratio": 0.241,
+      "budgetPts": 72.5,
+      "ratio": 0.219,
       "class": "TACTICAL"
      },
      "fvg": [],
@@ -1093,16 +1116,16 @@
     3557.29
    ],
    "expectedMove": {
-    "low": 52.08,
-    "base": 65.91,
-    "high": 83.43,
-    "lowTk": 521,
-    "baseTk": 659,
-    "highTk": 834,
-    "dayBudget": 112.2,
+    "low": 57.29,
+    "base": 72.5,
+    "high": 91.78,
+    "lowTk": 573,
+    "baseTk": 725,
+    "highTk": 918,
+    "dayBudget": 123.42,
     "dayUsed": 0,
     "dayUsedPct": 0,
-    "dayRemaining": 112.2,
+    "dayRemaining": 123.42,
     "flag": "EXPANSIÓN",
     "mult": 2.67,
     "underCal": null
@@ -1182,11 +1205,20 @@
      "en": "no gap"
     },
     "note": {
-     "es": "el día nuevo aún no abre; el gap real se mide en la reapertura del domingo 17:00 CT",
-     "en": "the new day hasn't opened yet; the real gap is measured at Sunday's 17:00 CT reopen"
+     "es": "el día nuevo aún no abre; reabre hoy domingo a las 17:00 CT (en poco más de 1h), el gap real se mide entonces",
+     "en": "the new day hasn't opened yet; it reopens today, Sunday, at 17:00 CT (just over 1h from now), the real gap is measured then"
     }
    },
-   "weekendGap": null,
+   "weekendGap": {
+    "pct": 0.18,
+    "pts": 91.5,
+    "dir": "arriba",
+    "source": "IG Weekend Wall Street",
+    "note": {
+     "es": "El fin de semana de IG marca ~+0.18% sobre el cierre del viernes: apoya débilmente el giro alcista, peso bajo.",
+     "en": "IG's weekend market shows ~+0.18% above Friday's close: weakly supports the bullish turn, low weight."
+    }
+   },
    "smt": {
     "state": "ninguna",
     "note": {
@@ -1204,8 +1236,8 @@
    "whipsawRisk": {
     "score": 0.4,
     "note": {
-     "es": "estructura resuelta, pero el régimen marcó chop justo al cierre (el más probado de los 5, 31 toques en el máximo) y hay reapertura de fin de semana con gap desconocido",
-     "en": "structure resolved, but the regime flagged chop right at the close (the most-tested of the 5, 31 touches at the high) and there's a weekend reopen with an unknown gap"
+     "es": "estructura resuelta, pero el régimen marcó chop justo al cierre (el más probado de los 5, 31 toques en el máximo) y hay reapertura de hoy, el gap ya se puede leer en IG (el gap de IG de fin de semana apunta arriba, apoyo débil)",
+     "en": "structure resolved, but the regime flagged chop right at the close (the most-tested of the 5, 31 touches at the high) and there's today's reopen, the gap can already be read on IG (IG's weekend gap points up, weak support)"
     },
     "tag": null
    },
@@ -1218,20 +1250,20 @@
     }
    },
    "counterCase": {
-    "es": "bajista pese al giro: YM es el de mayor conflicto histórico de marcos de los 3 índices y el régimen marcó chop justo en el máximo (31 toques, el nivel más probado de los 5 hoy); si NQ/ES no sostienen sus propios máximos el domingo, YM vuelve a ser el primer candidato a devolver el rally (R-YM-arrastre-sin-confirmar, 4/4 medido). Lo mantengo pero degrado: hoy SÍ confirmó acompañando al complejo, pero sin dato fresco de fin de semana no se puede subir la convicción.",
-    "en": "bearish despite the turn: YM has the strongest historical frame conflict of the 3 indices and the regime flagged chop right at the high (31 touches, the most-tested level of the 5 today); if NQ/ES don't hold their own highs on Sunday, YM is again the first candidate to give the rally back (R-YM-arrastre-sin-confirmar, measured 4/4). I'm keeping it but downgrading: today it DID confirm by joining the complex, but without fresh weekend data conviction can't rise."
+    "es": "bajista pese al giro: YM es el de mayor conflicto histórico de marcos de los 3 índices y el régimen marcó chop justo en el máximo (31 toques, el nivel más probado de los 5 hoy); si NQ/ES no sostienen sus propios máximos el domingo, YM vuelve a ser el primer candidato a devolver el rally (R-YM-arrastre-sin-confirmar, 4/4 medido). Lo mantengo pero degrado: hoy SÍ confirmó acompañando al complejo, pero sin dato fresco todavía (faltan ~1h40 para la reapertura de hoy) no se puede subir la convicción.",
+    "en": "bearish despite the turn: YM has the strongest historical frame conflict of the 3 indices and the regime flagged chop right at the high (31 touches, the most-tested level of the 5 today); if NQ/ES don't hold their own highs on Sunday, YM is again the first candidate to give the rally back (R-YM-arrastre-sin-confirmar, measured 4/4). I'm keeping it but downgrading: today it DID confirm by joining the complex, but without fresh data yet (about 1h40 left until today's reopen) conviction can't rise."
    },
    "verdict": {
     "signal": "WAIT",
     "mode": null,
     "reason": {
-     "es": "sin dato fresco de fin de semana: conviccion no pasa de baja ni hay GO, aunque el giro se confirmó con NQ/ES acompañando [regla dura de datos]",
-     "en": "no fresh weekend data: conviction can't go above low and there's no GO, even though the turn was confirmed with NQ/ES joining in [hard data rule]"
+     "es": "sin dato fresco todavía (faltan ~1h40 para la reapertura de hoy): conviccion no pasa de baja ni hay GO, aunque el giro se confirmó con NQ/ES acompañando [regla dura de datos]",
+     "en": "no fresh data yet (about 1h40 left until today's reopen): conviction can't go above low and there's no GO, even though the turn was confirmed with NQ/ES joining in [hard data rule]"
     }
    },
    "context": {
-    "es": "YM cerró Black Friday en 50835 tras un máximo de ciclo nuevo en 50979 (31 toques, el nivel más probado de los 5), confirmando por fin R-YM-arrastre-sin-confirmar del lado bueno: NQ/ES acompañaron con su propio máximo y el conflicto de marcos más fuerte de los 3 índices se resolvió hoy. Cierre en el tercio alto (dPos 0.81, 72% del ATR recorrido), aunque el régimen marcó chop justo al cierre. Sin mercado hasta el domingo 17:00 CT, el máximo de hoy es la referencia táctica de esa sesión.",
-    "en": "YM closed Black Friday at 50835 after a new cycle high at 50979 (31 touches, the most-tested level of the 5), finally confirming R-YM-arrastre-sin-confirmar on the good side: NQ/ES joined in with their own high and the strongest frame conflict of the 3 indices resolved today. It closed in the top third (dPos 0.81, 72% of ATR covered), though the regime flagged chop right at the close. With no market until Sunday's 17:00 CT reopen, today's high is the tactical reference for that session."
+    "es": "YM cerró Black Friday en 50835 tras un máximo de ciclo nuevo en 50979 (31 toques, el nivel más probado de los 5), confirmando por fin R-YM-arrastre-sin-confirmar del lado bueno: NQ/ES acompañaron con su propio máximo y el conflicto de marcos más fuerte de los 3 índices se resolvió hoy. Cierre en el tercio alto (dPos 0.81, 72% del ATR recorrido), aunque el régimen marcó chop justo al cierre. Sin mercado hasta el domingo 17:00 CT, el máximo de hoy es la referencia táctica de esa sesión. El mercado de fin de semana de IG apunta ~+0.18% sobre ese cierre, apoyo débil al giro; peso bajo.",
+    "en": "YM closed Black Friday at 50835 after a new cycle high at 50979 (31 touches, the most-tested level of the 5), finally confirming R-YM-arrastre-sin-confirmar on the good side: NQ/ES joined in with their own high and the strongest frame conflict of the 3 indices resolved today. It closed in the top third (dPos 0.81, 72% of ATR covered), though the regime flagged chop right at the close. With no market until today's 17:00 CT reopen, today's high is the tactical reference for that session. IG's weekend market points ~+0.18% above that close, weak support for the turn; low weight."
    },
    "scenarioA": {
     "text": {
@@ -1274,20 +1306,20 @@
     {
      "id": "YM-1",
      "kind": "range",
-     "resolveAt": "reapertura domingo / cierre Asia",
+     "resolveAt": "reapertura 17:00 CT / cierre Asia",
      "text": {
-      "es": "una vez reabra el domingo, el rango de Asia cae entre 289.0 y 471.0 pts",
-      "en": "once Sunday reopens, Asia's range falls between 289.0 and 471.0 pts"
+      "es": "una vez reabra hoy a las 17:00 CT, el rango de Asia cae entre 318.34 y 517.93 pts (banda ya con la prima de fin de mes de mañana)",
+      "en": "once it reopens today at 17:00 CT, Asia's range falls between 318.34 and 517.93 pts (band already carrying tomorrow's month-end premium)"
      }
     },
     {
      "id": "YM-3",
      "kind": "level_first",
      "resolveAt": "cierre Asia",
-     "prob": 0.58,
+     "prob": 0.65,
      "text": {
-      "es": "se toca primero el cluster EMA20/50 50762-50779 que un nuevo máximo sobre 50979",
-      "en": "the EMA20/50 cluster 50762-50779 gets touched before a new high above 50979"
+      "es": "se toca primero el cluster EMA20/50 50762-50779 que un nuevo máximo sobre 50979 (el cluster EMA20/50 está a menos de la mitad de la distancia que pide un máximo nuevo: llamada de convicción real)",
+      "en": "the EMA20/50 cluster 50762-50779 gets touched before a new high above 50979 (the EMA20/50 cluster is less than half the distance a fresh high needs: a real-conviction call)"
      }
     },
     {
@@ -1303,7 +1335,7 @@
     {
      "id": "YM-5",
      "kind": "conditional",
-     "resolveAt": "apertura domingo 17:00 CT",
+     "resolveAt": "apertura 17:00 CT hoy",
      "text": {
       "es": "si NQ/ES no sostienen sus propios máximos el domingo, YM pierde 50762 primero (R-YM-arrastre-sin-confirmar)",
       "en": "if NQ/ES don't hold their own highs on Sunday, YM loses 50762 first (R-YM-arrastre-sin-confirmar)"
@@ -1330,8 +1362,8 @@
      "role": "tactical",
      "reach": {
       "distPts": 56.0,
-      "budgetPts": 331.0,
-      "ratio": 0.169,
+      "budgetPts": 363.81,
+      "ratio": 0.154,
       "class": "TACTICAL"
      },
      "fvg": [],
@@ -1388,8 +1420,8 @@
      "role": "tactical",
      "reach": {
       "distPts": 125.0,
-      "budgetPts": 331.0,
-      "ratio": 0.378,
+      "budgetPts": 363.81,
+      "ratio": 0.344,
       "class": "TACTICAL"
      },
      "fvg": [],
@@ -1433,16 +1465,16 @@
     49985.07
    ],
    "expectedMove": {
-    "low": 289.0,
-    "base": 331.0,
-    "high": 471.0,
-    "lowTk": 289,
-    "baseTk": 331,
-    "highTk": 471,
-    "dayBudget": 1044.0,
+    "low": 318.34,
+    "base": 363.81,
+    "high": 517.93,
+    "lowTk": 318,
+    "baseTk": 364,
+    "highTk": 518,
+    "dayBudget": 1148.4,
     "dayUsed": 0,
     "dayUsedPct": 0,
-    "dayRemaining": 1044.0,
+    "dayRemaining": 1148.4,
     "flag": "EXPANSIÓN",
     "mult": 1.44,
     "underCal": null
@@ -1522,11 +1554,20 @@
      "en": "no gap"
     },
     "note": {
-     "es": "el día nuevo aún no abre; el gap real se mide en la reapertura del domingo 17:00 CT",
-     "en": "the new day hasn't opened yet; the real gap is measured at Sunday's 17:00 CT reopen"
+     "es": "el día nuevo aún no abre; reabre hoy domingo a las 17:00 CT (en poco más de 1h), el gap real se mide entonces",
+     "en": "the new day hasn't opened yet; it reopens today, Sunday, at 17:00 CT (just over 1h from now), the real gap is measured then"
     }
    },
-   "weekendGap": null,
+   "weekendGap": {
+    "pct": -0.25,
+    "pts": -0.21,
+    "dir": "abajo",
+    "source": "IG Weekend Oil - US Crude",
+    "note": {
+     "es": "El fin de semana de IG marca ~-0.25% bajo el cierre del viernes: coincide con la reversión bajista de hoy (sin señal de que el squeeze se reanude), peso bajo.",
+     "en": "IG's weekend market shows ~-0.25% below Friday's close: lines up with today's bearish reversal (no sign the squeeze is resuming), low weight."
+    }
+   },
    "smt": {
     "state": "ninguna",
     "note": {
@@ -1544,8 +1585,8 @@
    "whipsawRisk": {
     "score": 0.45,
     "note": {
-     "es": "round-trip completo sin catalizador en una sola sesión: el squeeze puede no estar muerto del todo, más la reapertura de fin de semana con gap desconocido",
-     "en": "a complete round trip with no catalyst in a single session: the squeeze may not be fully dead, plus a weekend reopen with an unknown gap"
+     "es": "round-trip completo sin catalizador en una sola sesión: el squeeze puede no estar muerto del todo, más la reapertura de hoy, el gap ya se puede leer en IG (el gap de IG de fin de semana apunta abajo, coherente con el corto nuevo)",
+     "en": "a complete round trip with no catalyst in a single session: the squeeze may not be fully dead, plus today's reopen, the gap can already be read on IG (IG's weekend gap points down, consistent with the fresh short)"
     },
     "tag": null
    },
@@ -1565,13 +1606,13 @@
     "signal": "WAIT",
     "mode": null,
     "reason": {
-     "es": "sin dato fresco de fin de semana: conviccion no pasa de baja ni hay GO, aunque la zona de continuacion bajista (PDH/VWAP roto, 84.27-84.48) sea A+ del metodo por tipo [regla dura de datos]",
-     "en": "no fresh weekend data: conviction can't go above low and there's no GO, even though the bearish continuation zone (broken PDH/VWAP, 84.27-84.48) is A+ of the method by type [hard data rule]"
+     "es": "sin dato fresco todavía (faltan ~1h40 para la reapertura de hoy): conviccion no pasa de baja ni hay GO, aunque la zona de continuacion bajista (PDH/VWAP roto, 84.27-84.48) sea A+ del metodo por tipo [regla dura de datos]",
+     "en": "no fresh data yet (about 1h40 left until today's reopen): conviction can't go above low and there's no GO, even though the bearish continuation zone (broken PDH/VWAP, 84.27-84.48) is A+ of the method by type [hard data rule]"
     }
    },
    "context": {
-    "es": "CL tuvo el día más complejo de los 5: el squeeze de cortos (COT crowded-short, percentil 7) llegó a 86.60 (+6.65% en 24h en su punto más alto) tal como anticipaba la tesis, pero NY lo devolvió TODO sin ningún EIA/API en curso, cerrando en 83.33 (tercio bajo, dPos 0.19), bajo su propio día de apertura, bajo el cierre de ayer y bajo el PDH/VWAP 84.27-84.48. El 1h y el 4h ya realinearon bajistas. Confirma otra vez R-CL-reversal-completo-sin-catalizador, ahora con la reversión completa que la regla llevaba semanas esperando. Sin mercado hasta el domingo 17:00 CT, el cluster PDH/VWAP roto es la referencia táctica de esa sesión.",
-    "en": "CL had the most complex day of the 5: the short squeeze (crowded-short COT, 7th percentile) reached 86.60 (+6.65% in 24h at its peak) exactly as the thesis anticipated, but NY gave it ALL back with no EIA/API in play, closing at 83.33 (bottom third, dPos 0.19), below its own open, below yesterday's close and below the broken PDH/VWAP 84.27-84.48. The 1h and 4h have now realigned bearish. It confirms R-CL-reversal-completo-sin-catalizador again, this time with the complete reversal the rule had been waiting weeks for. With no market until Sunday's 17:00 CT reopen, the broken PDH/VWAP cluster is the tactical reference for that session."
+    "es": "CL tuvo el día más complejo de los 5: el squeeze de cortos (COT crowded-short, percentil 7) llegó a 86.60 (+6.65% en 24h en su punto más alto) tal como anticipaba la tesis, pero NY lo devolvió TODO sin ningún EIA/API en curso, cerrando en 83.33 (tercio bajo, dPos 0.19), bajo su propio día de apertura, bajo el cierre de ayer y bajo el PDH/VWAP 84.27-84.48. El 1h y el 4h ya realinearon bajistas. Confirma otra vez R-CL-reversal-completo-sin-catalizador, ahora con la reversión completa que la regla llevaba semanas esperando. Sin mercado hasta el domingo 17:00 CT, el cluster PDH/VWAP roto es la referencia táctica de esa sesión. El mercado de fin de semana de IG apunta ~-0.25% bajo ese cierre, coherente con la reversión bajista de hoy; peso bajo.",
+    "en": "CL had the most complex day of the 5: the short squeeze (crowded-short COT, 7th percentile) reached 86.60 (+6.65% in 24h at its peak) exactly as the thesis anticipated, but NY gave it ALL back with no EIA/API in play, closing at 83.33 (bottom third, dPos 0.19), below its own open, below yesterday's close and below the broken PDH/VWAP 84.27-84.48. The 1h and 4h have now realigned bearish. It confirms R-CL-reversal-completo-sin-catalizador again, this time with the complete reversal the rule had been waiting weeks for. With no market until today's 17:00 CT reopen, the broken PDH/VWAP cluster is the tactical reference for that session. IG's weekend market points ~-0.25% below that close, consistent with today's bearish reversal; low weight."
    },
    "scenarioA": {
     "text": {
@@ -1614,30 +1655,30 @@
     {
      "id": "CL-1",
      "kind": "range",
-     "resolveAt": "reapertura domingo / cierre Asia",
+     "resolveAt": "reapertura 17:00 CT / cierre Asia",
      "text": {
-      "es": "una vez reabra el domingo, el rango de Asia cae entre 1.13 y 1.72 pts",
-      "en": "once Sunday reopens, Asia's range falls between 1.13 and 1.72 pts"
+      "es": "una vez reabra hoy a las 17:00 CT, el rango de Asia cae entre 1.24 y 1.89 pts (banda ya con la prima de fin de mes de mañana)",
+      "en": "once it reopens today at 17:00 CT, Asia's range falls between 1.24 and 1.89 pts (band already carrying tomorrow's month-end premium)"
      }
     },
     {
      "id": "CL-2",
      "kind": "direction",
      "resolveAt": "cierre Asia (domingo/lunes)",
-     "prob": 0.55,
+     "prob": 0.57,
      "text": {
-      "es": "dirección neta de la próxima Asia SHORT (sigue la reversión de hoy), salvo reclamo del cluster PDH/VWAP al abrir",
-      "en": "next Asia's net direction SHORT (follows today's reversal), unless the PDH/VWAP cluster gets reclaimed at the open"
+      "es": "dirección neta de la próxima Asia SHORT (sigue la reversión de hoy), salvo reclamo del cluster PDH/VWAP al abrir; el gap de fin de semana de IG apunta abajo, coherente con el corto nuevo",
+      "en": "next Asia's net direction SHORT (follows today's reversal), unless the PDH/VWAP cluster gets reclaimed at the open; IG's weekend gap points down, consistent with the fresh short"
      }
     },
     {
      "id": "CL-3",
      "kind": "level_first",
      "resolveAt": "cierre Asia",
-     "prob": 0.55,
+     "prob": 0.72,
      "text": {
-      "es": "se toca primero el EMA20/50 5m 83.04-83.23 que un reclamo sostenido sobre 84.48",
-      "en": "the 5m EMA20/50 83.04-83.23 gets touched before a sustained reclaim above 84.48"
+      "es": "se toca primero el EMA20/50 5m 83.04-83.23 que un reclamo sostenido sobre 84.48 (el precio ya roza el cluster EMA20/50; reclamar 84.48 exige revertir toda la mecha de hoy: llamada de convicción real)",
+      "en": "the 5m EMA20/50 83.04-83.23 gets touched before a sustained reclaim above 84.48 (price is already brushing the EMA20/50 cluster; reclaiming 84.48 means reversing all of today's wick: a real-conviction call)"
      }
     },
     {
@@ -1653,7 +1694,7 @@
     {
      "id": "CL-5",
      "kind": "conditional",
-     "resolveAt": "apertura domingo 17:00 CT",
+     "resolveAt": "apertura 17:00 CT hoy",
      "text": {
       "es": "si el domingo abre y reclama 84.48 con cierre 1h, el squeeze se reanuda hacia 85.48 y el giro de hoy queda como mecha",
       "en": "if Sunday opens and reclaims 84.48 on an hourly close, the squeeze resumes toward 85.48 and today's turn ends up being a wick"
@@ -1680,8 +1721,8 @@
      "role": "tactical",
      "reach": {
       "distPts": 0.94,
-      "budgetPts": 1.54,
-      "ratio": 0.612,
+      "budgetPts": 1.69,
+      "ratio": 0.556,
       "class": "STRETCHED"
      },
      "fvg": [
@@ -1765,8 +1806,8 @@
      "role": "tactical",
      "reach": {
       "distPts": 0.1,
-      "budgetPts": 1.54,
-      "ratio": 0.065,
+      "budgetPts": 1.69,
+      "ratio": 0.059,
       "class": "TACTICAL"
      },
      "fvg": [],
@@ -1810,16 +1851,16 @@
     83.44
    ],
    "expectedMove": {
-    "low": 1.13,
-    "base": 1.54,
-    "high": 1.72,
-    "lowTk": 113,
-    "baseTk": 154,
-    "highTk": 172,
-    "dayBudget": 3.98,
+    "low": 1.24,
+    "base": 1.69,
+    "high": 1.89,
+    "lowTk": 124,
+    "baseTk": 169,
+    "highTk": 189,
+    "dayBudget": 4.38,
     "dayUsed": 0,
     "dayUsedPct": 0,
-    "dayRemaining": 3.98,
+    "dayRemaining": 4.38,
     "flag": "EXPANSIÓN",
     "mult": 1.93,
     "underCal": null
@@ -1867,24 +1908,24 @@
  },
  "dayThesis": {
   "NQ": {
-   "es": "GIRA confirmada: rompió 26400 con autoridad y cerró 5.95 ATR estirado en el tercio alto. El fin de semana congela el dato; la referencia para el domingo es el máximo 26868.75 (fade táctico) y el cluster EMA20/50 26612-26658 (pullback de continuación). Invalida bajo 26414.75 (EMA50 1h).",
-   "en": "Confirmed turn: it broke 26400 with authority and closed 5.95 ATR stretched in the top third. The weekend freezes the data; Sunday's reference is the 26868.75 high (tactical fade) and the EMA20/50 cluster 26612-26658 (continuation pullback). Invalidated below 26414.75 (1h EMA50)."
+   "es": "GIRA confirmada: rompió 26400 con autoridad y cerró 5.95 ATR estirado en el tercio alto. El fin de semana congela el dato; la referencia para el domingo es el máximo 26868.75 (fade táctico) y el cluster EMA20/50 26612-26658 (pullback de continuación). Invalida bajo 26414.75 (EMA50 1h). El gap de fin de semana de IG (~+0.75%) ya apunta en esa misma línea.",
+   "en": "Confirmed turn: it broke 26400 with authority and closed 5.95 ATR stretched in the top third. The weekend freezes the data; Today's reference is the 26868.75 high (tactical fade) and the EMA20/50 cluster 26612-26658 (continuation pullback). Invalidated below 26414.75 (1h EMA50). IG's weekend gap (~+0.75%) already points the same way."
   },
   "ES": {
-   "es": "GIRA confirmada, el más limpio de los 5 (sin frameConflict). Rompió su techo de 12 toques y cerró en el tercio alto, 6.23 ATR estirado. Referencia del domingo: máximo 7343 (fade táctico) y cluster EMA20/50 7290.75-7295.75 (pullback). Invalida bajo 7254.50.",
-   "en": "Confirmed turn, the cleanest of the 5 (no frame conflict). It broke its 12-touch ceiling and closed in the top third, 6.23 ATR stretched. Sunday's reference: the 7343 high (tactical fade) and the EMA20/50 cluster 7290.75-7295.75 (pullback). Invalidated below 7254.50."
+   "es": "GIRA confirmada, el más limpio de los 5 (sin frameConflict). Rompió su techo de 12 toques y cerró en el tercio alto, 6.23 ATR estirado. Referencia de hoy: máximo 7343 (fade táctico) y cluster EMA20/50 7290.75-7295.75 (pullback). Invalida bajo 7254.50. Por proxy NQ/YM el gap de fin de semana apunta ~+0.47% arriba, en la misma línea.",
+   "en": "Confirmed turn, the cleanest of the 5 (no frame conflict). It broke its 12-touch ceiling and closed in the top third, 6.23 ATR stretched. Today's reference: the 7343 high (tactical fade) and the EMA20/50 cluster 7290.75-7295.75 (pullback). Invalidated below 7254.50. By NQ/YM proxy the weekend gap points ~+0.47% up, the same way."
   },
   "GC": {
-   "es": "Giro de fondo sigue vivo pero es el único con el 4h sin confirmar (frameConflict abierto): rechazó real desde el máximo de ciclo 3712.8 y cerró 19% sobre su ATR normal. Referencia del domingo: 3697-3712.8 (ya rechazó ahí) y cluster EMA20/50 3668.1-3670.3. Invalida bajo 3612 (EMA50 1h/4h).",
-   "en": "The underlying turn is still alive but it's the only one with the 4h unconfirmed (open frame conflict): it rejected for real from the 3712.8 cycle high and closed 19% over its normal ATR. Sunday's reference: 3697-3712.8 (already rejected there) and the EMA20/50 cluster 3668.1-3670.3. Invalidated below 3612 (1h/4h EMA50)."
+   "es": "Giro de fondo sigue vivo pero es el único con el 4h sin confirmar (frameConflict abierto): rechazó real desde el máximo de ciclo 3712.8 y cerró 19% sobre su ATR normal. Referencia de hoy: 3697-3712.8 (ya rechazó ahí) y cluster EMA20/50 3668.1-3670.3. Invalida bajo 3612 (EMA50 1h/4h). El gap de fin de semana de IG apunta ligeramente en contra (~-0.41%), suma cautela al 4h sin confirmar.",
+   "en": "The underlying turn is still alive but it's the only one with the 4h unconfirmed (open frame conflict): it rejected for real from the 3712.8 cycle high and closed 19% over its normal ATR. Today's reference: 3697-3712.8 (already rejected there) and the EMA20/50 cluster 3668.1-3670.3. Invalidated below 3612 (1h/4h EMA50). IG's weekend gap points slightly against it (~-0.41%), adding caution to the unconfirmed 4h."
   },
   "YM": {
-   "es": "GIRA confirmada, por fin con NQ/ES acompañando (R-YM-arrastre-sin-confirmar del lado bueno). Máximo de ciclo 50979 con 31 toques, el más probado de los 5. Referencia del domingo: 50960-50979 (fade) y cluster EMA20/50 50762-50779 (pullback). Invalida bajo 50448.",
-   "en": "Confirmed turn, finally with NQ/ES joining in (R-YM-arrastre-sin-confirmar on the good side). Cycle high 50979 with 31 touches, the most-tested of the 5. Sunday's reference: 50960-50979 (fade) and the EMA20/50 cluster 50762-50779 (pullback). Invalidated below 50448."
+   "es": "GIRA confirmada, por fin con NQ/ES acompañando (R-YM-arrastre-sin-confirmar del lado bueno). Máximo de ciclo 50979 con 31 toques, el más probado de los 5. Referencia de hoy: 50960-50979 (fade) y cluster EMA20/50 50762-50779 (pullback). Invalida bajo 50448. El gap de fin de semana de IG apunta débilmente a favor (~+0.18%).",
+   "en": "Confirmed turn, finally with NQ/ES joining in (R-YM-arrastre-sin-confirmar on the good side). Cycle high 50979 with 31 touches, the most-tested of the 5. Today's reference: 50960-50979 (fade) and the EMA20/50 cluster 50762-50779 (pullback). Invalidated below 50448. IG's weekend gap points weakly in favor (~+0.18%)."
   },
   "CL": {
-   "es": "El día más complejo: el squeeze de cortos llegó a 86.60 (+6.65% en 24h) y lo devolvió TODO sin EIA/API, cerrando bajo PDH/VWAP en el tercio bajo. 1h/4h realinearon bajistas: GIRA de vuelta al corto. Referencia del domingo: cluster roto 84.27-84.48 (ahora resistencia, A+ del método por tipo) e EMA20/50 83.04-83.23 (soporte). Invalida sobre 85.48.",
-   "en": "The most complex day: the short squeeze reached 86.60 (+6.65% in 24h) and gave it ALL back with no EIA/API, closing below PDH/VWAP in the bottom third. 1h/4h realigned bearish: a turn back to the short. Sunday's reference: the broken cluster 84.27-84.48 (now resistance, A+ of the method by type) and the EMA20/50 83.04-83.23 (support). Invalidated above 85.48."
+   "es": "El día más complejo: el squeeze de cortos llegó a 86.60 (+6.65% en 24h) y lo devolvió TODO sin EIA/API, cerrando bajo PDH/VWAP en el tercio bajo. 1h/4h realinearon bajistas: GIRA de vuelta al corto. Referencia de hoy: cluster roto 84.27-84.48 (ahora resistencia, A+ del método por tipo) e EMA20/50 83.04-83.23 (soporte). Invalida sobre 85.48. El gap de fin de semana de IG apunta ~-0.25% abajo, coherente con el corto nuevo.",
+   "en": "The most complex day: the short squeeze reached 86.60 (+6.65% in 24h) and gave it ALL back with no EIA/API, closing below PDH/VWAP in the bottom third. 1h/4h realigned bearish: a turn back to the short. Today's reference: the broken cluster 84.27-84.48 (now resistance, A+ of the method by type) and the EMA20/50 83.04-83.23 (support). Invalidated above 85.48. IG's weekend gap points ~-0.25% down, consistent with the fresh short."
   }
  },
  "alertLevels": [
@@ -2097,31 +2138,33 @@
  "reviewYesterday": "2026-11-27",
  "summary": {
   "es": [
-   "Viernes de cierre anticipado (Black Friday): NQ, ES, GC e YM confirmaron el GIRO alcista de la semana con cierre sostenido sobre sus niveles clave; CL hizo el round-trip contrario (squeeze a 86.60 y reversión completa sin catalizador).",
-   "Feed congelado hasta la reapertura del domingo 17:00 CT (parón de fin de semana, no caída): conviccion de los 5 capada a baja, sin GO posible esta corrida.",
-   "NQ: largo, giro confirmado sobre 26400, 5.95 ATR estirado.",
-   "ES: largo, el más limpio de los 5, rompió su techo de 12 toques.",
-   "GC: largo con reservas, único con el 4h sin confirmar (frameConflict abierto) tras rechazar en el máximo 3712.8.",
-   "YM: largo, por fin con NQ/ES acompañando (R-YM-arrastre-sin-confirmar del lado bueno).",
-   "CL: corto, devolvió todo el squeeze sin catalizador (R-CL-reversal-completo-sin-catalizador confirmada).",
+   "Feed sigue congelado desde Black Friday; reabre hoy a las 17:00 CT (en poco más de 1h). Conviccion de los 5 capada a baja, sin GO posible esta corrida.",
+   "NQ: largo (giro confirmado sobre 26400, 5.95 ATR estirado); gap de fin de semana de IG ~+0.75% arriba, en la misma línea.",
+   "ES: largo, el más limpio de los 5 (sin frameConflict); gap de fin de semana por proxy ~+0.47% arriba.",
+   "GC: largo con reservas, único con el 4h sin confirmar; gap de fin de semana ~-0.41% abajo, suma cautela.",
+   "YM: largo, por fin con NQ/ES acompañando; gap de fin de semana ~+0.18% arriba, apoyo débil.",
+   "CL: corto nuevo (devolvió todo el squeeze sin catalizador); gap de fin de semana ~-0.25% abajo, coherente con el corto.",
+   "Único evento de la sesión: discurso del BOJ 19:05 CT (JPY, no sube el riesgo más de MEDIA). Mañana lunes es fin de mes; la semana es semana de NFP (viernes 4-dic).",
+   "Sin calificación nueva hoy: el viernes 27-nov ya se calificó en su propia pre-asia.",
    "más limpio: ES"
   ],
   "en": [
-   "Black Friday's shortened session: NQ, ES, GC and YM confirmed the week's bullish turn with a sustained close above their key levels; CL did the opposite round trip (a squeeze to 86.60 and a full reversal with no catalyst).",
-   "Feed frozen until Sunday's 17:00 CT reopen (a weekend pause, not an outage): all 5 instruments' conviction is capped at low, no GO possible this run.",
-   "NQ: long, turn confirmed above 26400, 5.95 ATR stretched.",
-   "ES: long, the cleanest of the 5, broke its 12-touch ceiling.",
-   "GC: long with reservations, the only one with the 4h unconfirmed (open frame conflict) after rejecting at the 3712.8 high.",
-   "YM: long, finally with NQ/ES joining in (R-YM-arrastre-sin-confirmar on the good side).",
-   "CL: short, gave back the whole squeeze with no catalyst (R-CL-reversal-completo-sin-catalizador confirmed).",
+   "Feed is still frozen since Black Friday; it reopens today at 17:00 CT (just over 1h away). All 5 instruments' conviction stays capped at low, no GO possible this run.",
+   "NQ: long (confirmed turn above 26400, 5.95 ATR stretched); IG's weekend gap ~+0.75% up, same direction.",
+   "ES: long, the cleanest of the 5 (no frame conflict); weekend gap by proxy ~+0.47% up.",
+   "GC: long with reservations, the only one with the 4h unconfirmed; weekend gap ~-0.41% down, adds caution.",
+   "YM: long, finally with NQ/ES joining in; weekend gap ~+0.18% up, weak support.",
+   "CL: fresh short (gave back the whole squeeze with no catalyst); weekend gap ~-0.25% down, consistent with the short.",
+   "Only event of the session: the BOJ speech at 19:05 CT (JPY, doesn't push risk above MEDIUM). Tomorrow Monday is month-end; this coming week is NFP week (Friday Dec 4).",
+   "No new grading today: Friday Nov 27 was already graded in its own pre-asia.",
    "cleanest: ES"
   ]
  },
  "personal": {
   "patternId": "overtrade-chop",
   "note": {
-   "es": "esta noche no hay nada que operar de verdad (mercado cerrado hasta el domingo): si el domingo abre con un hueco y la tentación es meterle tamaño de una para 'recuperar' el fin de semana sin ti, es la señal de esperar el gatillo, no de sobre-operar la reapertura",
-   "en": "tonight there's nothing real to trade (market closed until Sunday): if Sunday opens with a gap and the urge is to load up size at once to 'catch up' on the weekend without you, that's the signal to wait for the trigger, not to overtrade the reopen"
+   "es": "esta noche todavía no hay nada que operar de verdad (el mercado reabre a las 17:00 CT, en poco más de 1h): si al abrir hay un hueco y la tentación es meterle tamaño de una para 'recuperar' el fin de semana sin ti, es la señal de esperar el gatillo, no de sobre-operar la reapertura",
+   "en": "tonight there's still nothing real to trade (the market reopens at 17:00 CT, just over 1h away): if there's a gap at the open and the urge is to load up size at once to 'catch up' on the weekend without you, that's the signal to wait for the trigger, not to overtrade the reopen"
   },
   "capLine": {
    "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
