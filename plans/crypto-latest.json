@@ -1,50 +1,64 @@
 {
  "schema": "crypto-plan-1",
- "runType": "crypto-close",
- "builtAt": "2026-11-29T01:30:00Z",
+ "runType": "crypto-ny",
+ "builtAt": "2026-11-29T14:52:00Z",
  "date": "2026-11-29",
- "slot": "close",
- "validUntil": "2026-11-29T14:45:00Z",
+ "slot": "ny",
+ "validUntil": "2026-11-30T00:00:00Z",
  "dataHealth": {
-  "snapshotAgeMin": 10,
+  "snapshotAgeMin": 1,
   "stale": [],
   "missing": [],
   "notes": [
-   "feed, regime y trendcl frescos en los dos simbolos (menos de 15 min de edad); sin fuentes viejas o muertas esta corrida.",
-   "orb y feed.raw coinciden en PDH/PDL en los dos simbolos (sin discrepancia mayor a 0.3%, no esta congelado).",
-   "BTC: orb.noTradeZone venia en 59,171.99-59,367.39 y se come el borde de la zona A+ (59,154.21-59,187.66); se recorto a 59,187.66-59,367.39 para no solapar la zona A+ (regla de coherencia de niveles).",
+   "feed, orb, regime y trendcl frescos en los dos simbolos (menos de 10 min de edad); sin fuentes viejas o muertas esta corrida.",
+   "move24h recalculado (velas de 5m): ETH alcista +0.52% (antes bajista -1.68% en el close) y BTC alcista +0.74% (antes bajista -1.52%): las 24 horas se dieron vuelta durante la noche; por regla (crypto.md 7) los rangos y la confluencia de las zonas del close quedan intactos, no se recalculan con este nuevo signo.",
+   "la zona A+ de BTC (bounce_val, VAL de ayer) y la zona B de ETH (sweep_pdl, minimo de ayer) del close ya dispararon esta noche y llegaron a sus dos objetivos (tp1 y tp2); funcionaron.",
+   "las dos zonas de continuacion bajista del close (retest_break, B, a favor de las 24 horas de ayer) quedaron rotas: el precio paso de largo su stop sin revertir. Marcadas broken:true, no se borran.",
+   "el indicador de regimen paso de bajista confirmado (score 4/3 ETH, 3/3 BTC) a alcista pero debil (score 1 de 3 necesarios) en los dos simbolos.",
+   "el Trend Checklist perdio el veredicto confirmado: vuelve a 0 en los dos (antes -2), con 3 cambios de veredicto hoy en cada uno (dia de rango por regla).",
+   "shock generico (sym ALL, titulares de Lululemon y ataques Huzi/Houthi, tag geo) visto hace ~56 minutos, dentro de la ventana de 60 min de la regla de shock: el tope de maximo WAIT ya se cumplia por el contexto medido, sin cambio de verdict.",
+   "titular de hackeo (Pots Money IBS, BNB Chain, 5.71M USDT, hace ~4 horas) no activa newsRisk ALTA: no es ETH ni un exchange grande, cantidad chica.",
+   "hueco del CME de ETH practicamente cerrado esta corrida (-0.03%, antes -1.31% en el close): el precio ya casi lo llena.",
+   "domingo: se agrega riskWindow para la reapertura de futuros CME a las 17:00 CT (23:00 UTC), por regla de la seccion 2/7.",
    "lint: 0 errores (python3 method/lint_plan.py)."
   ]
  },
  "summary": {
-  "es": "ETH y BTC bajaron 1.68% y 1.52% en 24 horas (medido desde el cierre diario anterior) y pasan la noche de sabado a domingo en liquidez fina de fin de semana, con mechas largas normales en los bordes. BTC conserva intacto el VAL de ayer (59,154.21) justo bajo el precio, con el minimo del dia, overnight, Asia e Initial Balance apilados encima (59,176-59,188) y ya barridos con reclamo confirmado (3 toques hoy, el ultimo hace 5 minutos): zona A+ del metodo de libro, confluencia 8, en contra del movimiento de 24 horas. ETH ya rompio su VAL equivalente (1,643.95, ahora techo) y solo le queda un nivel generico (barrida de PDL/minimo de hoy, confluencia 5, techo B) por la regla de las barridas. El contexto de hoy repite el punto ciego medido en las ultimas semanas (fondeo neutral, miedo extremo, DVOL subiendo, sin hueco de CME activo, sin titular que cuente) en los dos simbolos: la conviccion no pasa de baja, asi que WAIT en los dos, ni siquiera en la zona A+ de BTC. Sin eventos de calendario USD de alto impacto en la ventana ni hackeo, ETF o regulacion con hecho de precio en las ultimas 24 horas. Divergencia marcada con el riesgo tradicional: NQ cerro el viernes +4.16% en 24 horas mientras ETH y BTC siguen bajistas.",
-  "en": "ETH and BTC are down 1.68% and 1.52% on 24h (measured from the prior daily close) and are spending the Saturday-to-Sunday night in thin weekend liquidity, with the usual long wicks at the edges. BTC still has yesterday's VAL (59,154.21) intact just under price, with today's low, the overnight low, the Asia low and the Initial Balance low stacked right above it (59,176-59,188) and already swept with a confirmed reclaim (3 touches today, the latest 5 minutes ago): a textbook A+ zone per the method, confluence 8, against the 24h move. ETH already broke its equivalent VAL (1,643.95, now a ceiling) and is left with only a generic zone (a sweep of today's low/PDL, confluence 5, caps at B) under the sweep rule. Today's context repeats the measured blind spot of the last few weeks (neutral funding, extreme fear, rising DVOL, no active CME gap, no headline that counts) on both symbols: conviction can't pass low, so WAIT on both, even on BTC's A+ zone. No high-impact USD calendar events in the window and no hack, ETF or regulation fact in the last 24h. Clear divergence from traditional risk: NQ closed Friday up 4.16% on 24h while ETH and BTC stay bearish."
+  "es": "ETH y BTC dieron la vuelta con fuerza durante la noche de sabado a domingo: las dos zonas del plan de ayer ya se resolvieron. La zona A+ de BTC (bounce VAL de ayer, confluencia 8) y la zona B de ETH (barrida del minimo de ayer) dispararon y llegaron a sus dos objetivos; las dos zonas de continuacion bajista quedaron rotas, el precio paso de largo sin revertir. Ahora ETH cotiza en 1,661.25 y BTC en 59,986.99, los dos por encima de su VAH de ayer y cerca del maximo del dia, a tiro corto del PDH (ETH 1,672.80, BTC 60,266.01). El movimiento de 24 horas se dio vuelta a alcista en los dos (ETH +0.52%, BTC +0.74%), aunque por regla eso no mueve las zonas ya fijadas del close. El regimen paso a alcista pero debil (1 de 3 puntos) y el Trend Checklist perdio el veredicto confirmado (vuelve a 0, 3 cambios hoy: dia de rango) en los dos. La vela mas reciente barrio el maximo de la sesion (Initial Balance en ETH hace 25 min, Londres en BTC justo ahora) y cerro de vuelta abajo: aviso de posible agotamiento en el techo, no una zona calificada. Sin A+ ni B del plan a tiro desde el precio actual en ningun simbolo: WAIT en los dos, cuidado con perseguir el rebote tan estirado (4.1-4.3 ATR del VWAP). Contexto sin cambio de fondo: miedo extremo en 11, fondeo neutral, pero las cuentas largas subieron mas el corte de riesgo (ETH 3.96 a 1, BTC 3.24 a 1) tras el rebote. El hueco del CME de ETH casi se cerro (-0.03%). Sin eventos de calendario USD ni titular de hackeo/ETF/regulacion que cuente; se agrega ventana de riesgo esta noche por la reapertura de futuros CME (17:00 CT).",
+  "en": "ETH and BTC turned sharply higher overnight Saturday into Sunday: both of yesterday's plan zones already resolved. BTC's A+ zone (bounce off yesterday's VAL, confluence 8) and ETH's B zone (a sweep of yesterday's low) fired and reached both targets; both bearish continuation zones broke, with price running straight through them with no reversal. ETH now trades at 1,661.25 and BTC at 59,986.99, both above yesterday's VAH and near the day's high, within short reach of PDH (ETH 1,672.80, BTC 60,266.01). The 24h move flipped to bullish on both (ETH +0.52%, BTC +0.74%), though by rule that doesn't move the close plan's already-set zones. The regime indicator turned bullish but weak (1 of 3 points) and the Trend Checklist lost its confirmed verdict (back to 0, 3 flips today: a range day) on both. The latest candle swept the session high (ETH's Initial Balance high 25 min ago, BTC's London high just now) and closed back down: a caution flag for possible exhaustion at the top, not a graded zone. No A+ or B from the plan is in reach from the current price on either symbol: WAIT on both, careful about chasing a move this stretched (4.1-4.3 ATR off VWAP). Background context unchanged: extreme fear at 11, neutral funding, but long-skewed accounts climbed further over the risk cutoff (ETH 3.96 to 1, BTC 3.24 to 1) after the bounce. ETH's CME gap is nearly closed (-0.03%). No USD calendar events and no hack/ETF/regulation headline that counts; a risk window is added for tonight's CME futures reopening (17:00 CT)."
  },
  "focus": {
-  "sym": "BTCUSDT",
+  "sym": "ETHUSDT",
   "setup": {
-   "es": "BTC tiene la zona A+ del metodo justo bajo el precio: VAL de ayer (59,154.21) hasta el cluster del minimo de hoy, overnight, Asia e Initial Balance (59,176.08-59,187.66), ya barrido y reclamado 3 veces hoy (el ultimo reclamo hace 5 minutos). Confluencia 8, en contra de las 24 horas. Pero el contexto de hoy (fondeo neutral, miedo extremo, DVOL subiendo, sin hueco de CME, sin titular que cuente) es un punto ciego medido donde mis zonas aciertan 1 de cada 5: conviccion topada en baja, WAIT, no GO, hasta un gatillo mas limpio o un cambio de contexto.",
-   "en": "BTC has the method's A+ zone right under price: yesterday's VAL (59,154.21) up to the cluster of today's low, the overnight low, the Asia low and the Initial Balance low (59,176.08-59,187.66), already swept and reclaimed 3 times today (the latest reclaim 5 minutes ago). Confluence 8, against the 24h move. But today's context (neutral funding, extreme fear, rising DVOL, no CME gap, no headline that counts) is a measured blind spot where my zones land 1 in 5: conviction capped at low, WAIT, not GO, until a cleaner trigger or a context change."
+   "es": "Ni ETH ni BTC tienen una zona A+ o B del plan a tiro ahora mismo: las dos de rebote (A+ de BTC, B de ETH) ya dispararon anoche y llegaron a sus dos objetivos; las dos de continuacion bajista quedaron rotas sin reversion. El precio esta por encima del VAH de ayer en los dos, cerca del maximo del dia y a tiro corto del PDH, con un aviso de barrida en el techo (IBH en ETH hace 25 min, maximo de Londres en BTC ahora mismo) que todavia no es zona calificada. No hay borde del metodo que operar desde aqui: no persigas el rebote, espera un nuevo nivel limpio (PDH o un retroceso a VAH) en la proxima corrida.",
+   "en": "Neither ETH nor BTC has an A+ or B zone from the plan in reach right now: both bounce zones (BTC's A+, ETH's B) already fired overnight and reached both targets; both bearish continuation zones broke with no reversal. Price sits above yesterday's VAH on both, near the day's high and within short reach of PDH, with a sweep warning at the top (ETH's IBH 25 min ago, BTC's London high just now) that isn't a graded zone yet. No method edge to trade from here: don't chase the bounce, wait for a clean new level (PDH or a pullback to VAH) on the next run."
   }
  },
- "riskWindow": null,
+ "riskWindow": {
+  "from": "2026-11-29T22:30:00Z",
+  "to": "2026-11-29T23:30:00Z",
+  "why": {
+   "es": "Reapertura de los futuros del CME a las 17:00 CT (domingo): ventana de volatilidad tipica del fin de semana, nada de GO alrededor de esa hora (crypto.md secciones 2 y 7).",
+   "en": "CME futures reopen at 17:00 CT (Sunday): the typical weekend volatility window, no GO around that hour (crypto.md sections 2 and 7)."
+  }
+ },
  "cryptoContext": {
   "risk": "MEDIO",
   "deriv": {
-   "es": "Fondeo de ETH neutral (0.006% cada 8 horas) con el interes abierto subiendo 0.72% en 24 horas (posicion nueva, no solo cierres). Fondeo de BTC tambien neutral (0.0045% cada 8 horas) con el interes abierto subiendo 0.52%, mismo patron. Cuentas largas de ETH (3.88 a 1) y de BTC (3.12 a 1) estan las dos sobre el corte de riesgo de 3 a 1: retail cargado de largos en los dos mientras el precio sigue bajo presion, ingrediente para una barrida de largos si la baja continua.",
-   "en": "ETH funding is neutral (0.006% every 8h) with open interest up 0.72% on 24h (fresh positioning, not just closes). BTC funding is also neutral (0.0045% every 8h) with open interest up 0.52%, same pattern. ETH's long-skewed accounts (3.88 to 1) and BTC's (3.12 to 1) both sit over the 3-to-1 risk cutoff: retail is long on both while price stays under pressure, the ingredient for a long squeeze if the drop continues."
+   "es": "Fondeo de ETH neutral y mas bajo que en el close (0.0015% cada 8 horas, antes 0.006%) con el interes abierto subiendo 1.18% en 24 horas (mas posicion nueva que antes, 0.72%). Fondeo de BTC tambien neutral (0.0046% cada 8 horas) con el interes abierto subiendo 0.57%. Cuentas largas de ETH (3.96 a 1) y de BTC (3.24 a 1) subieron un poco mas sobre el corte de riesgo de 3 a 1 tras el rebote: retail cada vez mas cargado de largos, ingrediente para una barrida de largos si el rebote se revierte.",
+   "en": "ETH funding is neutral and lower than at the close run (0.0015% every 8h, was 0.006%) with open interest up 1.18% on 24h (more fresh positioning than before, 0.72%). BTC funding is also neutral (0.0046% every 8h) with open interest up 0.57%. ETH's long-skewed accounts (3.96 to 1) and BTC's (3.24 to 1) climbed a bit further over the 3-to-1 risk cutoff after the bounce: retail getting more long-crowded, the ingredient for a long squeeze if the bounce reverses."
   },
-  "dvol": 66.57,
+  "dvol": 66.93,
   "fearGreed": 11,
   "cmeGap": {
    "price": 1661.48,
-   "gapPct": -1.31
+   "gapPct": -0.03
   },
-  "ethBtc24hPct": -0.08,
+  "ethBtc24hPct": -0.28,
   "drivers": [],
   "note": {
-   "es": "Miedo extremo en 11 (practicamente igual que ayer, 10), sin piso claro todavia. DVOL de ETH en 66.57 (rango 61 de 100) y de BTC en 54.72 (rango 62), subiendo 1.76 en 24 horas: el mercado de opciones empieza a pagar algo mas de movimiento, sin llegar a un nivel caro. El hueco del CME de ETH (-1.31% del cierre del viernes) sigue bajo el umbral de 1.5% esta semana, mas cerca que en semanas recientes pero todavia sin actuar de iman. ETH/BTC relativo practicamente plano (-0.08% en 24 horas): sin ventaja clara entre los dos. Sin eventos de calendario USD de alto impacto en la ventana del plan y sin hecho de precio de hackeo, ETF o regulacion en las ultimas 24 horas; los titulares cripto de hoy son todos sobre la caida del token WLFI vinculado a Trump, sin relacion con ETH o BTC. Fin de semana de liquidez fina: mechas largas y barridas de extremos son lo normal. Riesgo de fondo MEDIO: nada activo y agudo, pero el miedo extremo y las cuentas largas cargadas dejan el terreno sensible a una barrida.",
-   "en": "Extreme fear sits at 11 (practically unchanged from yesterday's 10), no clear floor yet. ETH's DVOL is at 66.57 (rank 61 of 100) and BTC's at 54.72 (rank 62), up 1.76 on 24h: the options market is starting to price in a bit more movement, without getting expensive. ETH's CME gap (-1.31% off Friday's close) stays under this week's 1.5% threshold, closer than in recent weeks but still not acting as a magnet. ETH/BTC relative strength is essentially flat (-0.08% on 24h): no clear edge either way. No high-impact USD calendar events in the plan's window and no hack, ETF or regulation price-fact in the last 24h; today's crypto headlines are all about the Trump-linked WLFI token's collapse, unrelated to ETH or BTC. Thin weekend liquidity: long wicks and sweeps of range extremes are normal. Background risk MEDIUM: nothing acute firing right now, but extreme fear and crowded long accounts keep the ground sensitive to a squeeze."
+   "es": "Miedo extremo sin cambio en 11. DVOL general en 66.93 (subio apenas 0.8 en 24 horas, practicamente plano tras la subida de ayer). El hueco del CME de ETH ya casi se cerro (-0.03%, antes -1.31%): dejo de actuar de iman, el precio ya esta ahi. ETH/BTC relativo sigue practicamente plano (-0.28% en 24 horas). Sin eventos de calendario USD de alto impacto en la ventana y sin hecho de precio de hackeo, ETF o regulacion que cuente: el titular de hackeo de hoy (Pots Money IBS, BNB Chain, 5.71M USDT) no es de ETH ni de un exchange grande. Fin de semana de liquidez fina: la barrida en el techo de la vela mas reciente en los dos simbolos (Initial Balance en ETH, maximo de Londres en BTC) es la clase de mecha normal de este horario, no todavia una zona calificada. Riesgo de fondo MEDIO: nada activo y agudo, pero el miedo extremo de fondo junto con cuentas cada vez mas largas despues de un rebote fuerte y estirado (4.1-4.3 ATR del VWAP) dejan el terreno sensible a una vuelta brusca en cualquier direccion. Se agrega ventana de riesgo esta noche por la reapertura de futuros CME (17:00 CT).",
+   "en": "Extreme fear unchanged at 11. Overall DVOL at 66.93 (up just 0.8 on 24h, practically flat after yesterday's rise). ETH's CME gap is nearly closed (-0.03%, was -1.31%): it stopped acting as a magnet, price is already there. ETH/BTC relative strength stays practically flat (-0.28% on 24h). No high-impact USD calendar events in the window and no hack, ETF or regulation price-fact that counts: today's hack headline (Pots Money IBS, BNB Chain, 5.71M USDT) is neither ETH nor a large exchange. Thin weekend liquidity: the top-of-candle sweep on both symbols (ETH's Initial Balance high, BTC's London high) is the normal kind of wick for this hour, not yet a graded zone. Background risk MEDIUM: nothing acute firing right now, but the background extreme fear plus increasingly long-crowded accounts after a strong, stretched bounce (4.1-4.3 ATR off VWAP) keep the ground sensitive to a sharp turn either way. A risk window is added for tonight's CME futures reopening (17:00 CT)."
   }
  },
  "personal": {
@@ -60,22 +74,22 @@
  },
  "instruments": {
   "ETHUSDT": {
-   "price": 1640.92,
+   "price": 1661.25,
    "biasDay": "SHORT",
-   "biasSession": "SHORT",
+   "biasSession": "NEUTRAL",
    "conviction": "baja",
    "move24h": {
-    "dir": "SHORT",
-    "pct": -1.68
+    "dir": "LONG",
+    "pct": 0.52
    },
-   "regime": "BEAR",
+   "regime": "BULL",
    "tcl": {
-    "v": -2,
-    "flip": 1650.65
+    "v": 0,
+    "flip": 1643.19
    },
    "context": {
-    "es": "ETH bajo 1.68% en 24 horas, metido en un rango muy estrecho (8.04 puntos, 8% del ATR diario) pegado a su minimo del dia (1,639.35) justo bajo el cluster de EMA20/EMA50/VWAP/VAL de ayer (1,642-1,644). El indicador de regimen confirma bajista (score 4 de 3 necesarios) y el Trend Checklist sigue en -2 (corto, tamano normal), con el nivel de giro de 1 hora en 1,650.65: sesgo diario y de sesion alineados a la baja. A diferencia de BTC, aqui el VAL de ayer (1,643.95) ya se rompio y actua de techo: no queda soporte de perfil intacto cerca, solo el minimo de hoy y el PDL (1,634.62) por debajo.",
-    "en": "ETH is down 1.68% on 24h, stuck in a very tight range (8.04 points, 8% of the daily ATR) right against today's low (1,639.35), just under the EMA20/EMA50/VWAP/yesterday's-VAL cluster (1,642-1,644). The regime indicator confirms bearish (score 4 of 3 needed) and the Trend Checklist stays at -2 (short, normal size), with its 1h flip level at 1,650.65: daily and session bias aligned to the downside. Unlike BTC, ETH's yesterday VAL (1,643.95) is already broken and now acts as a ceiling: there's no intact profile support nearby, only today's low and the PDL (1,634.62) below."
+    "es": "ETH subio con fuerza durante la noche y la sesion de Asia/Londres. Las dos zonas del plan del close ya se resolvieron: la barrida del minimo de ayer (sweep_pdl, 1,634.62-1,639.35) disparo y llego a sus dos objetivos (1,642.07 y 1,649.29); el retest bajista (1,643.95-1,649.96, stop 1,654) quedo roto, el precio paso de largo sin revertir. Ahora cotiza en 1,661.25, por encima del VAH de ayer (1,658.90) y cerca del maximo del dia (1,668.03), a 11.55 puntos del PDH (1,672.80). El indicador de regimen paso a alcista pero debil (1 de 3 puntos necesarios, lejos de la confirmacion bajista de anoche) y el Trend Checklist perdio el veredicto confirmado (vuelve a 0, 3 cambios hoy: dia de rango), con su nivel de giro de 1 hora ahora en 1,643.19. Hace 25 minutos barrio el maximo del rango de apertura (Initial Balance) y cerro de vuelta abajo: aviso de posible agotamiento en el techo, no es zona calificada. Sin A+ ni B del plan a tiro desde el precio actual.",
+    "en": "ETH rallied hard overnight through the Asia/London session. Both of the close plan's zones already resolved: the sweep of yesterday's low (sweep_pdl, 1,634.62-1,639.35) fired and reached both targets (1,642.07 and 1,649.29); the bearish retest zone (1,643.95-1,649.96, stop 1,654) broke, with price running straight through with no reversal. It now trades at 1,661.25, above yesterday's VAH (1,658.90) and near the day's high (1,668.03), 11.55 points from PDH (1,672.80). The regime indicator turned bullish but weak (1 of 3 points needed, far from last night's bearish confirmation) and the Trend Checklist lost its confirmed verdict (back to 0, 3 flips today: a range day), with its 1h flip level now at 1,643.19. 25 minutes ago it swept the Initial Balance high and closed back down: a caution flag for possible exhaustion at the top, not a graded zone. No A+ or B from the plan is in reach from the current price."
    },
    "levels": {
     "vah": 1658.9,
@@ -84,7 +98,7 @@
     "pdh": 1672.8,
     "pdl": 1634.62,
     "dayOpen": 1647.39,
-    "vwap": 1642.07,
+    "vwap": 1637.15,
     "pwh": 1866.89,
     "pwl": 1538.0
    },
@@ -163,14 +177,15 @@
         "en": "confluence"
        }
       }
-     ]
+     ],
+     "broken": true
     }
    ],
    "verdict": {
     "signal": "WAIT",
     "reason": {
-     "es": "La unica zona cerca del precio es una barrida (sweep_pdl, confluencia 5): por regla las barridas nunca son A+, y 5 no llega al minimo de 6 de todas formas. Sin zona A+ del metodo cerca. Ademas el contexto de hoy (fondeo neutral, miedo extremo, DVOL subiendo, sin hueco de CME, sin titular que cuente) topa la conviccion en baja. WAIT.",
-     "en": "The only zone near price is a sweep (sweep_pdl, confluence 5): sweeps are never A+ by rule, and 5 falls short of the 6 minimum anyway. No A+ zone from the method nearby. On top of that, today's context (neutral funding, extreme fear, rising DVOL, no CME gap, no headline that counts) caps conviction at low. WAIT."
+     "es": "Las dos zonas del plan del close ya se resolvieron: la barrida del minimo (B, confluencia 5) disparo y llego a los dos objetivos; la de continuacion bajista (B, confluencia 2, techo 1,654) quedo rota, el precio paso de largo sin revertir. Sin A+ ni B del metodo vivo cerca del precio actual (1,661.25), y el contexto de hoy sigue siendo el punto ciego medido (fondeo neutral, miedo extremo, DVOL subiendo). WAIT, no hay borde que operar; cuidado con perseguir el rebote.",
+     "en": "Both of the close plan's zones already resolved: the sweep of the low (B, confluence 5) fired and reached both targets; the bearish continuation zone (B, confluence 2, cap at 1,654) broke, with price running straight through with no reversal. No live A+ or B from the method near the current price (1,661.25), and today's context still repeats the measured blind spot (neutral funding, extreme fear, rising DVOL). WAIT, no edge to trade; careful about chasing the bounce."
     }
    },
    "counterCase": {
@@ -199,22 +214,22 @@
    ]
   },
   "BTCUSDT": {
-   "price": 59205.32,
+   "price": 59986.99,
    "biasDay": "SHORT",
-   "biasSession": "SHORT",
+   "biasSession": "NEUTRAL",
    "conviction": "baja",
    "move24h": {
-    "dir": "SHORT",
-    "pct": -1.52
+    "dir": "LONG",
+    "pct": 0.74
    },
-   "regime": "BEAR",
+   "regime": "BULL",
    "tcl": {
-    "v": -2,
-    "flip": 59470.94
+    "v": 0,
+    "flip": 59277.61
    },
    "context": {
-    "es": "BTC bajo 1.52% en 24 horas, de dia de balance (rango, no ruptura neta) con el precio pegado al cluster de EMA20/EMA50/VWAP/DO (59,236-59,373) y el VAL de ayer (59,154.21) todavia intacto como soporte. El indicador de regimen confirma bajista (score 3 de 3 necesarios, justo en el limite) y el Trend Checklist sigue en -2, con el nivel de giro de 1 hora en 59,470.94: sesgo alineado a la baja, igual que ETH. A diferencia de ETH, aqui el VAL de ayer no se ha roto: el minimo de hoy, overnight, Asia e Initial Balance (59,176.08-59,187.66) ya se barrieron 3 veces con reclamo confirmado, el ultimo hace apenas 5 minutos, justo encima del VAL. El precio esta tecnicamente dentro de la zona de no-trade de la plataforma; se recorto su borde bajo para no comerse la zona A+.",
-    "en": "BTC is down 1.52% on 24h, a balance day (range, no clean break) with price stuck to the EMA20/EMA50/VWAP/DO cluster (59,236-59,373) and yesterday's VAL (59,154.21) still intact as support. The regime indicator confirms bearish (score 3 of 3 needed, right at the edge) and the Trend Checklist stays at -2, with its 1h flip level at 59,470.94: bias aligned to the downside, same as ETH. Unlike ETH, yesterday's VAL hasn't broken here: today's low, the overnight low, the Asia low and the Initial Balance low (59,176.08-59,187.66) have already been swept 3 times with a confirmed reclaim, the latest just 5 minutes ago, right above VAL. Price technically sits inside the platform's no-trade zone; its lower edge was trimmed so it doesn't eat into the A+ zone."
+    "es": "BTC tambien subio con fuerza durante la noche. Las dos zonas del plan del close ya se resolvieron: la A+ (bounce VAL de ayer, confluencia 8) disparo con el reclamo que ya traia (3 toques) y llego a sus dos objetivos (59,373.34 y 59,711.08); el retest bajista (59,458.01-59,711.08, stop 59,760) quedo roto, el precio paso de largo sin revertir. Ahora cotiza en 59,986.99, por encima del VAH de ayer (59,754.76) y a 279.02 puntos del PDH (60,266.01). El indicador de regimen paso a alcista pero debil (1 de 3 puntos necesarios) y el Trend Checklist perdio el veredicto confirmado (vuelve a 0, 3 cambios hoy: dia de rango), con su nivel de giro de 1 hora ahora en 59,277.61. La vela mas reciente barrio el maximo de la sesion de Londres (60,189.81, tambien el maximo del dia) y cerro de vuelta abajo en 59,986.99: aviso de posible agotamiento en el techo, no es zona calificada. Sin A+ ni B del plan a tiro desde el precio actual.",
+    "en": "BTC also rallied hard overnight. Both of the close plan's zones already resolved: the A+ zone (bounce off yesterday's VAL, confluence 8) fired on the reclaim it already had (3 touches) and reached both targets (59,373.34 and 59,711.08); the bearish retest zone (59,458.01-59,711.08, stop 59,760) broke, with price running straight through with no reversal. It now trades at 59,986.99, above yesterday's VAH (59,754.76) and 279.02 points from PDH (60,266.01). The regime indicator turned bullish but weak (1 of 3 points needed) and the Trend Checklist lost its confirmed verdict (back to 0, 3 flips today: a range day), with its 1h flip level now at 59,277.61. The latest candle swept the London session high (60,189.81, also the day's high) and closed back down at 59,986.99: a caution flag for possible exhaustion at the top, not a graded zone. No A+ or B from the plan is in reach from the current price."
    },
    "levels": {
     "vah": 59754.76,
@@ -223,13 +238,13 @@
     "pdh": 60266.01,
     "pdl": 58934.56,
     "dayOpen": 59373.34,
-    "vwap": 59236.52,
+    "vwap": 59184.62,
     "pwh": 65696.16,
     "pwl": 55130.0
    },
    "noTradeZone": [
-    59187.66,
-    59367.39
+    59367.55,
+    59786.45
    ],
    "zones": [
     {
@@ -292,14 +307,15 @@
        "en": "$50 risk / 301.99 pt stop distance = ~0.1656 BTC (~$9,800 notional, under the $50,000 cap)."
       }
      },
-     "fvg": []
+     "fvg": [],
+     "broken": true
     }
    ],
    "verdict": {
     "signal": "WAIT",
     "reason": {
-     "es": "Zona A+ del metodo justo bajo el precio (bounce_val en el VAL de ayer, confluencia 8, en contra de las 24 horas, ya con reclamo confirmado), pero el contexto de hoy repite el punto ciego medido: fondeo neutral 20/113 (18%), miedo extremo 41/212 (19%), DVOL subiendo 13/88 (15%), sin hueco de CME 33/160 (21%), sin titular que cuente 5/31 (16%) y BTC especificamente 20/102 (20%), los seis con n de 8 o mas y por debajo del 40%. Conviccion topada en baja: WAIT, no GO, aun con la A+ ya reclamada.",
-     "en": "An A+ zone from the method right under price (bounce_val at yesterday's VAL, confluence 8, against the 24h move, already with a confirmed reclaim), but today's context repeats the measured blind spot: neutral funding 20/113 (18%), extreme fear 41/212 (19%), rising DVOL 13/88 (15%), no CME gap 33/160 (21%), no headline that counts 5/31 (16%), and BTC specifically 20/102 (20%), all six with n of 8 or more and under 40%. Conviction capped at low: WAIT, not GO, even with the A+ already reclaimed."
+     "es": "La zona A+ del close (bounce_val, confluencia 8) ya disparo y llego a los dos objetivos durante la noche: funciono. La zona de continuacion bajista (B, confluencia 0, techo 59,760) quedo rota, sin reversion. Sin A+ ni B vivo cerca del precio actual (59,986.99); el contexto de hoy sigue topando la conviccion en baja. WAIT, no hay borde que operar; cuidado con perseguir un rebote tan estirado (4.3 ATR del VWAP).",
+     "en": "The close plan's A+ zone (bounce_val, confluence 8) already fired and reached both targets overnight: it worked. The bearish continuation zone (B, confluence 0, cap at 59,760) broke with no reversal. No live A+ or B near the current price (59,986.99); today's context still caps conviction at low. WAIT, no edge to trade; careful about chasing a bounce this stretched (4.3 ATR off VWAP)."
     }
    },
    "counterCase": {
@@ -335,5 +351,8 @@
    "en": "Yesterday (Nov 28, Saturday UTC) both runs got the short bias right (4/4 gradable: ETH -15.46pts close/-2.40pts ny, BTC -666.64pts close/-54.45pts ny) but missed half the text predictions (2/4 each run: the ceilings cited held, but both ranges broke to the downside). On zones, 0/4 each run: the two zones against the 24h move (ETH's demand, BTC's A+ bounce_val) broke without reclaiming in the close run, and in the ny run none of the four got touched again."
   }
  },
- "updated": null
+ "updated": {
+  "es": "Desde el close (01:30 UTC) ETH y BTC dieron la vuelta con fuerza: la A+ de BTC y la B de ETH dispararon y llegaron a sus dos objetivos, y las dos zonas de continuacion bajista quedaron rotas sin reversion. El movimiento de 24 horas se dio vuelta a alcista en los dos (ETH +0.52%, BTC +0.74%), aunque las zonas del close quedan intactas por regla. El regimen paso de bajista confirmado a alcista debil (1 de 3 puntos), y el Trend Checklist perdio el veredicto confirmado (vuelve a 0, 3 cambios hoy: dia de rango) en los dos. Las cuentas largas subieron mas sobre el corte de riesgo (ETH 3.96 a 1, BTC 3.24 a 1) y el hueco del CME de ETH ya casi se cerro (-0.03%, antes -1.31%). Sin shock de peso ni titular nuevo que cuente; se agrega riskWindow para la reapertura de futuros CME esta noche (17:00 CT). El veredicto no cambia: WAIT en los dos, sin A+ ni B a tiro desde el precio actual.",
+  "en": "Since the close run (01:30 UTC) ETH and BTC turned sharply higher: BTC's A+ and ETH's B zones fired and reached both targets, and both bearish continuation zones broke with no reversal. The 24h move flipped to bullish on both (ETH +0.52%, BTC +0.74%), though the close plan's zones stay intact by rule. The regime indicator went from confirmed bearish to weak bullish (1 of 3 points), and the Trend Checklist lost its confirmed verdict (back to 0, 3 flips today: a range day) on both. Long-skewed accounts climbed further over the risk cutoff (ETH 3.96 to 1, BTC 3.24 to 1) and ETH's CME gap is nearly closed (-0.03%, was -1.31%). No material shock and no new headline that counts; a risk window is added for tonight's CME futures reopening (17:00 CT). The verdict doesn't change: WAIT on both, no A+ or B in reach from the current price."
+ }
 }
