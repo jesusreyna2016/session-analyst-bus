@@ -2,12 +2,12 @@
  "date": "2026-12-01",
  "session": "asia",
  "runType": "pre-asia",
- "generatedAt": "2026-11-30T15:33:00-06:00",
+ "generatedAt": "2026-11-30T16:13:31-06:00",
  "schema": "sa-plan-2",
  "cleanest": "CL",
  "focus": {
   "sym": "CL",
-  "verdict": "WAIT",
+  "verdict": "GO",
   "window": "17:30-23:30 CT",
   "setup": {
    "es": "A+ bounce_val en el cluster PDL/VAL/EMA20 82.57-82.95 (contra las 24h, winRate 0.57 winN 43)",
@@ -22,50 +22,39 @@
    "en": "a 5m close below 82.57 (PDL) reopens today's low 82.28 and kills the bounce"
   },
   "note": {
-   "es": "la zona es A+ del metodo, pero el feed lleva 43 min sin refrescar (snapshot VIEJO): sin eso confirmado no es GO, solo vigilancia; si el feed refresca fresco y el precio sigue ahi, revisa a mano",
-   "en": "the zone is A+ of the method, but the feed hasn't refreshed in 43 min (VIEJO snapshot): without that confirmed it's not a GO, just a watch; if the feed comes back fresh and price is still there, re-check by hand"
+   "es": "GO al gatillo, conviccion baja: feed ya fresco, entra solo al cierre 5m del gatillo, nunca con limite; no persigas si ya corrio sin ti",
+   "en": "GO at the trigger, low conviction: feed is fresh again, enter only on the 5m trigger close, never with a limit order; don't chase it if it already ran without you"
   }
  },
  "summary": {
   "es": [
-   "!! snapshot VIEJO: live/market.json sin refrescar 43 min (cron de Netlify cortado); plan con asterisco, no hay GO esta corrida",
    "NQ: dia 2 de tendencia alcista (cerro 27179, dPos 0.87, barrio PWH); Asia por defecto fadea las 24h, pullback B a 27100-27130, sin zona de corto con pivote real",
    "ES: mismo patron que NQ, cerro en maximos (dPos 0.93); pullback B a 7358-7363, lunes/martes sin edge limpio de corto",
    "GC: rebote A+ en 3600-3636 (PDL de perfil POC+ONL+FVG 1h) pero frameConflict abierto (2a sesion seguida, 4h sin confirmar) tapa el GO",
    "YM: sigue al complejo sin confirmar marco propio (R-YM-arrastre-sin-confirmar); pullback B a 50934-50959",
-   "CL: el mejor mapa de los 5 (bounce_val A+ 82.57-82.95, COT crowded-short percentil 7), pero tambien bloqueado por el feed viejo; mas limpio: CL",
+   "CL: GO al gatillo en el mejor mapa de los 5 (bounce_val A+ 82.57-82.95, COT crowded-short percentil 7); feed ya fresco, entra solo al cierre 5m; mas limpio: CL",
    "limite diario $1000/3 stops: ninguna zona de hoy pasa de 1-3 contratos full en la mejor A+ (GC se va a 0, solo con micro)",
    "semana de NFP (viernes); ISM/JOLTS maniana 09:00 CT, fuera de la sesion de Asia"
   ],
   "en": [
-   "!! VIEJO snapshot: live/market.json hasn't refreshed in 43 min (Netlify cron stalled); plan carries an asterisk, no GO this run",
    "NQ: day 2 of the uptrend (closed 27179, dPos 0.87, swept PWH); Asia defaults to fading the 24h move, B-tier pullback at 27100-27130, no short zone with a real pivot",
    "ES: same pattern as NQ, closed at highs (dPos 0.93); B-tier pullback at 7358-7363, no clean short edge",
    "GC: A+ bounce at 3600-3636 (prior-day profile POC+ONL+1h FVG) but open frame conflict (2nd straight session, 4h unconfirmed) blocks the GO",
    "YM: still tagging along with the complex without confirming its own frame (R-YM-arrastre-sin-confirmar); B-tier pullback at 50934-50959",
-   "CL: the cleanest map of the 5 (A+ bounce_val 82.57-82.95, COT crowded-short percentile 7), but also blocked by the stale feed; cleanest: CL",
+   "CL: GO at the trigger on the best map of the 5 (A+ bounce_val 82.57-82.95, COT crowded-short 7th pct); feed is fresh again, enter only on the 5m close; cleanest: CL",
    "daily limit $1000/3 stops: no zone tonight clears more than 1-3 full contracts on the best A+ (GC drops to 0, micros only)",
    "NFP week (Friday); ISM/JOLTS tomorrow 09:00 CT, outside the Asia session"
   ]
  },
- "alarm": {
-  "es": "snapshot VIEJO: live/market.json (feed de ind-ingest) sin refrescar 43 min (cron de Netlify cortado); conviccion tope baja y ningun GO esta corrida",
-  "en": "VIEJO snapshot: live/market.json (ind-ingest feed) hasn't refreshed in 43 min (Netlify cron stalled); conviction caps at low and no GO this run"
- },
+ "alarm": null,
  "dataHealth": {
-  "snapshot": "VIEJO",
-  "builtAtAgeMin": 43,
-  "stale": [
-   "feed@NQ 43min",
-   "feed@ES 43min",
-   "feed@GC 43min",
-   "feed@YM 43min",
-   "feed@CL 43min"
-  ],
+  "snapshot": "OK",
+  "builtAtAgeMin": 13,
+  "stale": [],
   "missing": [],
   "notes": {
-   "es": "builtAt 20:45:27Z, ahora 21:28Z: 43 min sin refrescar en dia habil (>35min) = snapshot VIEJO; regla dura: sin feed fresco ningun instrumento puede ir a GO y la conviccion no pasa de baja. regime vieja (~50min, >45min) en los 5 sin peso (fuente auxiliar). trendcl muerta (>150min) en NQ/ES/YM/GC, vieja (~2h) en CL, sin peso (fuente auxiliar, regla retirada 2026-11-14 salvo aviso NY). orb no trae discrepancia >0.3% vs feed.raw en ningun simbolo.",
-   "en": "builtAt 20:45:27Z, now 21:28Z: 43 min without a refresh on a business day (>35min) = VIEJO snapshot; hard rule: without a fresh feed no instrument can go GO and conviction caps at low. regime is stale (~50min, >45min) on all 5, no weight (auxiliary source). trendcl is dead (>150min) on NQ/ES/YM/GC, stale (~2h) on CL, no weight (auxiliary source, rule retired 2026-11-14 except the NY-against notice). orb shows no >0.3% discrepancy vs feed.raw on any symbol."
+   "es": "re-check: live/market.json refresco (builtAt 2026-11-30T22:00:40.519Z, ahora 13 min); ya no VIEJO, el freno de frescura que tapaba el GO de CL se levanta. regime/trendcl siguen sin peso (fuentes auxiliares, sin cambio de estado). orb sin discrepancia >0.3% vs feed.raw.",
+   "en": "re-check: live/market.json refreshed (builtAt 2026-11-30T22:00:40.519Z, now 13 min old); no longer VIEJO, the freshness brake that was blocking CL's GO lifts. regime/trendcl still carry no weight (auxiliary sources, no state change). orb shows no >0.3% discrepancy vs feed.raw."
   }
  },
  "calendarContext": {
@@ -347,8 +336,8 @@
      "type": "pullback_cont",
      "vs24h": "with",
      "confluence": 5,
-     "distPts": 49.25,
-     "distTicks": 197,
+     "distPts": 24.0,
+     "distTicks": 96,
      "winRate": 0.53,
      "winSource": "leaf",
      "winN": 16,
@@ -356,9 +345,9 @@
      "tcl": null,
      "role": "tactical",
      "reach": {
-      "distPts": 49.25,
+      "distPts": 24.0,
       "budgetPts": 529.1,
-      "ratio": 0.09,
+      "ratio": 0.05,
       "class": "TACTICAL"
      },
      "fvg": [],
@@ -420,8 +409,8 @@
       "en": "PWH"
      },
      "price": 27137.0,
-     "distPts": 42.25,
-     "distTicks": 169
+     "distPts": 61.0,
+     "distTicks": 244
     },
     {
      "name": {
@@ -429,8 +418,8 @@
       "en": "HOD"
      },
      "price": 27238.0,
-     "distPts": 58.75,
-     "distTicks": 235
+     "distPts": 162.0,
+     "distTicks": 648
     },
     {
      "name": {
@@ -438,8 +427,8 @@
       "en": "IBH"
      },
      "price": 27100.0,
-     "distPts": 79.25,
-     "distTicks": 317
+     "distPts": 24.0,
+     "distTicks": 96
     },
     {
      "name": {
@@ -447,8 +436,8 @@
       "en": "1h EMA50"
      },
      "price": 26779.25,
-     "distPts": 400.0,
-     "distTicks": 1600
+     "distPts": 296.75,
+     "distTicks": 1187
     },
     {
      "name": {
@@ -456,8 +445,8 @@
       "en": "TDO"
      },
      "price": 27036.0,
-     "distPts": 143.25,
-     "distTicks": 573
+     "distPts": 40.0,
+     "distTicks": 160
     }
    ],
    "news": [],
@@ -643,8 +632,8 @@
      "type": "pullback_cont",
      "vs24h": "with",
      "confluence": 5,
-     "distPts": 11.75,
-     "distTicks": 47,
+     "distPts": 0.0,
+     "distTicks": 0,
      "winRate": 0.55,
      "winSource": "leaf",
      "winN": 8,
@@ -652,9 +641,9 @@
      "tcl": null,
      "role": "tactical",
      "reach": {
-      "distPts": 11.75,
+      "distPts": 0.0,
       "budgetPts": 77.88,
-      "ratio": 0.15,
+      "ratio": 0.0,
       "class": "TACTICAL"
      },
      "fvg": [],
@@ -716,8 +705,8 @@
       "en": "ONH"
      },
      "price": 7374.5,
-     "distPts": 0.25,
-     "distTicks": 1
+     "distPts": 16.0,
+     "distTicks": 64
     },
     {
      "name": {
@@ -725,8 +714,8 @@
       "en": "HOD"
      },
      "price": 7379.5,
-     "distPts": 4.75,
-     "distTicks": 19
+     "distPts": 21.0,
+     "distTicks": 84
     },
     {
      "name": {
@@ -734,8 +723,8 @@
       "en": "IBH"
      },
      "price": 7362.0,
-     "distPts": 12.75,
-     "distTicks": 51
+     "distPts": 3.5,
+     "distTicks": 14
     },
     {
      "name": {
@@ -743,8 +732,8 @@
       "en": "1h EMA50"
      },
      "price": 7310.0,
-     "distPts": 64.75,
-     "distTicks": 259
+     "distPts": 48.5,
+     "distTicks": 194
     },
     {
      "name": {
@@ -752,8 +741,8 @@
       "en": "TDO"
      },
      "price": 7362.0,
-     "distPts": 12.75,
-     "distTicks": 51
+     "distPts": 3.5,
+     "distTicks": 14
     }
    ],
    "news": [],
@@ -939,8 +928,8 @@
      "type": "pullback_cont",
      "vs24h": "with",
      "confluence": 5,
-     "distPts": 46.0,
-     "distTicks": 46,
+     "distPts": 25.0,
+     "distTicks": 25,
      "winRate": 0.6625,
      "winSource": "leaf",
      "winN": 12,
@@ -948,9 +937,9 @@
      "tcl": null,
      "role": "tactical",
      "reach": {
-      "distPts": 46.0,
+      "distPts": 25.0,
       "budgetPts": 324.09,
-      "ratio": 0.14,
+      "ratio": 0.08,
       "class": "TACTICAL"
      },
      "fvg": [],
@@ -1012,8 +1001,8 @@
       "en": "PWH"
      },
      "price": 50979.0,
-     "distPts": 26.0,
-     "distTicks": 26
+     "distPts": 70.0,
+     "distTicks": 70
     },
     {
      "name": {
@@ -1021,8 +1010,8 @@
       "en": "ONH/IBH/HOD"
      },
      "price": 51103.0,
-     "distPts": 98.0,
-     "distTicks": 98
+     "distPts": 194.0,
+     "distTicks": 194
     },
     {
      "name": {
@@ -1030,8 +1019,8 @@
       "en": "1h EMA50"
      },
      "price": 50733.0,
-     "distPts": 272.0,
-     "distTicks": 272
+     "distPts": 176.0,
+     "distTicks": 176
     },
     {
      "name": {
@@ -1039,8 +1028,8 @@
       "en": "PDC"
      },
      "price": 50821.0,
-     "distPts": 184.0,
-     "distTicks": 184
+     "distPts": 88.0,
+     "distTicks": 88
     }
    ],
    "news": [],
@@ -1227,8 +1216,8 @@
      "type": "poc_reversion",
      "vs24h": "against",
      "confluence": 8,
-     "distPts": 20.5,
-     "distTicks": 205,
+     "distPts": 17.6,
+     "distTicks": 176,
      "winRate": 0.4488,
      "winSource": "symType",
      "winN": 3,
@@ -1236,9 +1225,9 @@
      "tcl": null,
      "role": "tactical",
      "reach": {
-      "distPts": 20.5,
+      "distPts": 17.6,
       "budgetPts": 68.61,
-      "ratio": 0.3,
+      "ratio": 0.26,
       "class": "TACTICAL"
      },
      "fvg": [
@@ -1327,8 +1316,8 @@
       "en": "ONL"
      },
      "price": 3634.6,
-     "distPts": 21.9,
-     "distTicks": 219
+     "distPts": 19.0,
+     "distTicks": 190
     },
     {
      "name": {
@@ -1336,8 +1325,8 @@
       "en": "POC (prior-day profile)"
      },
      "price": 3601.0,
-     "distPts": 55.5,
-     "distTicks": 555
+     "distPts": 52.6,
+     "distTicks": 526
     },
     {
      "name": {
@@ -1345,8 +1334,8 @@
       "en": "1h/4h EMA50"
      },
      "price": 3612.0,
-     "distPts": 44.5,
-     "distTicks": 445
+     "distPts": 41.6,
+     "distTicks": 416
     },
     {
      "name": {
@@ -1354,8 +1343,8 @@
       "en": "PDC"
      },
      "price": 3668.5,
-     "distPts": 12.0,
-     "distTicks": 120
+     "distPts": 14.9,
+     "distTicks": 149
     }
    ],
    "news": [],
@@ -1434,11 +1423,11 @@
     "en": "bullish despite day 2 of the short: COT remains extreme crowded-short (7th percentile, the most short-loaded of the 5) and today already saw a clear sweep-with-reclaim (tagged 82.28 and closed back above PDL 82.57); yesterday's prior (short continuation) argues against it, but a short squeeze needs no catalyst to fire. I'm keeping it: the reclaim already visible outweighs a plain extrapolation of today's close; if it loses 82.57 again on a 5m close, I give up fast."
    },
    "verdict": {
-    "signal": "WAIT",
-    "mode": null,
+    "signal": "GO",
+    "mode": "gatillo",
     "reason": {
-     "es": "A+ del metodo (bounce_val, contra las 24h, confluencia 8: VAL perfil dia anterior+PDL/ONL+EMA20+FVG 5m+barrida con reclamo+contexto de sesion+COT crowded-short), sin frameConflict y whipsaw 0.35, pero el snapshot sigue VIEJO (43min): la regla dura de frescura tapa el GO esta corrida aunque la zona ya este a precio",
-     "en": "A+ of the method (bounce_val, against the 24h move, confluence 8: prior-day profile VAL+PDL/ONL+EMA20+5m FVG+sweep with reclaim+session context+COT crowded-short), no frame conflict and whipsaw 0.35, but the snapshot is still VIEJO (43min): the hard freshness rule blocks the GO this run even with the zone already at price"
+     "es": "GO al gatillo: A+ del metodo (bounce_val, contra las 24h, confluencia 8: VAL perfil dia anterior+PDL/ONL+EMA20+FVG 5m+barrida con reclamo+contexto de sesion+COT crowded-short), sin frameConflict, whipsaw 0.35 y feed ya fresco (8min, antes 43min VIEJO): el unico freno que tapaba el GO se levanto. Entra SOLO al gatillo de play.trigger (cierre 5m), nunca con limite.",
+     "en": "GO at the trigger: A+ of the method (bounce_val, against the 24h move, confluence 8: prior-day profile VAL+PDL/ONL+EMA20+5m FVG+sweep with reclaim+session context+COT crowded-short), no frame conflict, whipsaw 0.35, and the feed is fresh again (8min, was 43min VIEJO): the only brake holding the GO back just lifted. Enter ONLY at the play.trigger close (5m), never with a limit order."
     }
    },
    "context": {
@@ -1541,8 +1530,8 @@
      "type": "bounce_val",
      "vs24h": "against",
      "confluence": 8,
-     "distPts": 0.0,
-     "distTicks": 0,
+     "distPts": 0.02,
+     "distTicks": 2,
      "winRate": 0.5685,
      "winSource": "type",
      "winN": 43,
@@ -1550,9 +1539,9 @@
      "tcl": null,
      "role": "tactical",
      "reach": {
-      "distPts": 0.0,
+      "distPts": 0.02,
       "budgetPts": 1.54,
-      "ratio": 0.0,
+      "ratio": 0.01,
       "class": "TACTICAL"
      },
      "fvg": [
@@ -1628,8 +1617,8 @@
       "en": "PDL"
      },
      "price": 82.57,
-     "distPts": 0.25,
-     "distTicks": 25
+     "distPts": 0.02,
+     "distTicks": 2
     },
     {
      "name": {
@@ -1637,8 +1626,8 @@
       "en": "ONL"
      },
      "price": 82.71,
-     "distPts": 0.11,
-     "distTicks": 11
+     "distPts": 0.16,
+     "distTicks": 16
     },
     {
      "name": {
@@ -1646,8 +1635,8 @@
       "en": "today's low"
      },
      "price": 82.28,
-     "distPts": 0.54,
-     "distTicks": 54
+     "distPts": 0.27,
+     "distTicks": 27
     },
     {
      "name": {
@@ -1655,8 +1644,8 @@
       "en": "VWAP"
      },
      "price": 83.63,
-     "distPts": 0.81,
-     "distTicks": 81
+     "distPts": 1.08,
+     "distTicks": 108
     },
     {
      "name": {
@@ -1664,8 +1653,8 @@
       "en": "VAL (prior-day profile)"
      },
      "price": 82.95,
-     "distPts": 0.13,
-     "distTicks": 13
+     "distPts": 0.4,
+     "distTicks": 40
     }
    ],
    "news": [
@@ -1713,10 +1702,10 @@
    ],
    "dir": "LONG",
    "kind": "zoneA",
-   "verdict": "WAIT",
+   "verdict": "GO",
    "label": {
-    "es": "A+ bounce_val PDL/VAL · rebote a favor, GO bloqueado por feed VIEJO",
-    "en": "A+ bounce_val PDL/VAL · bounce with bias, GO blocked by VIEJO feed"
+    "es": "A+ bounce_val PDL/VAL · GO al gatillo, entra solo al cierre 5m",
+    "en": "A+ bounce_val PDL/VAL · GO at the trigger, enter only on the 5m close"
    }
   },
   {
@@ -1729,87 +1718,6 @@
    "label": {
     "es": "invalida el rebote de CL",
     "en": "invalidates CL's bounce"
-   }
-  },
-  {
-   "sym": "GC",
-   "price": 3600,
-   "band": [
-    3600,
-    3636
-   ],
-   "dir": "LONG",
-   "kind": "zoneA",
-   "verdict": "WAIT",
-   "label": {
-    "es": "A+ poc_reversion · tapado por frameConflict",
-    "en": "A+ poc_reversion · blocked by frameConflict"
-   }
-  },
-  {
-   "sym": "GC",
-   "price": 3612,
-   "band": null,
-   "dir": null,
-   "kind": "invalidation",
-   "verdict": null,
-   "label": {
-    "es": "invalida la GIRA alcista de GC",
-    "en": "invalidates GC's bullish GIRA"
-   }
-  },
-  {
-   "sym": "YM",
-   "price": 50934,
-   "band": [
-    50934,
-    50959
-   ],
-   "dir": "LONG",
-   "kind": "zoneA",
-   "verdict": "WAIT",
-   "label": {
-    "es": "B pullback a favor EMA20/50+VWAP",
-    "en": "B with-bias pullback EMA20/50+VWAP"
-   }
-  },
-  {
-   "sym": "YM",
-   "price": 50733,
-   "band": null,
-   "dir": null,
-   "kind": "invalidation",
-   "verdict": null,
-   "label": {
-    "es": "invalida la continuacion de YM",
-    "en": "invalidates YM's continuation"
-   }
-  },
-  {
-   "sym": "NQ",
-   "price": 27100,
-   "band": [
-    27100,
-    27130
-   ],
-   "dir": "LONG",
-   "kind": "zoneA",
-   "verdict": "WAIT",
-   "label": {
-    "es": "B pullback a favor EMA20/50+VWAP+IBH",
-    "en": "B with-bias pullback EMA20/50+VWAP+IBH"
-   }
-  },
-  {
-   "sym": "NQ",
-   "price": 26779.25,
-   "band": null,
-   "dir": null,
-   "kind": "invalidation",
-   "verdict": null,
-   "label": {
-    "es": "invalida la continuacion de NQ",
-    "en": "invalidates NQ's continuation"
    }
   },
   {
@@ -1828,6 +1736,48 @@
    }
   },
   {
+   "sym": "NQ",
+   "price": 27100,
+   "band": [
+    27100,
+    27130
+   ],
+   "dir": "LONG",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "B pullback a favor EMA20/50+VWAP+IBH",
+    "en": "B with-bias pullback EMA20/50+VWAP+IBH"
+   }
+  },
+  {
+   "sym": "YM",
+   "price": 50934,
+   "band": [
+    50934,
+    50959
+   ],
+   "dir": "LONG",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "B pullback a favor EMA20/50+VWAP",
+    "en": "B with-bias pullback EMA20/50+VWAP"
+   }
+  },
+  {
+   "sym": "GC",
+   "price": 3612,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "verdict": null,
+   "label": {
+    "es": "invalida la GIRA alcista de GC",
+    "en": "invalidates GC's bullish GIRA"
+   }
+  },
+  {
    "sym": "ES",
    "price": 7310.0,
    "band": null,
@@ -1837,6 +1787,45 @@
    "label": {
     "es": "invalida la continuacion de ES",
     "en": "invalidates ES's continuation"
+   }
+  },
+  {
+   "sym": "GC",
+   "price": 3600,
+   "band": [
+    3600,
+    3636
+   ],
+   "dir": "LONG",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "A+ poc_reversion · tapado por frameConflict",
+    "en": "A+ poc_reversion · blocked by frameConflict"
+   }
+  },
+  {
+   "sym": "YM",
+   "price": 50733,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "verdict": null,
+   "label": {
+    "es": "invalida la continuacion de YM",
+    "en": "invalidates YM's continuation"
+   }
+  },
+  {
+   "sym": "NQ",
+   "price": 26779.25,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "verdict": null,
+   "label": {
+    "es": "invalida la continuacion de NQ",
+    "en": "invalidates NQ's continuation"
    }
   }
  ],
