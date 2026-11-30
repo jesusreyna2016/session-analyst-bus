@@ -431,7 +431,8 @@ Campos de `feed.raw` (precios en el formato del símbolo; vacío = sin dato):
   `dvah`/`dpoc`/`dval` = día en curso, solo contexto.
 - **Pivotes**: `pdh` `pdl` `pdc` `pdMid` `pwh` `pwl` `do` (apertura del día de trading) `tdo`
   (00:00 NY) `wo` `mOpen` `pmh` `pml` `onh` `onl` `ibh` `ibl` `ibBrk` (up/dn/none) `asH` `asL`
-  (rango de Asia 17:00-02:00 CT) `loH` `loL` (Londres 02:00-08:30 CT).
+  (rango de Asia 17:00-02:00 CT) `loH` `loL` (Londres 02:00-08:30 CT; desde el feed del 2026-11-30
+  llegan vacíos entre el inicio del día, 17:00 CT, y la apertura de Londres, en vez de repetir los de ayer).
   **Lectura de ONH/ONL e IB por corrida**: en `pre-asia` (16:05 CT) `ibh`/`ibl` = el IB de HOY,
   completo y fiable, y `onh`/`onl` = el overnight de anoche, congelado. En `pre-london` y
   `pre-ny` `ibh`/`ibl` = el IB de la sesión RTH ANTERIOR (referencia, no "de hoy") y el overnight
