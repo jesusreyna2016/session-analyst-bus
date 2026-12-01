@@ -25,6 +25,10 @@
       {
         "es": "Checklist de tendencia subio de veredicto 0 a 1 en las dos monedas (1 hora y 4 horas ya alineados al alza, diario sigue bajista): contexto, no filtro (regla retirada 2026-11-14).",
         "en": "The trend checklist moved from verdict 0 to 1 on both coins (1h and 4h now aligned bullish, daily still bearish): context, not a filter (rule retired 2026-11-14)."
+      },
+      {
+        "es": "Shock nuevo en live/shock.json detectado al cerrar esta corrida (BTC +1.30% en 15 minutos, 14:50:21 UTC): se agrego riskWindow hasta las 15:50:21 UTC segun la regla dura de la seccion 1b, aunque el veredicto ya era WAIT en las dos monedas.",
+        "en": "New shock in live/shock.json caught while closing this run (BTC +1.30% in 15 minutes, 14:50:21 UTC): riskWindow was added until 15:50:21 UTC per the hard rule in section 1b, though the verdict was already WAIT on both coins."
       }
     ]
   },
@@ -39,7 +43,14 @@
       "en": "The close setup already fired and played out: the A+ buy at yesterday's POC/the Asia-overnight low reached TP1 and TP2 and ran to the day's high (1,726.00). Right now, consolidating near 1,698.00, there is no A+/B of the method at reach: it moves to the next focus only once the feed maps a new level (this light run does not re-score them). BTC's A+ buy zone (58,550-58,620) remains the best live reference of the two coins, but it sits over 3% below price: worth noting, not worth trading this session."
     }
   },
-  "riskWindow": null,
+  "riskWindow": {
+    "from": "2026-12-01T14:50:21Z",
+    "to": "2026-12-01T15:50:21Z",
+    "why": {
+      "es": "Shock de precio en live/shock.json: BTC +1.30% en 15 minutos (visto 14:50:21 UTC, dentro de los ultimos 60 minutos). Toca solo a BTCUSDT (no ALL/CRYPTO/ETHUSDT): tope WAIT en BTC durante la ventana, nada de GO aunque se vea a tiro.",
+      "en": "Price shock in live/shock.json: BTC +1.30% in 15 minutes (seen 14:50:21 UTC, within the last 60 minutes). Touches only BTCUSDT (not ALL/CRYPTO/ETHUSDT): WAIT cap on BTC during the window, no GO even if something looks at reach."
+    }
+  },
   "cryptoContext": {
     "risk": "BAJO",
     "deriv": {
@@ -287,8 +298,8 @@
       "verdict": {
         "signal": "WAIT",
         "reason": {
-          "es": "WAIT. La zona de compra A+ del close nunca se toco (minimo del dia se quedo arriba) y sigue siendo la mejor referencia, pero ya a mas de 3% del precio; la zona de venta B se rompio sin reclamar. Sin una nueva A+/B del metodo a tiro (esta corrida ligera no mapea niveles nuevos), no hay base para GO ahora mismo.",
-          "en": "WAIT. The close's A+ buy zone never got touched (the day's low stayed above it) and remains the best reference, but it is already over 3% from price; the B sell zone broke with no reclaim. With no new A+/B of the method at reach (this light run maps no new levels), there is no basis for a GO right now."
+          "es": "WAIT. La zona de compra A+ del close nunca se toco (minimo del dia se quedo arriba) y sigue siendo la mejor referencia, pero ya a mas de 3% del precio; la zona de venta B se rompio sin reclamar. Sin una nueva A+/B del metodo a tiro (esta corrida ligera no mapea niveles nuevos), no hay base para GO ahora mismo. Ademas, shock de precio activo (BTC +1.30% en 15 minutos, visto 14:50:21 UTC): tope WAIT durante la ventana de riesgo, aunque ya no habia base para GO.",
+          "en": "WAIT. The close's A+ buy zone never got touched (the day's low stayed above it) and remains the best reference, but it is already over 3% from price; the B sell zone broke with no reclaim. With no new A+/B of the method at reach (this light run maps no new levels), there is no basis for a GO right now. On top of that, an active price shock (BTC +1.30% in 15 minutes, seen 14:50:21 UTC): WAIT cap during the risk window, though there was already no basis for a GO."
         }
       },
       "counterCase": {
