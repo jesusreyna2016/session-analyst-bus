@@ -1,70 +1,83 @@
 {
-  "checkedAt": "2026-12-01T08:37:24Z",
-  "status": "ok",
+  "checkedAt": "2026-12-01T15:37:02Z",
+  "status": "down",
   "snapshot": {
-    "builtAt": "2026-12-01T08:30:36.547Z",
-    "ageMin": 7,
-    "state": "OK"
+    "builtAt": "2026-12-01T14:45:28.900Z",
+    "ageMin": 51,
+    "state": "VIEJO"
   },
   "webhook": {
-    "lastSeenMin": 7,
-    "state": "ok"
+    "lastSeenMin": 52,
+    "state": "lento"
   },
   "news": {
-    "ageMin": 22,
+    "ageMin": 51,
     "count": 20,
     "state": "ok"
   },
   "sa": {
-    "lastRun": "2026-12-01T07:28:01Z",
-    "runType": "pre-london",
+    "lastRun": "2026-12-01T14:04:26Z",
+    "runType": "pre-ny",
     "lateBy": null
   },
   "sources": {
     "NQ": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 17, "state": "fresh" },
-      "trendcl": { "ageMin": 17, "state": "fresh" }
+      "orb": { "ageMin": 52, "state": "stale" },
+      "feed": { "ageMin": 52, "state": "stale" },
+      "regime": { "ageMin": 77, "state": "stale" },
+      "trendcl": { "ageMin": 66, "state": "fresh" }
     },
     "ES": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 17, "state": "fresh" },
-      "trendcl": { "ageMin": 28, "state": "fresh" }
+      "orb": { "ageMin": 52, "state": "stale" },
+      "feed": { "ageMin": 52, "state": "stale" },
+      "regime": { "ageMin": 77, "state": "stale" },
+      "trendcl": { "ageMin": 72, "state": "fresh" }
     },
     "YM": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 17, "state": "fresh" },
-      "trendcl": { "ageMin": 37, "state": "fresh" }
+      "orb": { "ageMin": 52, "state": "stale" },
+      "feed": { "ageMin": 52, "state": "stale" },
+      "regime": { "ageMin": 77, "state": "stale" },
+      "trendcl": { "ageMin": 52, "state": "fresh" }
     },
     "GC": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 17, "state": "fresh" },
-      "trendcl": { "ageMin": 37, "state": "fresh" }
+      "orb": { "ageMin": 52, "state": "stale" },
+      "feed": { "ageMin": 52, "state": "stale" },
+      "regime": { "ageMin": 72, "state": "stale" },
+      "trendcl": { "ageMin": 97, "state": "stale" }
     },
     "CL": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 7, "state": "fresh" },
-      "trendcl": { "ageMin": 37, "state": "fresh" }
+      "orb": { "ageMin": 52, "state": "stale" },
+      "feed": { "ageMin": 52, "state": "stale" },
+      "regime": { "ageMin": 77, "state": "stale" },
+      "trendcl": { "ageMin": 97, "state": "stale" }
     }
   },
   "scalp": {
-    "ingestMin": 7,
-    "snapshotMin": 36,
+    "ingestMin": 52,
+    "snapshotMin": 66,
     "state": "ok"
   },
   "pushes": {
-    "counts": { "present": 8, "duplicated": 3, "pending": 1, "missing": 0 },
+    "counts": { "present": 7, "duplicated": 5, "pending": 1, "missing": 0 },
     "missing": [],
-    "duplicated": [ "pre-asia 2026-11-30 (2x, re-check/catch-up)", "pre-london 2026-12-01 (2x, re-check/catch-up)", "pre-ny 2026-11-30 (2x)" ]
+    "duplicated": [
+      "pre-asia 2026-11-30 (2x, re-check/catch-up)",
+      "pre-london 2026-12-01 (2x, re-check/catch-up)",
+      "pre-ny 2026-11-30 (2x)",
+      "pre-ny 2026-12-01 (2x, re-check/catch-up)",
+      "crypto-ny 2026-12-01 (2x)"
+    ]
   },
-  "issues": [],
+  "issues": [
+    "snapshot VIEJO (51 min)",
+    "webhook lento (52 min)",
+    "orb/feed stale en NQ/ES/YM/GC/CL (52 min, consecuencia del snapshot viejo)",
+    "regime stale en NQ/ES/YM/GC/CL (72-77 min)",
+    "trendcl@GC stale (97 min)",
+    "trendcl@CL stale (97 min)"
+  ],
   "note": {
-    "es": "Martes 02:38 CT: snapshot fresco (7 min), los 5 símbolos fresh en orb/feed/regime/trendcl, webhook ok (7 min), news ok (20 eventos, 22 min), scalp ok (ingest 7 min, snapshot 36 min). SA pre-london salió a las 07:20Z con un re-check a las 07:28Z (dentro de su franja, sin catch-up). Pushes: 8 present, 3 duplicados (pre-asia 30-nov, pre-london hoy, pre-ny 30-nov, todos re-check/catch-up sin impacto), 1 pending (este watchdog), 0 missing. Journal fresco (última entrada 01-dic 04:40Z). Zonas: ratio de reach máximo 0.13 (GC) en el plan pre-london, nada inalcanzable.",
-    "en": "Tuesday 02:38 CT: snapshot fresh (7 min), all 5 symbols fresh across orb/feed/regime/trendcl, webhook ok (7 min), news ok (20 events, 22 min), scalp ok (ingest 7 min, snapshot 36 min). SA pre-london ran at 07:20Z with a re-check at 07:28Z (within its slot, no catch-up needed). Pushes: 8 present, 3 duplicates (pre-asia Nov 30, pre-london today, pre-ny Nov 30, all re-check/catch-up, no impact), 1 pending (this watchdog), 0 missing. Journal fresh (latest entry Dec 1 04:40Z). Zones: max reach ratio 0.13 (GC) in the pre-london plan, nothing unreachable."
+    "es": "Martes 09:37 CT: el snapshot de market.json quedo VIEJO (51 min, ultimo builtAt 14:45Z) mientras otros crons (intraday plan, zone-watch, shocks) siguieron corriendo hasta las 15:30Z sin un nuevo commit 'market snapshot' - pinta a que el cron de Netlify sa-bus-snapshot se cortó, todo lo de abajo es sospechoso por eso. Webhook lento (52 min). Los 5 símbolos van stale en orb/feed (52 min) y regime (72-77 min); trendcl stale en GC y CL (97 min), fresh en NQ/ES/YM. News ok (20 eventos, 51 min). Scalp ok (ingest 52 min, snapshot 66 min, bajo el umbral de atascado). SA pre-ny salió a tiempo (13:50Z, re-check 14:06Z), sin catch-up. Pushes: 7 present, 5 duplicados (todos re-check/catch-up sin impacto), 1 pending (este watchdog), 0 missing. Journal fresco (30-nov). Zonas: ratio de reach máximo 0.85 (CL, ya en AVOID) y 0.74 (GC, WAIT), nada inalcanzable.",
+    "en": "Tuesday 09:37 CT: the market.json snapshot went STALE (51 min, last builtAt 14:45Z) while other crons (intraday plan, zone-watch, shocks) kept running through 15:30Z with no new 'market snapshot' commit - looks like the Netlify sa-bus-snapshot cron cut off, so everything below is suspect because of it. Webhook slow (52 min). All 5 symbols are stale on orb/feed (52 min) and regime (72-77 min); trendcl stale on GC and CL (97 min), fresh on NQ/ES/YM. News ok (20 events, 51 min). Scalp ok (ingest 52 min, snapshot 66 min, under the stuck threshold). SA pre-ny ran on time (13:50Z, re-check 14:06Z), no catch-up needed. Pushes: 7 present, 5 duplicates (all re-check/catch-up, no impact), 1 pending (this watchdog), 0 missing. Journal fresh (Nov 30). Zones: max reach ratio 0.85 (CL, already AVOID) and 0.74 (GC, WAIT), nothing unreachable."
   }
 }
