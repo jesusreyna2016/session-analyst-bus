@@ -135,6 +135,16 @@ Las alertas de cripto disparan 24/7, así que esto aplica también en finde.
   revisa sus alertas en TradingView"`.
 - `ok` — lo demás.
 
+## Causa conocida: Netlify sin créditos (confirmado 2026-12-07 por Jesus)
+Si `builtAt` VIEJO + webhook `silencioso` + scalp `atascado` aparecen todos a la vez, con las
+mismas marcas de tiempo congeladas (snapshot, orb, feed y scalp ingest/snapshot todos detenidos
+desde el mismo instante, sin ningún símbolo fresco, nada realmente `frozen` vía PDH/PDL) y sin
+recuperarse corrida tras corrida: ya se confirmó una vez (2026-12-07) que la causa fue que se
+agotaron los créditos/plan de Netlify, no un bug del pipeline ni de una fuente puntual. Si el
+patrón calza, menciona esta causa conocida en `note` ("probable Netlify sin créditos, como el
+2026-12-07") en vez de tratarlo como misterio nuevo a diagnosticar desde cero. Esto NO cambia
+`status` ni silencia las notificaciones de rigor (sección de abajo): solo ajusta el tono/mensaje.
+
 ## STEROIDS · alcance de zona
 El Session Analyst debe aplicar `method/reachability.md` en cada corrida. Si `plans/latest.json` trae `zones[0]` con reach inalcanzable (ratio>0.9) y verdict no es AVOID/WAIT con "sin borde a tiro", marca warn en health (`reach.unactionable=true`).
 
