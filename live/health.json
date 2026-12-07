@@ -1,82 +1,84 @@
 {
-  "checkedAt": "2026-12-07T15:36:51Z",
+  "checkedAt": "2026-12-07T23:37:29Z",
   "status": "down",
   "snapshot": {
     "builtAt": "2026-12-07T07:15:28.997Z",
-    "ageMin": 501,
+    "ageMin": 982,
     "state": "VIEJO"
   },
   "webhook": {
-    "lastSeenMin": 502,
+    "lastSeenMin": 982,
     "state": "silencioso"
   },
   "news": {
-    "ageMin": 526,
+    "ageMin": 1007,
     "count": 27,
     "state": "stale"
   },
   "sa": {
-    "lastRun": "2026-12-07T13:57:24.000Z",
-    "runType": "pre-ny",
+    "lastRun": "2026-12-07T22:07:56.000Z",
+    "runType": "pre-asia",
     "lateBy": null
   },
   "sources": {
     "NQ": {
-      "orb": { "ageMin": 502, "state": "dead" },
-      "feed": { "ageMin": 502, "state": "dead" },
-      "regime": { "ageMin": 527, "state": "dead" },
-      "trendcl": { "ageMin": 508, "state": "dead" }
+      "orb": { "ageMin": 982, "state": "dead" },
+      "feed": { "ageMin": 982, "state": "dead" },
+      "regime": { "ageMin": 1007, "state": "dead" },
+      "trendcl": { "ageMin": 989, "state": "dead" }
     },
     "ES": {
-      "orb": { "ageMin": 502, "state": "dead" },
-      "feed": { "ageMin": 502, "state": "dead" },
-      "regime": { "ageMin": 512, "state": "dead" },
-      "trendcl": { "ageMin": 514, "state": "dead" }
+      "orb": { "ageMin": 982, "state": "dead" },
+      "feed": { "ageMin": 982, "state": "dead" },
+      "regime": { "ageMin": 992, "state": "dead" },
+      "trendcl": { "ageMin": 995, "state": "dead" }
     },
     "GC": {
-      "orb": { "ageMin": 502, "state": "dead" },
-      "feed": { "ageMin": 502, "state": "dead" },
-      "regime": { "ageMin": 527, "state": "dead" },
-      "trendcl": { "ageMin": 512, "state": "dead" }
+      "orb": { "ageMin": 982, "state": "dead" },
+      "feed": { "ageMin": 982, "state": "dead" },
+      "regime": { "ageMin": 1007, "state": "dead" },
+      "trendcl": { "ageMin": 992, "state": "dead" }
     },
     "YM": {
-      "orb": { "ageMin": 502, "state": "dead" },
-      "feed": { "ageMin": 502, "state": "dead" },
-      "regime": { "ageMin": 527, "state": "dead" },
-      "trendcl": { "ageMin": 502, "state": "dead" }
+      "orb": { "ageMin": 982, "state": "dead" },
+      "feed": { "ageMin": 982, "state": "dead" },
+      "regime": { "ageMin": 1007, "state": "dead" },
+      "trendcl": { "ageMin": 982, "state": "dead" }
     },
     "CL": {
-      "orb": { "ageMin": 502, "state": "dead" },
-      "feed": { "ageMin": 502, "state": "dead" },
-      "regime": { "ageMin": 507, "state": "dead" },
-      "trendcl": { "ageMin": 517, "state": "dead" }
+      "orb": { "ageMin": 982, "state": "dead" },
+      "feed": { "ageMin": 982, "state": "dead" },
+      "regime": { "ageMin": 987, "state": "dead" },
+      "trendcl": { "ageMin": 997, "state": "dead" }
     }
   },
   "scalp": {
-    "ingestMin": 502,
-    "snapshotMin": 516,
+    "ingestMin": 982,
+    "snapshotMin": 996,
     "state": "atascado"
   },
   "pushes": {
     "counts": {
-      "duplicated": 2,
-      "present": 9,
+      "duplicated": 4,
+      "present": 7,
       "pending": 1
     },
     "missing": [],
     "duplicated": [
       "pre-asia 2026-12-06 (2x, re-check/catch-up)",
-      "pre-ny 2026-12-07 (2x, re-check/catch-up)"
+      "pre-asia 2026-12-07 (2x, re-check/catch-up)",
+      "pre-ny 2026-12-07 (2x, re-check/catch-up)",
+      "watchdog 2026-12-07 09:30 (2x)"
     ]
   },
   "issues": [
-    "snapshot VIEJO (501 min) · cron sa-bus-snapshot de Netlify sigue parado desde 01:15 CT, todo lo de abajo hereda esta edad",
-    "webhook silencioso (502 min)",
-    "scalp bus atascado (516 min)",
-    "news stale (526 min)"
+    "snapshot VIEJO (982 min) · Netlify sa-bus-snapshot sigue caído desde 01:15 CT, causa conocida (sin créditos, confirmada 2026-12-07), ahora ~16.4 h",
+    "webhook silencioso (982 min)",
+    "scalp bus atascado (996 min)",
+    "news stale (1007 min)"
   ],
   "note": {
-    "es": "Lunes 09:36 CT, día hábil: status down y empeorando. El snapshot (builtAt) lleva 501 min (~8.4 h) sin reconstruirse: es el mismo corte del cron 'sa-bus-snapshot' de Netlify ya visto a las 02:30 CT (entonces 84 min) que sigue sin resolverse. Eso explica en cascada que orb/feed (502 min), regime (507-527 min) y trendcl (502-517 min) salgan 'dead' en los 5 símbolos, que el webhook salga 'silencioso' (502 min) y que news salga 'stale' (526 min): un solo corte de raíz, no 5 fallas distintas. PDH/PDL de orb coincide con feed.raw en los 5, nada frozen de verdad (solo viejo). Scalp CC sale 'atascado' (ingest 502 min, snapshot 516 min), muy probablemente el mismo corte de Netlify. pre-ny SÍ salió (commits 'sa pre-ny 2026-12-07' 07:37 CT y re-check 07:57 CT, dentro de ventana): sin catch-up, no se rehace una corrida que ya salió. Journal fresco (~11 h), sin gaps. Sin issue STEROIDS (zonas con reach null en todas). check_pushes (26h) sin missing, 2 duplicados inocuos (pre-asia re-disparo, pre-ny re-check); el watchdog propio sale 'pending' (esta corrida). Se notificó a Jesus: la caída de Netlify lleva más de 8 h sin resolverse.",
-    "en": "Monday 09:36 CT, business day: status down and getting worse. The snapshot (builtAt) has gone 501 min (~8.4 h) without rebuilding: the same Netlify 'sa-bus-snapshot' cron outage already seen at 02:30 CT (84 min then) is still unresolved. That cascades into orb/feed (502 min), regime (507-527 min) and trendcl (502-517 min) showing 'dead' across all 5 symbols, the webhook showing 'silencioso' (502 min) and news showing 'stale' (526 min): one root outage, not 5 separate failures. orb PDH/PDL matches feed.raw on all 5, nothing genuinely frozen (just old). Scalp CC shows 'atascado' (ingest 502 min, snapshot 516 min), most likely the same Netlify outage. pre-ny DID run (commits 'sa pre-ny 2026-12-07' at 07:37 CT and a 07:57 CT re-check, within window): no catch-up — a run that already happened is never redone. Journal fresh (~11 h), no gaps. No STEROIDS issue (reach is null on every zone). check_pushes (26h) shows no missing routines, 2 harmless duplicates (pre-asia re-fire, pre-ny re-check); this slot's own watchdog shows as 'pending' (this run). Jesus was notified: the Netlify outage has now lasted over 8 hours unresolved."
+    "es": "Lunes 17:37 CT, día hábil: status down, sin cambios de fondo pero empeorando. La caída de Netlify (cron 'sa-bus-snapshot') sigue sin resolverse: builtAt lleva 982 min (~16.4 h) parado desde las 01:15 CT, frente a los 501 min (~8.4 h) del check de 09:36 CT — es la misma causa conocida (sin créditos, confirmada 2026-12-07), no 5 fallas nuevas: orb/feed/regime/trendcl salen 'dead' en los 5 símbolos, el webhook 'silencioso' (982 min) y scalp 'atascado' (ingest 982 min, snapshot 996 min) heredan el mismo corte. PDH/PDL de orb coincide con feed.raw en los 5, nada realmente frozen, solo viejo. pre-asia SÍ salió dentro de ventana (commits 15:39/16:08 CT, re-check) con ok:false por los datos congelados: no se rehace una corrida que ya salió. Journal fresco (~19 h, hasta 2026-12-06, sin gaps). Sin issue STEROIDS (reach null en todas las zonas). check_pushes (26 h) sin missing, 4 duplicados inocuos (re-checks/re-disparos de pre-asia×2, pre-ny y el watchdog de las 09:30). Se notificó de nuevo a Jesus: la caída de Netlify ya pasa de 16 h sin resolverse.",
+    "en": "Monday 17:37 CT, business day: status down, no structural change but worsening. The Netlify outage ('sa-bus-snapshot' cron) remains unresolved: builtAt has been stuck 982 min (~16.4 h) since 01:15 CT, up from 501 min (~8.4 h) at the 09:36 CT check — same known cause (out of credits, confirmed 2026-12-07), not 5 new failures: orb/feed/regime/trendcl show 'dead' across all 5 symbols, the webhook is 'silencioso' (982 min) and scalp is 'atascado' (ingest 982 min, snapshot 996 min), all inheriting the same outage. orb PDH/PDL matches feed.raw on all 5, nothing genuinely frozen, just old. pre-asia DID run within window (15:39/16:08 CT commits, re-check) with ok:false due to the frozen data: a run that already happened is never redone. Journal fresh (~19 h, through 2026-12-06, no gaps). No STEROIDS issue (reach null on every zone). check_pushes (26 h) shows no missing routines, 4 harmless duplicates (pre-asia re-fires x2, pre-ny and the 09:30 watchdog). Jesus was notified again: the Netlify outage is now past 16 hours unresolved."
   }
 }
