@@ -1,0 +1,79 @@
+{
+  "schema": "crypto-plan-1",
+  "runType": "crypto-close",
+  "builtAt": "2026-12-08T01:35:00Z",
+  "date": "2026-12-08",
+  "slot": "close",
+  "validUntil": "2026-12-08T14:45:00Z",
+  "dataHealth": {
+    "snapshotAgeMin": 1100,
+    "stale": [],
+    "missing": [
+      "orb@ETHUSDT (1100min)",
+      "feed@ETHUSDT (1100min)",
+      "regime@ETHUSDT (1110min)",
+      "trendcl@ETHUSDT (1115min)",
+      "orb@BTCUSDT (1100min)",
+      "feed@BTCUSDT (1100min)",
+      "regime@BTCUSDT (1110min)",
+      "trendcl@BTCUSDT (1115min)"
+    ],
+    "notes": [
+      {
+        "es": "Corte de raiz sin cambio desde ayer: el cron sa-bus-snapshot de Netlify sigue parado desde las 01:15 CT (07:15 UTC) del lunes 07-dic (sin creditos, ya documentado en method/watchdog.md y confirmado otra vez en live/health.json a las 23:37 UTC, status down). live/market.json, bars/2026-12-07.json, live/shock.json y news.json comparten el mismo builtAt congelado (07:07-07:15 UTC del 07-dic) y no se movieron en mas de 18 horas. Resultado: ETH y BTC quedan sin feed y sin orb frescas los dos (regla de la seccion 1 de crypto.md), asi que esta corrida escribe instruments vacios, sin zonas ni sesgo nuevo. No se usa ningun dato del snapshot congelado para puntuar ni para subir conviccion.",
+        "en": "Same root outage as yesterday, unchanged: Netlify's sa-bus-snapshot cron has been down since 01:15 CT (07:15 UTC) Monday Dec 7 (out of credits, documented in method/watchdog.md and confirmed again in live/health.json at 23:37 UTC, status down). live/market.json, bars/2026-12-07.json, live/shock.json and news.json all share the same frozen builtAt (07:07-07:15 UTC Dec 7) and have not moved in over 18 hours. Result: both ETH and BTC are left without fresh feed or orb (crypto.md section 1 hard rule), so this run writes empty instruments, no new zones or bias. Nothing from the frozen snapshot is used to score or to raise conviction."
+      },
+      {
+        "es": "macro.crypto y news.headlines del mismo snapshot tienen la misma edad (mas de 18 horas): no se citan como contexto vigente. El ultimo dato real (fondeo con cortos cargados en las dos monedas, miedo extremo en 6, DVOL 89.75 bajando, hueco de CME de ETH -6.94%, titular de la Fundacion Ethereum/Vitalik sobre la criptografia BN254) ya aparece calificado en graded.line; no se repite aqui como si fuera de hoy.",
+        "en": "macro.crypto and news.headlines from the same snapshot are equally stale (over 18 hours): not cited as current context. The last real reading (both coins' funding shorts-crowded, extreme fear at 6, DVOL 89.75 falling, ETH's CME gap -6.94%, the Ethereum Foundation/Vitalik BN254 cryptography headline) is already covered in graded.line; it is not repeated here as if it were today's."
+      }
+    ]
+  },
+  "summary": {
+    "es": "Sin feed cripto: el cron de datos de Netlify lleva mas de 18 horas caido (desde las 07:15 UTC de ayer, sin creditos, ya documentado por el watchdog), asi que ETH y BTC no tienen ni feed ni perfil frescos para armar zonas o sesgo. Este plan cierra el dia cripto de ayer (2026-12-07): el rebote de la noche rompio con fuerza las dos ventas A+ citadas (VAH de ayer en las dos monedas) y las predicciones de texto fueron 0/8, el peor resultado posible. No hay nada operable hoy hasta que el feed vuelva: verifica el precio real en el exchange antes de cualquier decision. FOMC el miercoles 9 de diciembre (19:00 UTC) sigue siendo el evento de mayor impacto de la semana.",
+    "en": "No crypto feed: Netlify's data cron has been down for over 18 hours (since 07:15 UTC yesterday, out of credits, already logged by the watchdog), so ETH and BTC have no fresh feed or profile to build zones or bias from. This plan closes out yesterday's crypto day (2026-12-07): the overnight bounce broke hard through both cited A+ sells (yesterday's VAH on both coins) and the text predictions went 0/8, the worst possible result. Nothing is tradeable today until the feed returns: check the real exchange price before any decision. FOMC on Wednesday Dec 9 (19:00 UTC) remains the week's highest-impact event."
+  },
+  "focus": {
+    "sym": "ETHUSDT",
+    "setup": {
+      "es": "Sin setup: no hay feed para ETH ni para BTC desde hace mas de 18 horas. No persigas el ultimo precio conocido (1,496.49 ETH, 48,327.45 BTC, de antes del corte): verifica el precio real en el exchange y espera a que el feed vuelva antes de operar con este plan.",
+      "en": "No setup: there has been no feed for ETH or BTC for over 18 hours. Do not chase the last known price (1,496.49 ETH, 48,327.45 BTC, from before the outage): check the real exchange price and wait for the feed to come back before trading off this plan."
+    }
+  },
+  "riskWindow": null,
+  "cryptoContext": {
+    "risk": "MEDIO",
+    "deriv": {
+      "es": "Sin dato en vivo (corte de datos de mas de 18 horas): el ultimo fondeo conocido, de antes del corte, tenia a ETH y BTC con los cortos cargados y el interes abierto subiendo en las dos. No se puede confirmar si eso sigue igual ahora.",
+      "en": "No live data (data outage over 18 hours): the last known reading, from before the outage, had ETH and BTC funding both shorts-crowded with open interest rising on both. Whether that still holds now cannot be confirmed."
+    },
+    "dvol": null,
+    "fearGreed": null,
+    "cmeGap": null,
+    "ethBtc24hPct": null,
+    "drivers": [],
+    "note": {
+      "es": "Riesgo marcado MEDIO por precaucion, no por un dato confirmado: el titular especifico de ETH (Fundacion Ethereum/Vitalik, criptografia BN254) que mantenia el riesgo en ALTO ya salio de su ventana automatica de 24 horas, y con el feed muerto no hay forma de saber si apareceio algo nuevo (hackeo, ETF, regulacion) en las ultimas horas. Trata cualquier operacion como si el riesgo fuera alto hasta confirmar precio y noticias reales.",
+      "en": "Risk marked MEDIUM out of caution, not from a confirmed reading: the ETH-specific headline (Ethereum Foundation/Vitalik, BN254 cryptography) that kept risk HIGH has already left its automatic 24h window, and with the feed dead there is no way to know whether anything new (hack, ETF, regulation) showed up in the last few hours. Treat any trade as if risk were high until real price and news are confirmed."
+    }
+  },
+  "personal": {
+    "patternId": "se-me-escapa",
+    "note": {
+      "es": "Sin plan operable hoy por el corte de datos: si el precio se mueve fuerte y aparece el gatillo verbal de 'esto se me escapa', es senal de quedarse fuera, no de perseguir sin niveles reales que confirmar.",
+      "en": "No workable plan today because of the data outage: if price moves hard and the verbal trigger 'it's getting away from me' shows up, that is a signal to stay out, not to chase without real levels to confirm."
+    },
+    "capLine": {
+      "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
+      "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+    }
+  },
+  "instruments": {},
+  "graded": {
+    "plan": "2026-12-07",
+    "line": {
+      "es": "Califique 2026-12-07 (close y ny) con datos parciales, el bus se cayo a las 07:15 UTC de ese dia: sesgo automatico 2/2 (acerto el rebote en las dos monedas), predicciones de texto 0/8 (los dos techos citados se rompieron con fuerza) y zonas 0/8 (las dos ventas A+ del VAH de ayer rotas sin reclamar en las dos monedas). Precision acumulada: 76/232 predicciones (33%), 59/266 zonas (22%).",
+      "en": "Graded 2026-12-07 (close and ny) with partial data, the bus went down at 07:15 UTC that day: auto bias 2/2 (called the bounce right on both coins), text predictions 0/8 (both cited ceilings broke hard), zones 0/8 (both A+ sells at yesterday's VAH broke without reclaiming on both coins). Cumulative accuracy: 76/232 predictions (33%), 59/266 zones (22%)."
+    }
+  }
+}
