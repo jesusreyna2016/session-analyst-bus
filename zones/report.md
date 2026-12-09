@@ -1,8 +1,8 @@
 # Zonas de Mi Mesa · reporte del agente
 
-Generado 2026-12-08T02:34:02Z · pesos `v1` · en prueba `s1`
+Generado 2026-12-09T02:33:50Z · pesos `v1` · en prueba `s1`
 
-30 dias · 9721 zonas · 1167 armadas (929 resueltas, 238 abiertas) · 1989 trades de Mi Mesa.
+31 dias · 10355 zonas · 1263 armadas (1003 resueltas, 260 abiertas) · 1989 trades de Mi Mesa.
 
 `·` = muestra menor a 20: no sacar conclusiones. Acierto con intervalo 95% (Wilson). E[R] = R promedio por setup.
 
@@ -10,44 +10,44 @@ Generado 2026-12-08T02:34:02Z · pesos `v1` · en prueba `s1`
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| Todos | 929 | 66% (62%–69%) | 0.677 | 2.97 |
-| Ultimos dias (desde 2026-11-24) | 591 | 64% (60%–68%) | 0.643 | 2.78 |
-| Tocadas que NUNCA se armaron | 865 | 62% (59%–65%) | 0.508 | 2.34 |
+| Todos | 1003 | 66% (63%–69%) | 0.684 | 3.02 |
+| Ultimos dias (desde 2026-11-25) | 631 | 65% (61%–68%) | 0.659 | 2.86 |
+| Tocadas que NUNCA se armaron | 929 | 62% (59%–65%) | 0.512 | 2.35 |
 
 ### Por grado
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| A | 530 | 64% (60%–68%) | 0.628 | 2.77 |
-| A+ | 91 | 60% (50%–70%) | 0.553 | 2.4 |
-| B | 308 | 69% (64%–74%) | 0.798 | 3.59 |
+| A | 567 | 65% (61%–69%) | 0.628 | 2.79 |
+| A+ | 101 | 61% (52%–70%) | 0.58 | 2.5 |
+| B | 335 | 70% (64%–74%) | 0.808 | 3.66 |
 
 ### Por mercado
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| BTCUSDT | 165 | 62% (55%–70%) | 0.598 | 2.59 |
-| CL | 35 | 69% (52%–81%) | 0.847 | 3.69 |
-| ES | 142 | 67% (59%–74%) | 0.697 | 3.11 |
-| ETHUSDT | 237 | 63% (57%–69%) | 0.614 | 2.67 |
-| GC | 109 | 70% (60%–78%) | 0.769 | 3.54 |
-| NQ | 182 | 65% (58%–71%) | 0.641 | 2.82 |
-| YM | 59 | 75% (62%–84%) | 0.946 | 4.72 |
+| BTCUSDT | 176 | 63% (56%–70%) | 0.603 | 2.63 |
+| CL | 42 | 71% (56%–83%) | 0.908 | 4.18 |
+| ES | 150 | 67% (59%–74%) | 0.69 | 3.07 |
+| ETHUSDT | 255 | 64% (57%–69%) | 0.615 | 2.69 |
+| GC | 117 | 70% (61%–78%) | 0.774 | 3.59 |
+| NQ | 199 | 66% (59%–72%) | 0.66 | 2.93 |
+| YM | 64 | 73% (62%–83%) | 0.925 | 4.48 |
 
 ### Por lado
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| long | 389 | 66% (61%–70%) | 0.689 | 3.0 |
-| short | 540 | 66% (62%–70%) | 0.669 | 2.95 |
+| long | 402 | 66% (61%–70%) | 0.687 | 3.0 |
+| short | 601 | 66% (62%–70%) | 0.681 | 3.03 |
 
 ### Por direccion
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| a favor | 464 | 63% (59%–68%) | 0.607 | 2.66 |
-| contra | 54 | 70% (57%–81%) | 0.938 | 4.17 |
-| neutral | 411 | 68% (63%–72%) | 0.722 | 3.23 |
+| a favor | 523 | 64% (60%–68%) | 0.623 | 2.73 |
+| contra | 56 | 71% (58%–82%) | 0.953 | 4.34 |
+| neutral | 424 | 68% (63%–72%) | 0.722 | 3.25 |
 
 ### Por regimen
 
@@ -55,26 +55,26 @@ Generado 2026-12-08T02:34:02Z · pesos `v1` · en prueba `s1`
 |---|---|---|---|---|
 | BEAR | 5 · | 80% (38%–96%) | 1.072 | 6.36 |
 | CHOP | 6 · | 50% (19%–81%) | 0.215 | 1.43 |
-| sin dato | 918 | 66% (63%–69%) | 0.678 | 2.98 |
+| sin dato | 992 | 66% (63%–69%) | 0.684 | 3.02 |
 
 ### Por regimen grafico
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| BEAR | 165 | 61% (53%–68%) | 0.559 | 2.42 |
-| BULL | 188 | 69% (62%–75%) | 0.825 | 3.67 |
-| CHOP | 62 | 76% (64%–85%) | 0.929 | 4.84 |
-| MIXED | 64 | 59% (47%–70%) | 0.574 | 2.41 |
+| BEAR | 195 | 61% (54%–68%) | 0.542 | 2.39 |
+| BULL | 199 | 70% (64%–76%) | 0.866 | 3.92 |
+| CHOP | 67 | 75% (63%–84%) | 0.905 | 4.57 |
+| MIXED | 92 | 64% (54%–73%) | 0.646 | 2.8 |
 | sin dato | 450 | 66% (61%–70%) | 0.639 | 2.86 |
 
 ### Por sesion
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| asia | 364 | 64% (59%–68%) | 0.647 | 2.78 |
-| london | 259 | 65% (59%–71%) | 0.679 | 2.95 |
-| ny | 259 | 70% (64%–76%) | 0.757 | 3.55 |
-| off | 47 | 57% (43%–70%) | 0.464 | 2.09 |
+| asia | 394 | 64% (59%–68%) | 0.64 | 2.76 |
+| london | 283 | 66% (60%–71%) | 0.705 | 3.08 |
+| ny | 276 | 71% (65%–76%) | 0.765 | 3.64 |
+| off | 50 | 58% (44%–71%) | 0.46 | 2.1 |
 
 ### Por grado x regimen
 
@@ -82,138 +82,138 @@ Generado 2026-12-08T02:34:02Z · pesos `v1` · en prueba `s1`
 |---|---|---|---|---|
 | A · BEAR | 5 · | 80% (38%–96%) | 1.072 | 6.36 |
 | A · CHOP | 4 · | 25% (5%–70%) | -0.495 | 0.34 |
-| A · sin dato | 521 | 65% (60%–69%) | 0.633 | 2.79 |
-| A+ · sin dato | 91 | 60% (50%–70%) | 0.553 | 2.4 |
+| A · sin dato | 558 | 65% (61%–69%) | 0.632 | 2.81 |
+| A+ · sin dato | 101 | 61% (52%–70%) | 0.58 | 2.5 |
 | B · CHOP | 2 · | 100% (34%–100%) | 1.635 | 99.0 |
-| B · sin dato | 306 | 69% (64%–74%) | 0.793 | 3.55 |
+| B · sin dato | 333 | 69% (64%–74%) | 0.803 | 3.62 |
 
 ### Por grado x direccion
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| A · a favor | 310 | 64% (59%–69%) | 0.616 | 2.72 |
-| A · neutral | 220 | 65% (58%–71%) | 0.646 | 2.84 |
-| A+ · a favor | 90 | 61% (51%–70%) | 0.57 | 2.47 |
+| A · a favor | 346 | 65% (60%–70%) | 0.616 | 2.75 |
+| A · neutral | 221 | 65% (59%–71%) | 0.647 | 2.86 |
+| A+ · a favor | 100 | 62% (52%–71%) | 0.596 | 2.57 |
 | A+ · neutral | 1 · | 0% (0%–79%) | -1.0 | – |
-| B · a favor | 64 | 62% (50%–73%) | 0.615 | 2.64 |
-| B · contra | 54 | 70% (57%–81%) | 0.938 | 4.17 |
-| B · neutral | 190 | 71% (64%–77%) | 0.82 | 3.83 |
+| B · a favor | 77 | 64% (52%–74%) | 0.691 | 2.9 |
+| B · contra | 56 | 71% (58%–82%) | 0.953 | 4.34 |
+| B · neutral | 202 | 71% (65%–77%) | 0.813 | 3.83 |
 
 ### Por grado x mercado
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| A · BTCUSDT | 90 | 60% (50%–70%) | 0.518 | 2.29 |
-| A · CL | 19 · | 58% (36%–77%) | 0.389 | 1.93 |
-| A · ES | 72 | 68% (57%–78%) | 0.731 | 3.29 |
-| A · ETHUSDT | 161 | 65% (57%–72%) | 0.624 | 2.76 |
-| A · GC | 65 | 69% (57%–79%) | 0.752 | 3.44 |
-| A · NQ | 89 | 58% (48%–68%) | 0.438 | 2.05 |
-| A · YM | 34 | 79% (63%–90%) | 1.119 | 6.44 |
-| A+ · BTCUSDT | 19 · | 58% (36%–77%) | 0.406 | 1.97 |
-| A+ · CL | 8 · | 88% (53%–98%) | 1.515 | 13.12 |
-| A+ · ES | 14 · | 57% (33%–79%) | 0.389 | 1.91 |
+| A · BTCUSDT | 93 | 60% (50%–70%) | 0.513 | 2.29 |
+| A · CL | 23 | 61% (41%–78%) | 0.437 | 2.12 |
+| A · ES | 75 | 68% (57%–78%) | 0.721 | 3.25 |
+| A · ETHUSDT | 174 | 65% (58%–72%) | 0.62 | 2.77 |
+| A · GC | 67 | 69% (57%–78%) | 0.747 | 3.38 |
+| A · NQ | 100 | 61% (51%–70%) | 0.493 | 2.26 |
+| A · YM | 35 | 77% (61%–88%) | 1.059 | 5.63 |
+| A+ · BTCUSDT | 21 | 57% (36%–76%) | 0.403 | 1.94 |
+| A+ · CL | 10 · | 90% (60%–98%) | 1.666 | 17.66 |
+| A+ · ES | 15 · | 53% (30%–75%) | 0.297 | 1.64 |
 | A+ · ETHUSDT | 18 · | 56% (34%–75%) | 0.428 | 1.96 |
 | A+ · GC | 12 · | 50% (25%–75%) | 0.361 | 1.72 |
-| A+ · NQ | 18 · | 67% (44%–84%) | 0.624 | 2.87 |
-| A+ · YM | 2 · | 50% (10%–90%) | 0.88 | 2.76 |
-| B · BTCUSDT | 56 | 68% (55%–79%) | 0.792 | 3.46 |
-| B · CL | 8 · | 75% (41%–93%) | 1.264 | 6.05 |
-| B · ES | 56 | 68% (55%–79%) | 0.73 | 3.27 |
-| B · ETHUSDT | 58 | 62% (49%–73%) | 0.645 | 2.7 |
-| B · GC | 32 | 78% (61%–89%) | 0.956 | 5.37 |
-| B · NQ | 75 | 72% (61%–81%) | 0.887 | 4.17 |
-| B · YM | 23 | 70% (49%–84%) | 0.697 | 3.29 |
+| A+ · NQ | 20 | 70% (48%–86%) | 0.668 | 3.23 |
+| A+ · YM | 5 · | 60% (23%–88%) | 0.732 | 2.83 |
+| B · BTCUSDT | 62 | 69% (57%–79%) | 0.807 | 3.63 |
+| B · CL | 9 · | 78% (45%–94%) | 1.27 | 6.71 |
+| B · ES | 60 | 68% (56%–79%) | 0.749 | 3.36 |
+| B · ETHUSDT | 63 | 62% (50%–73%) | 0.654 | 2.72 |
+| B · GC | 38 | 79% (64%–89%) | 0.951 | 5.52 |
+| B · NQ | 79 | 71% (60%–80%) | 0.868 | 3.98 |
+| B · YM | 24 | 71% (51%–85%) | 0.772 | 3.65 |
 
 ### Por chop
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| 50-61.8 | 313 | 66% (60%–70%) | 0.661 | 2.92 |
-| <50 tendencia | 502 | 64% (60%–69%) | 0.662 | 2.87 |
-| >=61.8 lateral | 114 | 71% (62%–79%) | 0.789 | 3.73 |
+| 50-61.8 | 340 | 65% (60%–70%) | 0.64 | 2.83 |
+| <50 tendencia | 544 | 66% (62%–70%) | 0.689 | 3.02 |
+| >=61.8 lateral | 119 | 71% (62%–78%) | 0.782 | 3.66 |
 
 ### Por estirado (ATR del VWAP)
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| 1-2 | 212 | 64% (57%–70%) | 0.562 | 2.57 |
-| <1 | 238 | 67% (61%–73%) | 0.645 | 2.97 |
-| >=2 | 479 | 66% (61%–70%) | 0.745 | 3.16 |
+| 1-2 | 231 | 63% (57%–69%) | 0.54 | 2.47 |
+| <1 | 259 | 68% (62%–73%) | 0.657 | 3.05 |
+| >=2 | 513 | 66% (62%–70%) | 0.762 | 3.27 |
 
 ### Por R hasta TP1
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| 1.5-2.5R | 360 | 64% (59%–69%) | 0.842 | 3.35 |
-| <1.5R | 489 | 68% (64%–72%) | 0.471 | 2.48 |
-| >=2.5R | 80 | 57% (47%–68%) | 1.194 | 3.81 |
+| 1.5-2.5R | 383 | 64% (60%–69%) | 0.848 | 3.39 |
+| <1.5R | 534 | 68% (64%–72%) | 0.479 | 2.52 |
+| >=2.5R | 86 | 58% (48%–68%) | 1.219 | 3.91 |
 
 ### Por distancia al crearse (ATR)
 
 | | n | acierto | E[R] | PF |
 |---|---|---|---|---|
-| 2-6 | 12 · | 67% (39%–86%) | 0.565 | 2.69 |
-| <2 | 914 | 66% (62%–69%) | 0.676 | 2.97 |
+| 2-6 | 13 · | 69% (42%–87%) | 0.619 | 3.01 |
+| <2 | 987 | 66% (63%–69%) | 0.682 | 3.01 |
 | >=6 | 3 · | 67% (21%–94%) | 1.493 | 5.48 |
 
 ## Confluencias: acierto con y sin cada nivel
 
 | nivel | n con | acierto con | acierto sin | diferencia |
 |---|---|---|---|---|
-| val | 101 | 75% | 64% | +11 pts |
-| pdMid | 76 | 75% | 65% | +10 pts |
-| pml | 26 | 73% | 65% | +8 pts |
-| sh5 | 274 | 70% | 64% | +7 pts |
-| mOpen | 53 | 72% | 65% | +6 pts |
-| pwh | 42 | 71% | 65% | +6 pts |
-| sh1h | 92 | 71% | 65% | +6 pts |
-| tdo | 176 | 70% | 65% | +5 pts |
-| wo | 77 | 70% | 65% | +5 pts |
-| ibl | 115 | 70% | 65% | +4 pts |
-| pdc | 159 | 69% | 65% | +4 pts |
-| onh | 143 | 69% | 65% | +4 pts |
-| f15m | 466 | 68% | 64% | +4 pts |
-| onl | 113 | 69% | 65% | +4 pts |
-| ibh | 106 | 69% | 65% | +4 pts |
-| gz | 38 | 68% | 66% | +3 pts |
-| vwap | 208 | 68% | 65% | +3 pts |
-| loL | 143 | 68% | 65% | +2 pts |
-| loH | 136 | 67% | 65% | +2 pts |
-| poc | 121 | 67% | 66% | +1 pts |
-| asL | 120 | 67% | 66% | +1 pts |
-| f4h | 127 | 66% | 66% | +0 pts |
-| vah | 106 | 65% | 66% | -1 pts |
-| sl5 | 211 | 65% | 66% | -1 pts |
-| asH | 150 | 65% | 66% | -1 pts |
-| do | 154 | 64% | 66% | -2 pts |
-| dval | 191 | 64% | 66% | -2 pts |
-| ema200 | 168 | 64% | 66% | -2 pts |
-| f5m | 524 | 65% | 67% | -2 pts |
-| vwapDn | 211 | 63% | 67% | -4 pts |
-| f1h | 267 | 62% | 67% | -4 pts |
-| ema50h | 91 | 62% | 66% | -5 pts |
-| vwapUp | 213 | 62% | 67% | -5 pts |
+| pdMid | 91 | 77% | 65% | +12 pts |
+| val | 116 | 75% | 65% | +10 pts |
+| pml | 26 | 73% | 66% | +7 pts |
+| mOpen | 53 | 72% | 66% | +6 pts |
+| ibh | 118 | 71% | 65% | +6 pts |
+| sh5 | 298 | 70% | 64% | +6 pts |
+| pwh | 42 | 71% | 66% | +6 pts |
+| onh | 166 | 70% | 65% | +5 pts |
+| sh1h | 92 | 71% | 66% | +5 pts |
+| wo | 81 | 70% | 66% | +5 pts |
+| f15m | 497 | 68% | 64% | +4 pts |
+| tdo | 199 | 69% | 65% | +4 pts |
+| pdc | 182 | 69% | 65% | +4 pts |
+| loH | 146 | 68% | 66% | +3 pts |
+| loL | 157 | 68% | 66% | +2 pts |
+| onl | 119 | 68% | 66% | +2 pts |
+| f4h | 137 | 67% | 66% | +1 pts |
+| ibl | 124 | 67% | 66% | +1 pts |
+| poc | 127 | 67% | 66% | +1 pts |
+| vwap | 228 | 67% | 66% | +1 pts |
+| asH | 173 | 66% | 66% | +0 pts |
+| vah | 119 | 66% | 66% | +0 pts |
+| gz | 41 | 66% | 66% | 0 pts |
+| do | 178 | 65% | 66% | -1 pts |
+| ema200 | 192 | 65% | 66% | -1 pts |
+| sl5 | 224 | 65% | 66% | -1 pts |
+| dval | 203 | 65% | 66% | -1 pts |
+| ema50h | 107 | 64% | 66% | -3 pts |
+| f1h | 279 | 64% | 67% | -3 pts |
+| f5m | 556 | 65% | 68% | -3 pts |
+| vwapUp | 236 | 63% | 67% | -4 pts |
+| vwapDn | 224 | 63% | 67% | -4 pts |
 | sh4h | 41 | 61% | 66% | -5 pts |
-| dvah | 222 | 61% | 67% | -6 pts |
-| pdh | 95 | 60% | 66% | -6 pts |
-| dpoc | 271 | 61% | 68% | -7 pts |
-| pdl | 94 | 60% | 66% | -7 pts |
-| sl4h | 71 | 59% | 66% | -7 pts |
-| sl1h | 91 | 58% | 66% | -8 pts |
-| pwl | 38 | 53% | 66% | -14 pts |
+| dvah | 245 | 62% | 67% | -5 pts |
+| pdh | 95 | 60% | 67% | -7 pts |
+| pdl | 97 | 60% | 67% | -7 pts |
+| dpoc | 298 | 61% | 68% | -7 pts |
+| sl4h | 71 | 59% | 67% | -7 pts |
+| pwl | 42 | 57% | 66% | -9 pts |
+| sl1h | 97 | 57% | 67% | -10 pts |
+| asL | 124 | 66% | 66% | 0 pts |
 
 ## Excursion
 
-Perdedoras: se movieron a favor 0.77R en promedio; 101 de 319 llegaron a +1R antes del stop. Ganadoras: en contra 0.26R en promedio (n 610).
+Perdedoras: se movieron a favor 0.76R en promedio; 106 de 340 llegaron a +1R antes del stop. Ganadoras: en contra 0.27R en promedio (n 663).
 
 ## Pesos activos vs en prueba (politica: tomar desde la calificacion)
 
 | desde | activos n | activos acierto | activos E[R] | prueba n | prueba acierto | prueba E[R] |
 |---|---|---|---|---|---|---|
-| A+ | 91 | 60% | 0.553 | 101 | 58% | 0.559 |
-| A | 621 | 64% | 0.617 | 598 | 64% | 0.625 |
-| B | 929 | 66% | 0.677 | 909 | 66% | 0.678 |
+| A+ | 101 | 61% | 0.58 | 110 | 61% | 0.618 |
+| A | 668 | 64% | 0.621 | 645 | 64% | 0.635 |
+| B | 1003 | 66% | 0.684 | 979 | 66% | 0.682 |
 
 ## Experimentos
 
@@ -242,23 +242,23 @@ Ejecucion (106 trades con zona resuelta): la zona gano y tu perdiste 37 veces; l
 
 ## Vivo: entrada ejecutable (orden limite)
 
-Las zonas del vivo repasadas sobre las velas de 5 min del bus (1452 tocadas y resueltas medidas, sin medir: sin velas en el bus 342). Limite en la entrada de la zona, puesta desde la vela del toque hasta la que resuelve la zona; sale en TP1 o al cierre que invalida (regla `rl` del historico). 'atraviesa' = el precio paso mas alla de la entrada; 'toca' = llego a ella. 'bracket' = stop y TP1 como ordenes reales (mecha al stop = -1R, stop y TP1 en la misma vela = stop). '+ BE a +1R' = el mismo bracket con el stop a la entrada en cuanto el precio toca +1R (desde la vela siguiente al llenado). 'parcial 1/2 en +1R + BE' = el plan de salida de Jesus (trader-profile.exitPlan): cobra la mitad en +1R si llega antes que TP1 y el resto va a BE hasta TP1. Llenado = de las zonas elegibles, en cuantas se lleno la orden; acierto y E[R] solo de las llenadas.
+Las zonas del vivo repasadas sobre las velas de 5 min del bus (1547 tocadas y resueltas medidas, sin medir: sin velas en el bus 385). Limite en la entrada de la zona, puesta desde la vela del toque hasta la que resuelve la zona; sale en TP1 o al cierre que invalida (regla `rl` del historico). 'atraviesa' = el precio paso mas alla de la entrada; 'toca' = llego a ella. 'bracket' = stop y TP1 como ordenes reales (mecha al stop = -1R, stop y TP1 en la misma vela = stop). '+ BE a +1R' = el mismo bracket con el stop a la entrada en cuanto el precio toca +1R (desde la vela siguiente al llenado). 'parcial 1/2 en +1R + BE' = el plan de salida de Jesus (trader-profile.exitPlan): cobra la mitad en +1R si llega antes que TP1 y el resto va a BE hasta TP1. Llenado = de las zonas elegibles, en cuantas se lleno la orden; acierto y E[R] solo de las llenadas.
 
 | | elegibles | llenado | n | acierto | E[R] | PF |
 |---|---|---|---|---|---|---|
-| limite, armadas (atraviesa) | 751 | 73% | 550 | 57% (53%–61%) | 0.215 | 1.35 |
-| limite, armadas (toca, regla del historico) | 751 | 74% | 554 | 58% (53%–62%) | 0.223 | 1.37 |
-| limite, armadas, bracket stop/TP1 | 751 | 73% | 550 | 52% (48%–56%) | 0.279 | 1.6 |
-| limite, armadas, bracket + BE a +1R | 751 | 73% | 550 | 47% (43%–51%) | 0.279 | 1.73 |
-| limite, armadas, parcial 1/2 en +1R + BE | 751 | 73% | 550 | 60% (56%–64%) | 0.263 | 1.69 |
-| limite, todas las tocadas (atraviesa) | 1452 | 73% | 1066 | 54% (51%–57%) | 0.137 | 1.22 |
-| gatillo (cierre de la vela de 5 min) | 751 | 98% | 735 | 62% (59%–66%) | -0.072 | 0.84 |
+| limite, armadas (atraviesa) | 800 | 74% | 593 | 58% (54%–62%) | 0.245 | 1.41 |
+| limite, armadas (toca, regla del historico) | 800 | 75% | 598 | 58% (55%–62%) | 0.252 | 1.43 |
+| limite, armadas, bracket stop/TP1 | 800 | 74% | 593 | 53% (49%–57%) | 0.301 | 1.66 |
+| limite, armadas, bracket + BE a +1R | 800 | 74% | 593 | 48% (44%–52%) | 0.3 | 1.81 |
+| limite, armadas, parcial 1/2 en +1R + BE | 800 | 74% | 593 | 61% (57%–65%) | 0.285 | 1.77 |
+| limite, todas las tocadas (atraviesa) | 1547 | 74% | 1146 | 55% (52%–58%) | 0.164 | 1.27 |
+| gatillo (cierre de la vela de 5 min) | 800 | 98% | 784 | 63% (59%–66%) | -0.062 | 0.86 |
 
 | grado | elegibles | limite llenado | limite n | limite acierto (IC 95%) | limite E[R] | bracket E[R] | gatillo n | gatillo E[R] | historico limite E[R] (armadas) |
 |---|---|---|---|---|---|---|---|---|---|
-| A+ | 75 | 77% | 58 | 52% (39%–64%) | 0.167 | 0.218 | 73 | -0.134 | 0.121 (n 468) |
-| A | 433 | 71% | 307 | 55% (49%–60%) | 0.123 | 0.233 | 424 | -0.125 | 0.269 (n 1622) |
-| B | 243 | 76% | 185 | 63% (56%–70%) | 0.384 | 0.374 | 238 | 0.04 | 0.208 (n 986) |
+| A+ | 84 | 77% | 65 | 52% (40%–64%) | 0.216 | 0.259 | 82 | -0.102 | 0.121 (n 468) |
+| A | 453 | 72% | 325 | 55% (50%–60%) | 0.127 | 0.25 | 444 | -0.127 | 0.269 (n 1622) |
+| B | 263 | 77% | 203 | 65% (58%–71%) | 0.442 | 0.396 | 258 | 0.063 | 0.208 (n 986) |
 
 ## Historico (backtest)
 
