@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-08T23:37:09Z",
-  "status": "ok",
+  "checkedAt": "2026-12-09T02:36:50Z",
+  "status": "warn",
   "snapshot": {
-    "builtAt": "2026-12-08T23:30:39.145Z",
-    "ageMin": 7,
+    "builtAt": "2026-12-09T02:15:30.336Z",
+    "ageMin": 21,
     "state": "OK"
   },
   "webhook": {
-    "lastSeenMin": 7,
-    "state": "ok"
+    "lastSeenMin": 22,
+    "state": "lento"
   },
   "news": {
     "ageMin": 36,
@@ -22,54 +22,58 @@
   },
   "sources": {
     "NQ": {
-      "orb": { "ageMin": 8, "state": "fresh" },
-      "feed": { "ageMin": 8, "state": "fresh" },
-      "regime": { "ageMin": 18, "state": "fresh" },
-      "trendcl": { "ageMin": 38, "state": "fresh" }
+      "orb": { "ageMin": 22, "state": "fresh" },
+      "feed": { "ageMin": 22, "state": "fresh" },
+      "regime": { "ageMin": 47, "state": "stale" },
+      "trendcl": { "ageMin": 32, "state": "fresh" }
     },
     "ES": {
-      "orb": { "ageMin": 8, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 17, "state": "fresh" },
-      "trendcl": { "ageMin": 7, "state": "fresh" }
+      "orb": { "ageMin": 22, "state": "fresh" },
+      "feed": { "ageMin": 22, "state": "fresh" },
+      "regime": { "ageMin": 27, "state": "fresh" },
+      "trendcl": { "ageMin": 27, "state": "fresh" }
     },
     "GC": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 18, "state": "fresh" },
-      "trendcl": { "ageMin": 37, "state": "fresh" }
+      "orb": { "ageMin": 22, "state": "fresh" },
+      "feed": { "ageMin": 22, "state": "fresh" },
+      "regime": { "ageMin": 37, "state": "fresh" },
+      "trendcl": { "ageMin": 35, "state": "fresh" }
     },
     "YM": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 8, "state": "fresh" },
-      "regime": { "ageMin": 17, "state": "fresh" },
+      "orb": { "ageMin": 22, "state": "fresh" },
+      "feed": { "ageMin": 22, "state": "fresh" },
+      "regime": { "ageMin": 47, "state": "stale" },
       "trendcl": { "ageMin": 37, "state": "fresh" }
     },
     "CL": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 18, "state": "fresh" },
+      "orb": { "ageMin": 22, "state": "fresh" },
+      "feed": { "ageMin": 22, "state": "fresh" },
+      "regime": { "ageMin": 47, "state": "stale" },
       "trendcl": { "ageMin": 37, "state": "fresh" }
     }
   },
   "scalp": {
-    "ingestMin": 7,
+    "ingestMin": 22,
     "snapshotMin": 36,
     "state": "ok"
   },
   "pushes": {
-    "counts": { "duplicated": 4, "present": 7, "pending": 1 },
+    "counts": { "duplicated": 3, "present": 9, "pending": 1 },
     "missing": [],
     "duplicated": [
-      "pre-asia 2026-12-07 (3x)",
       "pre-asia 2026-12-08 (2x, re-check/catch-up)",
       "pre-london 2026-12-08 (2x, re-check/catch-up)",
       "crypto-close 2026-12-07 (2x)"
     ]
   },
-  "issues": [],
+  "issues": [
+    "webhook lento (22 min)",
+    "regime@NQ stale (47 min)",
+    "regime@YM stale (47 min)",
+    "regime@CL stale (47 min)"
+  ],
   "note": {
-    "es": "Martes 17:37 CT, día hábil: todo fresco (7-8 min snapshot/webhook/orb/feed, 17-18 min regime, 7-38 min trendcl, news 36 min/28 eventos, scalp ingest 7 min/snapshot 36 min). pre-asia salió a tiempo (21:43Z, re-check 22:09Z, sin catch-up). check_pushes (26 h): sin missing, 4 duplicados inocuos (pre-asia 07-dic 3x, pre-asia 08-dic 2x re-check, pre-london 08-dic 2x re-check, crypto-close 07-dic 2x); el único pending es esta corrida. Journal al día (04:40Z). Sin issue STEROIDS (reach ratios 0.03-0.16, todos TACTICAL alcanzables). Sin notificación.",
-    "en": "Tuesday 17:37 CT, business day: everything fresh (7-8 min snapshot/webhook/orb/feed, 17-18 min regime, 7-38 min trendcl, news 36 min/28 events, scalp ingest 7 min/snapshot 36 min). pre-asia ran on time (21:43Z, re-check 22:09Z, no catch-up needed). check_pushes (26 h): no missing, 4 harmless duplicates (pre-asia Dec-7 3x, pre-asia Dec-8 2x re-check, pre-london Dec-8 2x re-check, crypto-close Dec-7 2x); the only pending slot is this run. Journal current (04:40Z). No STEROIDS issue (reach ratios 0.03-0.16, all TACTICAL and reachable). No notification sent."
+    "es": "Martes 20:36 CT, día hábil: snapshot/orb/feed frescos (21-22 min), pero webhook lento (22 min, lo más reciente de orb entre los 5) y regime de NQ/YM/CL stale (47 min; GC 37 min y ES 27 min siguen frescos); trendcl fresco en los 5 (27-37 min); news ok (36 min/28 eventos); scalp ok (ingest 22 min/snapshot 36 min). check_pushes (26 h): sin missing, 3 duplicados inocuos (pre-asia 08-dic 2x re-check, pre-london 08-dic 2x re-check, crypto-close 07-dic 2x); el único pending es esta corrida. Journal al día (actualizado hace ~22 h). Sin issue STEROIDS (reach ratios 0.027-0.16, todas las zonas primarias TACTICAL y alcanzables). SA: pre-asia corrió a tiempo (21:43Z, re-check 22:09Z, ok:true); esta franja (20:30 CT) solo vigila salud, sin catch-up. Sin notificación: son warn sueltos de stale/lento (primer check, no racha), nada down ni accionable.",
+    "en": "Tuesday 20:36 CT, business day: snapshot/orb/feed fresh (21-22 min), but webhook lento (22 min, the most recent orb update across the 5 symbols) and regime for NQ/YM/CL stale (47 min; GC at 37 min and ES at 27 min stay fresh); trendcl fresh across all 5 (27-37 min); news ok (36 min/28 events); scalp ok (ingest 22 min/snapshot 36 min). check_pushes (26 h): no missing, 3 harmless duplicates (pre-asia Dec-8 2x re-check, pre-london Dec-8 2x re-check, crypto-close Dec-7 2x); the only pending slot is this run. Journal current (updated ~22 h ago). No STEROIDS issue (reach ratios 0.027-0.16, all primary zones TACTICAL and reachable). SA: pre-asia ran on time (21:43Z, re-check 22:09Z, ok:true); this slot (20:30 CT) only checks health, no catch-up needed. No notification sent: these are standalone warn-level stale/lento readings (first check, not a streak), nothing down or actionable."
   }
 }
