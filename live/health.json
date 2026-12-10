@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-10T02:39:05Z",
-  "status": "warn",
+  "checkedAt": "2026-12-10T08:38:49Z",
+  "status": "down",
   "snapshot": {
-    "builtAt": "2026-12-10T02:15:26.145Z",
-    "ageMin": 24,
-    "state": "OK"
+    "builtAt": "2026-12-10T08:00:41.050Z",
+    "ageMin": 38,
+    "state": "VIEJO"
   },
   "webhook": {
-    "lastSeenMin": 24,
+    "lastSeenMin": 38,
     "state": "lento"
   },
   "news": {
@@ -16,62 +16,65 @@
     "state": "ok"
   },
   "sa": {
-    "lastRun": "2026-12-09T22:08:00Z",
-    "runType": "pre-asia",
+    "lastRun": "2026-12-10T07:33:36Z",
+    "runType": "pre-london",
     "lateBy": null
   },
   "sources": {
     "NQ": {
-      "orb": { "ageMin": 24, "state": "fresh" },
-      "feed": { "ageMin": 24, "state": "fresh" },
-      "regime": { "ageMin": 49, "state": "stale" },
-      "trendcl": { "ageMin": 34, "state": "fresh" }
+      "orb": { "ageMin": 39, "state": "stale" },
+      "feed": { "ageMin": 39, "state": "stale" },
+      "regime": { "ageMin": 39, "state": "fresh" },
+      "trendcl": { "ageMin": 38, "state": "fresh" }
     },
     "ES": {
-      "orb": { "ageMin": 24, "state": "fresh" },
-      "feed": { "ageMin": 24, "state": "fresh" },
+      "orb": { "ageMin": 38, "state": "stale" },
+      "feed": { "ageMin": 39, "state": "stale" },
       "regime": { "ageMin": 49, "state": "stale" },
-      "trendcl": { "ageMin": 34, "state": "fresh" }
+      "trendcl": { "ageMin": 38, "state": "fresh" }
     },
     "GC": {
-      "orb": { "ageMin": 24, "state": "fresh" },
-      "feed": { "ageMin": 24, "state": "fresh" },
-      "regime": { "ageMin": 49, "state": "stale" },
-      "trendcl": { "ageMin": 34, "state": "fresh" }
+      "orb": { "ageMin": 39, "state": "stale" },
+      "feed": { "ageMin": 38, "state": "stale" },
+      "regime": { "ageMin": 39, "state": "fresh" },
+      "trendcl": { "ageMin": 39, "state": "fresh" }
     },
     "YM": {
-      "orb": { "ageMin": 24, "state": "fresh" },
-      "feed": { "ageMin": 24, "state": "fresh" },
-      "regime": { "ageMin": 49, "state": "stale" },
-      "trendcl": { "ageMin": 34, "state": "fresh" }
+      "orb": { "ageMin": 39, "state": "stale" },
+      "feed": { "ageMin": 39, "state": "stale" },
+      "regime": { "ageMin": 39, "state": "fresh" },
+      "trendcl": { "ageMin": 38, "state": "fresh" }
     },
     "CL": {
-      "orb": { "ageMin": 24, "state": "fresh" },
-      "feed": { "ageMin": 24, "state": "fresh" },
+      "orb": { "ageMin": 39, "state": "stale" },
+      "feed": { "ageMin": 39, "state": "stale" },
       "regime": { "ageMin": 49, "state": "stale" },
       "trendcl": { "ageMin": 39, "state": "fresh" }
     }
   },
   "scalp": {
-    "ingestMin": 24,
-    "snapshotMin": 38,
+    "ingestMin": 38,
+    "snapshotMin": 68,
     "state": "ok"
   },
   "pushes": {
-    "counts": { "duplicated": 3, "present": 9, "pending": 1 },
+    "counts": { "duplicated": 4, "present": 7, "pending": 1 },
     "missing": [],
     "duplicated": [
       "pre-asia 2026-12-09 (2x, re-check/catch-up)",
       "pre-london 2026-12-09 (2x, re-check/catch-up)",
+      "pre-london 2026-12-10 (2x, re-check/catch-up)",
       "pre-ny 2026-12-09 (2x, re-check/catch-up)"
     ]
   },
   "issues": [
-    "webhook lento (24 min)",
-    "regime@NQ/ES/GC/YM/CL stale (49 min)"
+    "snapshot VIEJO (38 min)",
+    "webhook lento (38 min)",
+    "feed/orb@NQ/ES/GC/YM/CL stale (38-39 min)",
+    "regime@ES/CL stale (49 min)"
   ],
   "note": {
-    "es": "Miercoles 20:39 CT: snapshot fresco (24 min, OK), webhook lento (24 min, apenas sobre el umbral de 15 min, parece solo un ciclo de netlify algo mas lento, no un corte). orb/feed fresh en los 5 (NQ/ES/GC/YM/CL); regime stale en los 5 (~49 min, pasa el umbral de 45 por poco, probable solo retraso del heartbeat de 30 min, primer check asi, sin racha); trendcl fresh en todos. Franja 20:30: no vigila corrida del Session Analyst (asia-2 desactivada), ultima conocida es pre-asia 2026-12-09T22:08Z ok=true. check_pushes (26h): sin missing, 3 duplicados inocuos (pre-asia/pre-london/pre-ny 09-dic, todos re-disparo/re-check), el unico pending es esta propia corrida. News ok (38 min, 28 eventos). Journal al dia (updatedAt hace ~22h, cobertura continua hasta 08-dic). Scalp CC ok (ingest 24 min, snapshot 38 min). Sin issue STEROIDS (ratios 0.026-0.467, las 5 zonas primarias TACTICAL, verdicts WAIT).",
-    "en": "Wednesday 20:39 CT: snapshot fresh (24 min, OK), webhook lento/slow (24 min, just over the 15 min threshold, looks like a slightly slower netlify cycle, not an outage). orb/feed fresh across all 5 (NQ/ES/GC/YM/CL); regime stale across all 5 (~49 min, just past the 45 min threshold, likely just a lag on the 30 min heartbeat, first check like this, no streak yet); trendcl fresh everywhere. 20:30 slot: does not watch a Session Analyst run (asia-2 disabled), last known run is pre-asia 2026-12-09T22:08Z ok=true. check_pushes (26h): no missing, 3 harmless duplicates (pre-asia/pre-london/pre-ny Dec-9, all re-fire/re-check), the only pending slot is this watchdog run itself. News ok (38 min, 28 events). Journal current (updatedAt ~22h ago, continuous coverage through Dec-8). Scalp CC ok (ingest 24 min, snapshot 38 min). No STEROIDS issue (ratios 0.026-0.467, all 5 primary zones TACTICAL, verdicts WAIT)."
+    "es": "Jueves 02:38 CT: snapshot VIEJO (38 min, pasa el tope de 35; el cron sa-bus-snapshot de Netlify se salto las vueltas de 02:15 y 02:30 CT, ultimo commit de snapshot a las 02:00 CT) -> status down y todo lo de abajo es sospechoso por el mismo motivo. webhook lento (38 min, consistente con el snapshot viejo). orb/feed stale en los 5 (38-39 min); regime stale en ES/CL (49 min), fresh en NQ/GC/YM; trendcl fresh en los 5. PDH/PDL de orb vs feed coinciden en los 5: nada realmente frozen. No calza con la causa conocida del 07-dic (Netlify sin creditos): ahi webhook estaba silencioso y scalp atascado a la vez; aqui webhook solo lento (38 min) y scalp ok (ingest 38 min, snapshot 68 min), asi que parece solo 1-2 vueltas perdidas del cron de snapshot, no un corte total. Auto-reparacion: pre-london SI salio (commit sa pre-london 2026-12-10 a las 07:20Z + re-check 07:35Z, heartbeat ok=true), nada que rehacer. check_pushes (26h): sin missing, 4 duplicados inocuos (pre-asia/pre-london x2/pre-ny, todos re-check). Journal al dia (updatedAt hace 4h). Sin issue STEROIDS (ratios 0.0-0.16, zonas TACTICAL, los 5 en WAIT, CPI EEUU 07:30 CT hoy pesando en el bloqueo).",
+    "en": "Thursday 02:38 CT: snapshot VIEJO (38 min, over the 35 min cap; the Netlify sa-bus-snapshot cron skipped the 02:15 and 02:30 CT rounds, last snapshot commit at 02:00 CT) -> status down, and everything below is suspect for the same reason. webhook lento/slow (38 min, consistent with the stale snapshot). orb/feed stale across all 5 (38-39 min); regime stale on ES/CL (49 min), fresh on NQ/GC/YM; trendcl fresh across all 5. orb PDH/PDL matches feed's on all 5: nothing actually frozen. Doesn't match the known Dec-7 cause (Netlify out of credits): that time webhook was silencioso and scalp atascado together; here webhook is only lento (38 min) and scalp is ok (ingest 38 min, snapshot 68 min), so this looks like just 1-2 missed snapshot-cron rounds, not a full outage. Auto-repair: pre-london DID run (commit sa pre-london 2026-12-10 at 07:20Z + re-check at 07:35Z, heartbeat ok=true), nothing to redo. check_pushes (26h): no missing, 4 harmless duplicates (pre-asia/pre-london x2/pre-ny, all re-check). Journal current (updatedAt ~4h ago). No STEROIDS issue (ratios 0.0-0.16, all zones TACTICAL, all 5 on WAIT, US CPI at 07:30 CT today weighing on the block)."
   }
 }
