@@ -1,56 +1,59 @@
 {
-  "checkedAt": "2026-12-10T15:37:07Z",
-  "status": "ok",
-  "snapshot": { "builtAt": "2026-12-10T15:30:41.142Z", "ageMin": 6, "state": "OK" },
-  "webhook": { "lastSeenMin": 7, "state": "ok" },
-  "news": { "ageMin": 21, "count": 28, "state": "ok" },
-  "sa": { "lastRun": "2026-12-10T14:00:19Z", "runType": "pre-ny", "lateBy": null },
+  "checkedAt": "2026-12-10T23:32:03Z",
+  "status": "warn",
+  "snapshot": { "builtAt": "2026-12-10T23:15:27.790Z", "ageMin": 17, "state": "OK" },
+  "webhook": { "lastSeenMin": 17, "state": "lento" },
+  "news": { "ageMin": 42, "count": 28, "state": "ok" },
+  "sa": { "lastRun": "2026-12-10T22:06:58Z", "runType": "pre-asia", "lateBy": null },
   "sources": {
     "NQ": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 17, "state": "fresh" },
+      "orb": { "ageMin": 17, "state": "fresh" },
+      "feed": { "ageMin": 17, "state": "fresh" },
+      "regime": { "ageMin": 102, "state": "stale" },
       "trendcl": { "ageMin": 32, "state": "fresh" }
     },
     "ES": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 7, "state": "fresh" },
+      "orb": { "ageMin": 17, "state": "fresh" },
+      "feed": { "ageMin": 17, "state": "fresh" },
+      "regime": { "ageMin": 102, "state": "stale" },
       "trendcl": { "ageMin": 32, "state": "fresh" }
     },
     "GC": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 17, "state": "fresh" },
-      "trendcl": { "ageMin": 32, "state": "fresh" }
+      "orb": { "ageMin": 17, "state": "fresh" },
+      "feed": { "ageMin": 17, "state": "fresh" },
+      "regime": { "ageMin": 102, "state": "stale" },
+      "trendcl": { "ageMin": 27, "state": "fresh" }
     },
     "YM": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 17, "state": "fresh" },
+      "orb": { "ageMin": 17, "state": "fresh" },
+      "feed": { "ageMin": 17, "state": "fresh" },
+      "regime": { "ageMin": 102, "state": "stale" },
       "trendcl": { "ageMin": 32, "state": "fresh" }
     },
     "CL": {
-      "orb": { "ageMin": 7, "state": "fresh" },
-      "feed": { "ageMin": 7, "state": "fresh" },
-      "regime": { "ageMin": 12, "state": "fresh" },
-      "trendcl": { "ageMin": 32, "state": "fresh" }
+      "orb": { "ageMin": 17, "state": "fresh" },
+      "feed": { "ageMin": 17, "state": "fresh" },
+      "regime": { "ageMin": 102, "state": "stale" },
+      "trendcl": { "ageMin": 23, "state": "fresh" }
     }
   },
-  "scalp": { "ingestMin": 7, "snapshotMin": 36, "state": "ok" },
+  "scalp": { "ingestMin": 17, "snapshotMin": 31, "state": "ok" },
   "pushes": {
-    "counts": { "duplicated": 4, "present": 8, "pending": 1 },
+    "counts": { "duplicated": 4, "present": 7, "pending": 1 },
     "missing": [],
     "duplicated": [
       "pre-asia 2026-12-09 (2x, re-check/catch-up)",
+      "pre-asia 2026-12-10 (2x)",
       "pre-london 2026-12-10 (2x, re-check/catch-up)",
-      "pre-ny 2026-12-09 (2x, re-check/catch-up)",
       "pre-ny 2026-12-10 (2x, re-check/catch-up)"
     ]
   },
-  "issues": [],
+  "issues": [
+    "regime@NQ/ES/GC/YM/CL stale (102 min)",
+    "webhook lento (17 min)"
+  ],
   "note": {
-    "es": "Jueves 09:37 CT: todo fresco (snapshot 6 min, orb/feed 7 min en los 5, regime 7-17 min, trendcl 32 min en los 5 ya configurado fuera de NQ). PDH/PDL de orb vs feed coinciden en los 5: nada frozen. Webhook ok (7 min). News ok (21 min, 28 eventos). Scalp ok (ingest 7 min, snapshot 36 min). Auto-reparacion: pre-ny SI salio (commit 13:44Z + re-check 14:02Z tras el CPI de EEUU, heartbeat ok=true), nada que rehacer. check_pushes (26h): sin missing, 4 duplicados inocuos (pre-asia/pre-london/pre-ny x2, todos re-check/catch-up legitimos por el shock de CPI). Journal al dia (updatedAt hace ~11h). Plan latest (pre-ny): NQ/ES/GC en WAIT, YM/CL en AVOID por estiramiento >=2 ATR, ningun GO con zona inalcanzable -> sin issue STEROIDS.",
-    "en": "Thursday 09:37 CT: all fresh (snapshot 6 min, orb/feed 7 min across all 5, regime 7-17 min, trendcl 32 min across all 5, now configured outside NQ too). orb PDH/PDL matches feed's on all 5: nothing frozen. Webhook ok (7 min). News ok (21 min, 28 events). Scalp ok (ingest 7 min, snapshot 36 min). Auto-repair: pre-ny DID run (commit 13:44Z + re-check 14:02Z after the US CPI print, heartbeat ok=true), nothing to redo. check_pushes (26h): no missing, 4 harmless duplicates (pre-asia/pre-london/pre-ny x2, all legitimate re-check/catch-up from the CPI shock). Journal current (updatedAt ~11h ago). Latest plan (pre-ny): NQ/ES/GC on WAIT, YM/CL on AVOID for stretch >=2 ATR, no GO with an unreachable zone -> no STEROIDS issue."
+    "es": "Jueves 17:32 CT: snapshot fresco (17 min), orb/feed frescos en los 5 (17 min), PDH/PDL de orb vs feed coinciden en los 5 (nada frozen), trendcl fresco en los 5 (23-32 min). regime quedo stale en los 5 futuros (102 min, ultimo heartbeat 15:50 CT, sin pasar de 120) y el webhook de TradingView entro en lento (17 min, justo sobre el corte de 15) -> status warn, ninguno de los dos llega a down. News ok (42 min, 28 eventos). Scalp CC ok (ingest 17 min, snapshot 31 min). Auto-reparacion: pre-asia SI salio (commit 22:08:55Z + re-disparo, heartbeat ok=true, ~2 min de la hora de cron), nada que rehacer. check_pushes (26h): sin missing, 4 duplicados inocuos (pre-asia x2, pre-london y pre-ny con re-check), ninguno cambia status. Journal al dia (updatedAt hace ~19h, cubre hasta el 2026-12-08). Plan latest (pre-asia de mañana, sesion asia): los 5 en WAIT, ratios de alcance de zona 0.16-0.33 (bien lejos de 0.9) -> sin issue STEROIDS. Sin condicion de notificacion al celular.",
+    "en": "Thursday 17:32 CT: snapshot fresh (17 min), orb/feed fresh across all 5 (17 min), orb PDH/PDL matches feed's across all 5 (nothing frozen), trendcl fresh across all 5 (23-32 min). regime went stale on all 5 futures (102 min, last heartbeat 15:50 CT, still under 120) and the TradingView webhook slipped into lento/slow (17 min, just over the 15-min cut) -> status warn, neither reaches down. News ok (42 min, 28 events). Scalp CC ok (ingest 17 min, snapshot 31 min). Auto-repair: pre-asia DID run (commit 22:08:55Z + re-fire, heartbeat ok=true, ~2 min from its cron slot), nothing to redo. check_pushes (26h): no missing, 4 harmless duplicates (pre-asia x2, pre-london and pre-ny with a re-check), none of them change status. Journal current (updatedAt ~19h ago, covers through 2026-12-08). Latest plan (tomorrow's pre-asia, asia session): all 5 on WAIT, zone-reach ratios 0.16-0.33 (well clear of 0.9) -> no STEROIDS issue. No phone-notification condition met."
   }
 }
