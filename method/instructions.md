@@ -634,6 +634,14 @@ Campos de `feed.raw` (precios en el formato del símbolo; vacío = sin dato):
    alto impacto (o medio USD) que caiga en la sesión o en los ~45 min previos: título, hora CT
    y ventana de **manos fuera** (alto = −15 / +10 min · medio USD = −5 / +5). Clasifica el
    **riesgo de noticias de la sesión** (`newsRisk`).
+   **Semana que entra** (desde el 2026-12-12): ForexFactory solo publica la semana en curso, así
+   que el viernes y el fin de semana `news.events` no trae la siguiente. `news.eventsAhead[]`
+   (Nasdaq, próximos 9 días, solo USD: `title`, `ts`, `date` ET, `impact` high, o medium para
+   discursos de la Fed, `forecast`, `previous`, `timeKnown`) la cubre. Úsalo para los días que
+   `news.events` no trae (mismas ventanas de manos fuera y mismo `newsRisk`); si un dato está en
+   las dos listas, manda `news.events`. Nombra en `summary` los datos grandes de la semana que
+   entra (CPI, PPI, NFP, FOMC, PCE, GDP, ventas minoristas) en la corrida del viernes y del
+   domingo.
    **El país sale SOLO del campo `currency`** (regla dura): `USD` = EEUU; cualquier otro
    (`CAD`, `GBP`, `EUR`, `NZD`, `JPY`, `AUD`, `CHF`, `CNY`) es de ese país y se nombra así
    ("CPI de Canadá (CAD)", "Canada CPI (CAD)"). Nunca escribas "de EEUU"/"US" sin `currency`
@@ -740,6 +748,17 @@ Campos de `feed.raw` (precios en el formato del símbolo; vacío = sin dato):
        índices al menos `MEDIA` aunque no haya calendario.
      * **BTC** rompiendo `prevLow` con `chgPct` ≤ −3 % confirma risk-off (sobre todo de noche y
        en fin de semana); no lo uses solo.
+     * **Desde el 2026-12-12, SIN MEDIR** (solo `crossAsset.notes` y `counterCase`, nunca recorta
+       un GO ni la convicción hasta que `blindSpots` lo valide):
+       `ZT` (futuro del bono a 2 años, precio: sube = el mercado descuenta tipos más bajos, lo que
+       mueve la Fed; sube con el NQ = viento a favor, cae fuerte = presión). `SPY`, `RSP`, `IWM`,
+       `SMH` con el mismo esquema, y dos resúmenes: `breadth` (`rspMinusSpy` = igual peso menos
+       ponderado en %, `iwmChgPct`, `state` `narrow` ≤ −0.4 = suben pocas megacaps, `broad` ≥
+       +0.4 = sube casi todo, `normal`) y `leaders` (megacaps del NQ: NVDA, MSFT, AAPL, AMZN,
+       META, GOOGL, AVGO, TSLA; `up` / `down`, `best` / `worst` y `list` con el `chgPct` de cada
+       una). Un NQ subiendo con `breadth` `narrow` y 2-3 megacaps tirando = rally frágil: dilo
+       en `counterCase` del LONG; `leaders.down` ≥ 6 con un LONG de NQ, igual. `SMH` marca a los
+       semis (NVDA, AVGO): fuerte divergencia de `SMH` contra el NQ, nómbrala.
      * Resume el tono en `macroContext.crossAsset`: `{ tone: risk-on|risk-off|mixto, notes }`.
        Escribe además, por instrumento, `crossAsset` = `"with"` | `"against"` | `"mixed"`
        (el tono respecto al sesgo de ESE instrumento) en `macroContext.crossAsset.bySym`. Si va
