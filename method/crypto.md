@@ -124,6 +124,28 @@ apalancamiento). Todo sale de `live/market.json` → `macro.crypto` y `news.head
 - **Sentimiento** (`macro.crypto.fearGreed`: `value`, `label`, `prev`): ≤ 20 (miedo extremo) o
   ≥ 80 (codicia extrema) es contexto contrario: va en `counterCase`, no en el sesgo. Una caída
   de ≥ 15 puntos en un día = pánico reciente: las mechas hacia abajo se recompran más rápido.
+- **Datos nuevos del 2026-12-12, SIN MEDIR** (solo `counterCase`, `drivers` y `byContext`; no
+  suman confluencia ni cambian el grado hasta que `byContext` los valide con n ≥ 8, sección 4).
+  Si el bloque falta o trae `error`, dilo en `dataHealth.notes` y sigue sin él:
+  * **Liquidaciones** (`macro.crypto.ethLiq` / `btcLiq`, perps de OKX: `h1` / `h4` / `h24` con
+    `longsUsd` y `shortsUsd`, `longShare24h`, `windowH` = horas que de verdad cubre, la API pública
+    solo da las últimas; si `windowH` < 24, di "en las últimas N h"). Una barrida grande de un
+    lado (`longShare24h` ≥ 0.65 = se limpiaron largos, ≤ 0.35 = cortos) suele dejar ese lado sin
+    combustible: va en `counterCase` de la zona que perseguiría ese movimiento.
+  * **Prima de Coinbase** (`ethCbPremium` / `btcCbPremium`: `nowPct`, `avg24hPct`,
+    `avgPrev24hPct`; Coinbase USD contra OKX USDT): > +0.05 % y subiendo = compra de EE.UU.,
+    < −0.05 % y bajando = venta de EE.UU. Incluye el desvío del USDT: si las dos (ETH y BTC) se
+    mueven igual, puede ser el USDT y no flujo. Driver si contradice al sesgo.
+  * **ETF spot** (`etfFlows.btc` / `.eth`: `lastDay`, `lastM` en millones de USD, `sum5dM`,
+    `streak` = días seguidos con el mismo signo, + entradas, − salidas; DefiLlama, con un día de
+    retraso y sin datos el fin de semana). Racha de ≥ 3 días de salidas con un plan LONG va en
+    `counterCase`; nómbralo en `drivers` si `lastM` pasa de ±100 M (BTC) o ±50 M (ETH).
+  * **Vencimientos de opciones** (`ethOptions` / `btcOptions`: `next` = los 2 próximos de
+    Deribit, 08:00 UTC, y `biggest35d`; cada uno con `hoursTo`, `oiUsdM`, `putCall`, `maxPain`,
+    `maxPainDistPct`). Un vencimiento de ≥ 500 M (ETH) o ≥ 2 000 M (BTC) a ≤ 24 h: nómbralo en
+    `summary` y `riskWindow` de 1 h antes a 1 h después de las 08:00 UTC. El max pain solo sirve
+    cerca del vencimiento (≤ 48 h) y a ≤ 3 % del precio: entonces es un imán posible, como el gap
+    del CME (objetivo o predicción, nunca gatillo).
 - **Titulares cripto** (`news.headlines` con tag `crypto` + sub-tags `eth`, `hack`, `etf`,
   `regulation`, `liquidation`; fuentes CNBC, Cointelegraph, The Block, Decrypt, Google News):
   * `hack` de un exchange grande o de un protocolo de ETH en las últimas 24 h = `newsRisk`
@@ -212,7 +234,10 @@ Usa el `scorecard` como prior: si un tipo de zona o un lado lleva `n ≥ 8` con
 súmala a las claves del contexto que tenía SU plan (`cryptoContext` de la corrida anterior):
 `funding=<longs-crowded|shorts-crowded|neutral>` (de ETH), `fg=<fear|neutral|greed>` (≤ 40 /
 41-59 / ≥ 60), `dvol=<up|down>` (signo de `chg24h`), `gap=<above|below|none>` (spot respecto
-a `cmeClose`, `none` si |gapPct| < 1.5 o no aplica) y `headline=<hack|etf|regulation|none>`.
+a `cmeClose`, `none` si |gapPct| < 1.5 o no aplica) y `headline=<hack|etf|regulation|none>`, y desde el 2026-12-12: `liq=<longs|shorts|mixed>`
+(`longShare24h` ≥ 0.65 / ≤ 0.35 / resto, del símbolo de la zona), `cbp=<buy|sell|flat>` (prima
+`avg24hPct` > +0.05 / < −0.05 / resto), `etf=<in|out|flat>` (signo de `streak` si |`streak`| ≥ 2) y
+`expiry=<near|none>` (vencimiento de opciones grande a ≤ 24 h, ver 1b).
 Si el contexto de HOY coincide con una clave con `n ≥ 8` y `worked/n < 0.4`, baja la
 `conviction` un escalón y dilo con el número ("con funding cargado de largos mis zonas
 funcionan 3/9").
@@ -244,6 +269,8 @@ precio está lejos; **AVOID** si está en tierra de nadie o en chop sin borde a 
   "cryptoContext": { "risk": "BAJO|MEDIO|ALTO",
     "deriv": { "es": "funding neutral, OI de ETH -5 % en 24 h (cierres)", "en": "neutral funding, ETH OI -5% in 24h (closing)" },
     "dvol": n, "fearGreed": n, "cmeGap": { "price": n, "gapPct": n } | null, "ethBtc24hPct": n,
+    "flowCtx": { "ETHUSDT": { "liq": "longs|shorts|mixed|null", "cbp": "buy|sell|flat|null" },
+                 "BTCUSDT": { "liq": "…", "cbp": "…" }, "etf": "in|out|flat|null", "expiry": "near|none" },
     "drivers": [ { "theme": "hack|etf|regulation|liquidation|eth|geo|trump|fed", "headline": "...", "source": "...", "ageH": n,
                    "note": { "es": "...", "en": "..." } } ],
     "note": { "es": "...", "en": "..." } },
