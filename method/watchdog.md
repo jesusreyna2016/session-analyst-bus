@@ -1,5 +1,7 @@
 # Watchdog · vigilante de datos del bus
 
+> **Publica siempre en `main`.** Si la sesion arranca en otra rama (por ejemplo `claude/...`), igual sube a `main` con `git push origin HEAD:main`; un commit que se queda solo en una rama `claude/...` no lo lee nadie (el Command Center, Mi Mesa y las demas rutinas leen `main`). Al final comprueba con `git log origin/main -1` que tu commit esta ahi; si no, dilo en la primera linea de tu respuesta.
+
 Rutina mecánica, NO analítica. No opina de mercado. Solo comprueba que la
 tubería que alimenta al Command Center y al Session Analyst sigue viva, y deja
 el veredicto en `live/health.json` para que el Command Center lo pinte.
@@ -228,7 +230,7 @@ Junta varias causas en la misma línea con `·`. No notifiques `warn` sueltos ni
 git checkout main && git pull --rebase --autostash origin main
 # escribe live/health.json
 git add -A && git commit -m "watchdog <fecha-hora CT>"
-for i in $(seq 1 6); do git pull --rebase --autostash && git push && break; sleep 5; done
+for i in $(seq 1 6); do git pull --rebase --autostash origin main && git push origin HEAD:main && break; sleep 5; done
 git log origin/main -1 --oneline   # debe mostrar tu commit "watchdog"
 ```
 
