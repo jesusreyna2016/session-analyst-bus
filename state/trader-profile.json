@@ -1,7 +1,7 @@
 {
   "schema": "trader-profile-1",
   "note": "Shared profile of the trader, read by every agent (Session Analyst, Scalp CC, Plan Coach, Watchdog). Behavioral and rule data only: no balances, no P&L, no personal life, and no broker, firm or account details. Humans own `core`; the weekly run may only rewrite `observed`.",
-  "updatedAt": "2026-12-05T16:10:00Z",
+  "updatedAt": "2026-12-12T16:10:00Z",
   "core": {
     "instruments": [
       "NQ / NDX (Nasdaq 100)",
@@ -94,23 +94,23 @@
     }
   },
   "observed": {
-    "updatedBy": "weekly 2026-12-05",
-    "window": "2026-11-30..2026-12-04 (5 de 5 dias con entrada en live/journal.json byDay, a diferencia de semanas recientes con huecos; jueves 03-dic y viernes 04-dic llegaron via src:\"mfp\", sin clasificar sesgo/zona; lunes a miercoles tampoco clasificaron esta vez pese a no venir de mfp, updatedAt 2026-12-05T04:40:24Z)",
+    "updatedBy": "weekly 2026-12-12",
+    "window": "2026-12-07..2026-12-11 (SOLO 2 de 5 dias con entrada en live/journal.json byDay: lunes y martes, ambos via src:\"mfp\"; miercoles, jueves y viernes sin ninguna entrada, peor que el hueco de semanas recientes donde los 5 dias si tenian dato aunque sin clasificar; updatedAt del journal 2026-12-12T04:40:29Z)",
     "disciplinedPct": 0,
     "againstBiasRate": null,
     "outsideEdgeRate": null,
     "trend": {
-      "es": "Semana del 30-nov al 04-dic con dato real los 5 dias (131 trades: 29/37/19/39/7), pero NINGUN dia clasifico sesgo ni zona (graded=0 los 5), igual que el resto de la ventana de 45 dias: no se puede hablar de contra-sesgo ni fuera de zona de la semana, solo de conteos. disciplinedPct 0/5, overtrade y revenge TRUE los 5 dias, racha de perdidas peor 19 seguidas (martes 01-dic), fullStopRate semanal 54% (71/131), peor que el 37.8% acumulado de 45 dias. Sin mejora visible frente a semanas anteriores; la fuga de fondo (churn/revenge) sigue sin ceder.",
-      "en": "Week of Nov 30-Dec 4 with real data all 5 days (131 trades: 29/37/19/39/7), but NONE of the 5 days classified bias or zone (graded=0), same as the rest of the 45-day window: against-bias and outside-edge cannot be assessed for the week, only raw counts. disciplinedPct 0/5, overtrade and revenge TRUE all 5 days, worst losing streak 19 in a row (Tuesday Dec 1), weekly fullStopRate 54% (71/131), worse than the 45-day cumulative 37.8%. No visible improvement vs prior weeks; the underlying leak (churn/revenge) keeps showing no sign of easing."
+      "es": "Semana del 07 al 11-dic con dato real solo lunes y martes (38 trades: 23/15), miercoles a viernes sin ninguna entrada en el journal (justo los dias de FOMC, CPI y las reversiones). Los 2 dias con dato NO clasificaron sesgo ni zona (graded=0), igual que el resto de la ventana: no se puede hablar de contra-sesgo ni fuera de zona, solo de conteos. disciplinedPct 0/2, overtrade y revenge TRUE los 2 dias, racha de perdidas peor 23 seguidas (lunes), fullStopRate semanal ~76% (29/38), peor que el 39.1% acumulado de 45 dias aunque con muestra chica (solo 2 dias). El hueco de datos esta semana es mayor que el de semanas recientes, no solo un problema de clasificacion.",
+      "en": "Week of Dec 7-11 with real data only Monday and Tuesday (38 trades: 23/15); Wednesday through Friday have no journal entry at all (exactly the days with the FOMC, the CPI print and the reversals). The 2 days with data did NOT classify bias or zone (graded=0), same as the rest of the window: against-bias and outside-edge cannot be assessed, only raw counts. disciplinedPct 0/2, overtrade and revenge TRUE both days, worst losing streak 23 in a row (Monday), weekly fullStopRate ~76% (29/38), worse than the 45-day cumulative 39.1% though on a small 2-day sample. This week's data gap is bigger than recent weeks', not just a classification problem."
     },
     "exitQuality": {
       "partialRate": null,
-      "scratchRate": 0,
-      "fullStopRate": 0.542
+      "scratchRate": 0.026,
+      "fullStopRate": 0.763
     },
     "dataIssue": {
-      "es": "Los 5 dias tienen entrada en live/journal.json byDay (a diferencia de semanas recientes con huecos), pero el clasificador de sesgo/zona sigue sin funcionar: graded=0 en los 5, withBias/againstBias/validEdge/outsideEdge en 0 tambien en los 3 dias que NO vinieron via src:\"mfp\" (lunes a miercoles). disciplinedPct y exitQuality de esta ventana salen de los 131 trades crudos, no de clasificacion de sesgo/zona.",
-      "en": "All 5 days have an entry in live/journal.json byDay (unlike recent weeks with gaps), but the bias/zone classifier is still not working: graded=0 on all 5, withBias/againstBias/validEdge/outsideEdge also at 0 on the 3 days that did NOT come via src:\"mfp\" (Monday through Wednesday). This window's disciplinedPct and exitQuality come from the 131 raw trade counts, not from bias/zone classification."
+      "es": "Miercoles, jueves y viernes (2026-12-09 a 11) no tienen ninguna entrada en live/journal.json byDay (el archivo se detiene en 2026-12-08); no es solo falta de clasificacion sesgo/zona como en semanas anteriores, falta el dato crudo entero esos 3 dias. Los 2 dias con dato (lunes, martes) tampoco clasificaron: graded=0, withBias/againstBias/validEdge/outsideEdge en 0. disciplinedPct y exitQuality de esta ventana salen de 38 trades crudos de 2 dias, no de 5.",
+      "en": "Wednesday through Friday (2026-12-09 to 11) have no entry at all in live/journal.json byDay (the file stops at 2026-12-08); unlike recent weeks, this is not just a missing bias/zone classification, the raw data itself is missing those 3 days. The 2 days with data (Monday, Tuesday) also did not classify: graded=0, withBias/againstBias/validEdge/outsideEdge all 0. This window's disciplinedPct and exitQuality come from 38 raw trades over 2 days, not 5."
     }
   }
 }
