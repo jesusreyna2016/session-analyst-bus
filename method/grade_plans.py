@@ -27,6 +27,10 @@ starting at the plan's generatedAt, never before):
   (with | against | flat: zone direction vs the net move of the 24 h before the window, rule
   8e) and r (worked = target/stop distance, failed = -1). update_scorecard.py pools these
   into scorecard.zoneEdge.
+  Crypto only (2026-12-12, crypto.md 1c): each zone also carries distPct (distance from the
+  plan price), costR (0.06 % round trip in R) and rNet = r - costR, and every zone gets a
+  control twin (same geometry moved 0.3-2 % at random, reproducible) graded the same way under
+  instruments.<sym>.control. method/crypto_edge.py pools all of it.
 """
 import datetime as dt
 import io
@@ -56,13 +60,51 @@ def dir24h(sym, t0):
     return "FLAT" if abs(pct) < 0.001 else "LONG" if pct > 0 else "SHORT"
 
 
-def tag_zone(res, d24):
+CRYPTO_COST_RT = 0.0006   # 0.03 % per side on MFP crypto perps (crypto.md 1c)
+
+
+def tag_zone(res, d24, cost_rt=0.0):
     res["family"] = family(res.get("type"))
     res["vs24h"] = None if d24 is None else "flat" if d24 == "FLAT" else "with" if res["dir"] == d24 else "against"
     if res.get("outcome") in ("worked", "failed") and res.get("stop") is not None:
         risk = abs(res["entry"] - res["stop"])
         res["r"] = round(abs(res["target"] - res["entry"]) / risk, 2) if res["outcome"] == "worked" and risk else -1.0
+        if cost_rt and risk:
+            res["costR"] = round(res["entry"] * cost_rt / risk, 3)
+            res["rNet"] = round(res["r"] - res["costR"], 3)
     return res
+
+
+def dist_pct(z, price):
+    """Distance from the plan price to the nearest edge of the zone, in % (0 = price inside)."""
+    rng = z.get("range") or []
+    try:
+        lo, hi = sorted(float(x) for x in rng)
+        price = float(price)
+    except (TypeError, ValueError):
+        return None
+    if len(rng) != 2 or not price:
+        return None
+    return 0.0 if lo <= price <= hi else round(min(abs(price - lo), abs(price - hi)) / price * 100, 3)
+
+
+def control_zone(z, price, seed):
+    """Same zone (width, direction, stop and tp1 distances) moved 0.3-2 % up or down from where
+    the plan put it, at random but reproducible (seed = run|symbol|index). If the planned zones
+    do no better than these, the zone placement has no edge (crypto.md 1c, 4)."""
+    import hashlib
+    import random
+    rnd = random.Random(int(hashlib.sha1(seed.encode()).hexdigest()[:12], 16))
+    try:
+        shift = float(price) * rnd.uniform(0.003, 0.02) * rnd.choice((-1, 1))
+    except (TypeError, ValueError):
+        return None
+    play = z.get("play") or {}
+    if play.get("stop") is None or play.get("tp1") is None or len(z.get("range") or []) != 2:
+        return None
+    return {"range": [float(x) + shift for x in z["range"]], "dir": z.get("dir"), "type": z.get("type"),
+            "grade": z.get("grade"), "tcl": z.get("tcl"),
+            "play": {"stop": float(play["stop"]) + shift, "tp1": float(play["tp1"]) + shift}}
 
 
 def load(p):
@@ -279,11 +321,25 @@ def grade_crypto(fecha):
                 out["instruments"][sym] = {"error": "no bars"}
                 continue
             d24 = dir24h(sym, g0)
+            price = inst.get("price")
+            zones, ctrl = [], []
+            for i, z in enumerate(inst.get("zones") or []):
+                x = grade_zone(z, bars, crypto=True)
+                if not x:
+                    continue
+                x["distPct"] = dist_pct(z, price)
+                zones.append(tag_zone(x, d24, CRYPTO_COST_RT))
+                cz = control_zone(z, price, "%s|%s|%d" % (name[:-5], sym, i))
+                y = grade_zone(cz, bars, crypto=True) if cz else None
+                if y:
+                    y["of"] = i
+                    ctrl.append(tag_zone(y, d24, CRYPTO_COST_RT))
             out["instruments"][sym] = {
                 "bars": len(bars),
                 "dir24h": d24,
                 "bias": grade_bias(inst.get("biasSession"), bars),
-                "zones": [tag_zone(x, d24) for x in (grade_zone(z, bars, crypto=True) for z in inst.get("zones") or []) if x],
+                "zones": zones,
+                "control": ctrl,
             }
         runs.append(out)
     return {"date": fecha, "kind": "crypto", "gradedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
