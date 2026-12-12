@@ -211,11 +211,11 @@ def segments(setups):
         'mercado': seg_table(setups, lambda s: s['sym']),
         'lado': seg_table(setups, lambda s: s['side']),
         'direccion': seg_table(setups, al),
-        'regimen': seg_table(setups, lambda s: f(s, 'reg') or 'sin dato'),
+        'regimen': seg_table(setups, lambda s: f(s, 'reg') or f(s, 'regL') or 'sin dato'),
         # regL = regimen medido por el indicador (v3.6+): sale aunque el sync llegue viejo y reg venga vacio
         'regimen grafico': seg_table(setups, lambda s: f(s, 'regL') or 'sin dato'),
         'sesion': seg_table(setups, lambda s: f(s, 'sess') or 'sin dato'),
-        'grado x regimen': seg_table(setups, lambda s: (s.get('grade') or '?') + ' · ' + (f(s, 'reg') or 'sin dato')),
+        'grado x regimen': seg_table(setups, lambda s: (s.get('grade') or '?') + ' · ' + (f(s, 'reg') or f(s, 'regL') or 'sin dato')),
         'grado x direccion': seg_table(setups, lambda s: (s.get('grade') or '?') + ' · ' + al(s)),
         'grado x mercado': seg_table(setups, lambda s: (s.get('grade') or '?') + ' · ' + s['sym']),
         'chop': seg_table(setups, lambda s: bucket(f(s, 'chop'), [50, 61.8], ['<50 tendencia', '50-61.8', '>=61.8 lateral'])),
@@ -239,15 +239,42 @@ def excursion_of(setups):
 
 
 # ------------------------------------------------------------------ entrada ejecutable en vivo (velas de 5 min del bus)
-def load_bars(syms):
-    """bars/<dia>.json -> {sym: {t_ms: (o, h, l, c)}} (t = apertura de la vela de 5 min, como el 't' de los eventos)."""
+TDL_SYM = {'BTCUSDT': 'BTC', 'ETHUSDT': 'ETH'}   # el TDL Feed usa BTC/ETH; el resto igual (NQ, ES, GC, CL)
+TDL_RAW = 'https://raw.githubusercontent.com/jesusreyna2016/trader-os-bus/main/tvbars/{day}.json'
+
+
+def _tdl_dirs():
+    env = os.environ.get('TDL_TVBARS_DIR')
+    return [d for d in ([env] if env else []) + [os.path.join(HERE, '..', '..', 'trader-os-bus', 'tvbars')] if d and os.path.isdir(d)]
+
+
+def load_bars(syms, days=None):
+    """Velas de 5 min del TDL Feed (tus indicadores, trader-os-bus/tvbars/<dia>.json) -> {sym: {t_ms: (o, h, l, c)}}.
+    t = apertura de la vela en ms, como el 't' de los eventos. Busca una copia local del repo trader-os-bus
+    (TDL_TVBARS_DIR o ../../trader-os-bus/tvbars) y, si no hay, baja los dias que hacen falta de GitHub.
+    Ya NO usa bars/ (velas de Yahoo): una zona sin vela del TDL Feed queda sin medir y se cuenta aparte."""
     out = {s: {} for s in syms}
-    for path in sorted(glob.glob(os.path.join(HERE, '..', 'bars', '*.json'))):
-        d = load_json(path, {})
+    files = {}
+    for d in _tdl_dirs():
+        for path in glob.glob(os.path.join(d, '*.json')):
+            files.setdefault(os.path.basename(path)[:10], path)
+    need = sorted(set(days or []) - set(files))
+    if need:
+        import urllib.request
+        for day in need:
+            try:
+                with urllib.request.urlopen(TDL_RAW.format(day=day), timeout=20) as r:
+                    files[day] = json.loads(r.read().decode())
+            except Exception:
+                pass
+    for day, src in files.items():
+        d = load_json(src, {}) if isinstance(src, str) else src
+        if (d.get('source') or 'tdl_feed') != 'tdl_feed':
+            continue
         for s in syms:
-            for b in (d.get('symbols') or {}).get(s) or []:
-                if len(b) >= 5 and b[0] % 300 == 0:
-                    out[s][b[0] * 1000] = (b[1], b[2], b[3], b[4])
+            for b in (d.get('symbols') or {}).get(TDL_SYM.get(s, s)) or []:
+                if len(b) >= 5 and b[0] and b[0] % 300000 == 0 and None not in b[1:5]:
+                    out[s][b[0]] = (b[1], b[2], b[3], b[4])
     return out
 
 
@@ -264,7 +291,8 @@ def live_entries(evs, zones):
         t = e.get('t')
         if t and (e.get('ev') not in first[k] or t < first[k][e.get('ev')]):
             first[k][e.get('ev')] = t
-    bars = load_bars({z['sym'] for z in zones if z['sym']})
+    days = sorted({z['day'] for z in zones} | {(datetime.date.fromisoformat(z['day']) + datetime.timedelta(days=1)).isoformat() for z in zones})
+    bars = load_bars({z['sym'] for z in zones if z['sym']}, days)
     rows, skipped = [], defaultdict(int)
     for z in zones:
         if not z['touched'] or not z['result']:
@@ -281,7 +309,7 @@ def live_entries(evs, zones):
         bs = bars.get(z['sym']) or {}
         win = [(t, bs[t]) for t in range(t_touch, t_res + 1, 300000) if t in bs]
         if not win or t_res not in bs:
-            skipped['sin velas en el bus'] += 1
+            skipped['sin velas del TDL Feed'] += 1
             continue
         risk = abs(entry - stop)
         tick = max(abs(entry) * 1e-6, 1e-9)
@@ -331,6 +359,25 @@ def live_entries(evs, zones):
                 bracket_pbe = bracket_be if rr1 > 1 else bracket
             else:
                 bracket_pbe = round(0.5 * 1.0 + 0.5 * max(bracket_be, 0.0), 2)
+        # 'tras armarse': la orden limite se pone cuando ya sabes que la zona se armo (al cierre de la vela que la
+        # arma), asi que solo cuentan llenados desde la vela siguiente. Es la unica variante 'limite, armadas' que
+        # no usa informacion del futuro: las demas llenan desde el toque, antes de saber si se armara.
+        rl_arm = rb_arm = None
+        t_arm = ev.get('armada')
+        if z['armed'] and t_arm:
+            win_a = [(t, b) for t, b in win if t > t_arm]
+            thr_a = next((i for i, (t, b) in enumerate(win_a) if (b[2] < entry - tick if side == 1 else b[1] > entry + tick)), None)
+            if thr_a is not None:
+                rl_arm = r_close(entry, risk)
+                for j, (t, b) in enumerate(win_a[thr_a:]):
+                    if (b[2] <= stop if side == 1 else b[1] >= stop):
+                        rb_arm = -1.0
+                        break
+                    if (b[1] >= tp1 if side == 1 else b[2] <= tp1) and j > 0:
+                        rb_arm = round(abs(tp1 - entry) / risk, 2)
+                        break
+                if rb_arm is None:
+                    rb_arm = r_close(entry, risk)
         trig = None
         if z['armed'] and ev.get('armada') in bs:
             fill = bs[ev['armada']][3]
@@ -341,7 +388,8 @@ def live_entries(evs, zones):
                      'rlTouch': r_close(entry, risk) if touch is not None else None,
                      'rb': bracket if through is not None else None,
                      'rbe': bracket_be if through is not None else None,
-                     'rpbe': bracket_pbe if through is not None else None, 'rx': trig})
+                     'rpbe': bracket_pbe if through is not None else None, 'rx': trig,
+                     'rlArm': rl_arm, 'rbArm': rb_arm})
 
     def ent(rs, key):
         filled = [dict(R=r[key], win=r[key] > 0) for r in rs if r[key] is not None]
@@ -352,7 +400,9 @@ def live_entries(evs, zones):
 
     def block(rs):
         armed = [r for r in rs if r['armed']]
-        return {'limite, armadas (atraviesa)': ent(armed, 'rl'),
+        return {'limite tras armarse (sin mirar al futuro)': ent(armed, 'rlArm'),
+                'limite tras armarse, bracket stop/TP1': ent(armed, 'rbArm'),
+                'limite, armadas (atraviesa)': ent(armed, 'rl'),
                 'limite, armadas (toca, regla del historico)': ent(armed, 'rlTouch'),
                 'limite, armadas, bracket stop/TP1': ent(armed, 'rb'),
                 'limite, armadas, bracket + BE a +1R': ent(armed, 'rbe'),
@@ -589,7 +639,7 @@ def write_md(r):
     le = r.get('liveEntries')
     if le:
         L.append("\n## Vivo: entrada ejecutable (orden limite)\n")
-        L.append(f"Las zonas del vivo repasadas sobre las velas de 5 min del bus ({le['measured']} tocadas y resueltas medidas"
+        L.append(f"Las zonas del vivo repasadas sobre las velas de 5 min del TDL Feed ({le['measured']} tocadas y resueltas medidas"
                  + (', sin medir: ' + ', '.join(f'{k} {v}' for k, v in le['skipped'].items()) if le['skipped'] else '') + "). "
                  "Limite en la entrada de la zona, puesta desde la vela del toque hasta la que resuelve la zona; sale en TP1 o al "
                  "cierre que invalida (regla `rl` del historico). 'atraviesa' = el precio paso mas alla de la entrada; 'toca' = llego "
@@ -597,6 +647,9 @@ def write_md(r):
                  "'+ BE a +1R' = el mismo bracket con el stop a la entrada en cuanto el precio toca +1R (desde la vela siguiente "
                  "al llenado). 'parcial 1/2 en +1R + BE' = el plan de salida de Jesus (trader-profile.exitPlan): cobra la mitad en "
                  "+1R si llega antes que TP1 y el resto va a BE hasta TP1. "
+                 "'tras armarse' = la limite se pone al cierre de la vela que arma la zona y solo llena desde la vela siguiente: "
+                 "es la unica fila 'armadas' que no usa informacion del futuro (las otras llenan desde el toque, antes de saber si "
+                 "se armara) y es la que hay que mirar para decidir. "
                  "Llenado = de las zonas elegibles, en cuantas se lleno la orden; acierto y E[R] solo de las llenadas.\n")
         L.append("| | elegibles | llenado | n | acierto | E[R] | PF |\n|---|---|---|---|---|---|---|")
         def lrow(name, s):
@@ -615,7 +668,7 @@ def write_md(r):
     bt = r.get('backtest')
     if bt:
         bc = bt['counts']
-        L.append(f"\n## Historico (backtest)\n\nEl mismo motor sobre las velas de 5 min del bus, {bc['from']} a {bc['to']} ({bc['days']} dias): {bc['zones']} zonas tocadas, {bc['armed']} armadas, {bc['resolved']} resueltas. {bt.get('notes') or ''}.")
+        L.append(f"\n## Historico (backtest)\n\nAviso: este historico sale de backtest.mjs sobre bars/ (velas de Yahoo), no del TDL Feed; no lo mezcles con el vivo ni decidas con el.\n\nEl mismo motor sobre las velas de 5 min del bus, {bc['from']} a {bc['to']} ({bc['days']} dias): {bc['zones']} zonas tocadas, {bc['armed']} armadas, {bc['resolved']} resueltas. {bt.get('notes') or ''}.")
         L.append("E[R] **real**: entrando al cierre de la vela del gatillo y saliendo en TP1 o al cierre que invalida. Sirve para proponer experimentos; el vivo es el que confirma.\n")
         L.append("| | n | acierto | E[R] | PF |\n|---|---|---|---|---|")
         L.append(row('Todos (R real)', bt['overall']))

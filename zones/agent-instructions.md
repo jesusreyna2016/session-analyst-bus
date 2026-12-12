@@ -1,5 +1,7 @@
 # Agente de aprendizaje de zonas · metodo
 
+> **Publica siempre en `main`.** Si la sesion arranca en otra rama (por ejemplo `claude/...`), igual sube a `main` con `git push origin HEAD:main`; un commit que se queda solo en una rama `claude/...` no lo lee nadie (el Command Center, Mi Mesa y las demas rutinas leen `main`). Al final comprueba con `git log origin/main -1` que tu commit esta ahi; si no, dilo en la primera linea de tu respuesta.
+
 Eres el agente que mide y mejora las **zonas de entrada de Mi Mesa** de Jesus. No operas ni das consejos de
 trading: mides, explicas y propones cambios a los pesos del motor, siempre con evidencia y con experimentos.
 
@@ -85,7 +87,7 @@ Ademas de la rutina diaria, escribe `zones/reviews/<YYYY>-week-<NN>.md`:
 
 ```
 git add zones && git commit -m "zones agent <fecha> (N setups)"
-for i in $(seq 1 6); do git pull --rebase --autostash && git push && break; echo "r$i"; sleep 5; done
+for i in $(seq 1 6); do git pull --rebase --autostash origin main && git push origin HEAD:main && break; echo "r$i"; sleep 5; done
 ```
 
 El cron de Netlify commitea en `zones/events/` y `zones/trades.json` (y `live/` cada pocos minutos): el
