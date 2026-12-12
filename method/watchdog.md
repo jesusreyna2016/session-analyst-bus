@@ -16,7 +16,7 @@ donde rehace una corrida del Session Analyst que no salió.
 Solo el checkout del repo bus. Sin red a tradedadlog.com. Lee:
 
 - `live/market.json` — `{ builtAt, feed.symbols.<SYM>.{orb,feed,regime,trendcl}, news }`.
-  Lo escribe Netlify cada ~5 min; es el espejo de todo lo que recibe la web.
+  Lo escribe Netlify cada ~15 min; es el espejo de todo lo que recibe la web.
 - `live/heartbeat.json` — `{ lastRun, runType, ok, note }`. Última corrida del Session Analyst.
 - `state/sa-state.json` — solo para leer `scorecard`/nada crítico; NO lo reescribas.
 - `method/reachability.md` — regla dura de alcance; el Session Analyst debe aplicarla.
@@ -30,8 +30,8 @@ finde, `status` nunca pasa de `warn` salvo que `market.json` lleve > 24 h sin
 reconstruirse.
 
 - **`builtAt`** (snapshot entero): `ageMin = now − builtAt`.
-  - ≤ 20 min → `OK`
-  - > 20 min día hábil → `VIEJO` (el cron de Netlify `sa-bus-snapshot` se cortó;
+  - ≤ 35 min → `OK` (el cron corre cada 15 min y a veces se salta una vuelta)
+  - > 35 min día hábil → `VIEJO` (el cron de Netlify `sa-bus-snapshot` se cortó;
     TODO lo de abajo es sospechoso).
 - **`feed`** (TDL Feed, desde 2026-10-30, un mensaje por vela de 5m): `ageMin = now − receivedAt`.
   < 25 → `fresh` · 25–90 → `stale` · > 90 → `dead` · sin campo → `missing`.
@@ -88,6 +88,7 @@ JSON válido, sin comentarios. Reescríbelo entero cada corrida:
     // ... NQ ES GC YM CL
   },
   "scalp": { "ingestMin": <int|null>, "snapshotMin": <int|null>, "state": "ok|atascado|silencioso|missing" },
+  "pushes": { "counts": { "present": <int>, "missing": <int>, "...": "..." }, "missing": [ "<routine> <fecha>" ], "duplicated": [ "..." ] },
   "issues": [ "feed@GC dead (142 min)", "webhook silencioso (68 min)" ],
   "note": { "es": "<1 frase>", "en": "<1 sentence>" }
 }
@@ -134,6 +135,16 @@ Las alertas de cripto disparan 24/7, así que esto aplica también en finde.
   revisa sus alertas en TradingView"`.
 - `ok` — lo demás.
 
+## Causa conocida: Netlify sin créditos (confirmado 2026-12-07 por Jesus)
+Si `builtAt` VIEJO + webhook `silencioso` + scalp `atascado` aparecen todos a la vez, con las
+mismas marcas de tiempo congeladas (snapshot, orb, feed y scalp ingest/snapshot todos detenidos
+desde el mismo instante, sin ningún símbolo fresco, nada realmente `frozen` vía PDH/PDL) y sin
+recuperarse corrida tras corrida: ya se confirmó una vez (2026-12-07) que la causa fue que se
+agotaron los créditos/plan de Netlify, no un bug del pipeline ni de una fuente puntual. Si el
+patrón calza, menciona esta causa conocida en `note` ("probable Netlify sin créditos, como el
+2026-12-07") en vez de tratarlo como misterio nuevo a diagnosticar desde cero. Esto NO cambia
+`status` ni silencia las notificaciones de rigor (sección de abajo): solo ajusta el tono/mensaje.
+
 ## STEROIDS · alcance de zona
 El Session Analyst debe aplicar `method/reachability.md` en cada corrida. Si `plans/latest.json` trae `zones[0]` con reach inalcanzable (ratio>0.9) y verdict no es AVOID/WAIT con "sin borde a tiro", marca warn en health (`reach.unactionable=true`).
 
@@ -165,6 +176,33 @@ Si NO salió y hoy le toca (tabla, y no es feriado de mercado cerrado):
 Máximo UN catch-up por corrida del watchdog. Nunca rehagas una corrida que sí salió (aunque
 saliera con asterisco o `ok:false`): eso lo juzga Jesus, no tú.
 
+## Pushes de las rutinas · ¿cada rutina subió su commit?
+
+Una rutina puede correr entera y no subir nada (caso real: el agente de zonas perdió su trabajo
+del 8 al 13 nov por un 403 de git y nadie se enteró). Antes de escribir `health.json`, tras el
+`git pull`:
+
+```
+python3 method/check_pushes.py > /tmp/pushes.json
+```
+
+Mira `git log origin/main` de las últimas 26 h y, por cada corrida esperada (pre-asia dom-vie,
+pre-london y pre-ny lun-vie, crypto-close, crypto-ny, weekly del sábado, el propio watchdog y el
+agente de zonas de las 20:33 CT), dice si está `present`, `duplicated`, `missing` (ya pasó su
+hora + gracia sin commit) o `pending` (aún dentro de la gracia; tu propia corrida sale así).
+El calendario y las ventanas viven en el script (`ROUTINES`): si se añade o cambia una rutina,
+se cambia ahí, no aquí. `zone-watch` no entra: solo commitea cuando algo cambia.
+
+- En `health.json` escribe `pushes` = `{ counts, missing, duplicated }`: `counts` tal cual, y en
+  `missing` / `duplicated` las líneas de `issues` / `info` del script sin el prefijo.
+- Cada línea de `issues` del script (`"push missing: <routine> <fecha>"`) va tal cual a `issues`
+  y sube `status` a `warn` (nunca a `down` por sí sola).
+- Un duplicado (`info`) es solo dato: no es issue ni cambia `status`. Si hay alguno, cítalo en
+  `note`. Los re-disparos del scheduler (`re-check`, `re-disparo`, `catch-up`) salen marcados.
+- Si el script falla (trae `error`), issue `"check_pushes falló: <error corto>"`, `warn`.
+- Un `missing` de la corrida que vigila esta franja (tabla de Auto-reparación) lo resuelve la
+  Auto-reparación como siempre; el issue `push missing` queda igual en `issues`.
+
 ## Notificaciones al celular (`PushNotification`)
 
 Manda **una sola** notificación por corrida, y SOLO si pasa algo de esto (si no, ninguna):
@@ -173,6 +211,10 @@ Manda **una sola** notificación por corrida, y SOLO si pasa algo de esto (si no
 - Hiciste un catch-up (salga bien o mal): `"SA <runtype> no salió, la rehice (<n> min tarde)"`
   o `"SA <runtype> falló y el catch-up también: <causa corta>"`.
 - `scalp.state` = `atascado`, o `silencioso` dos checks seguidos (ver sección Scalp CC).
+- Falta el push de una rutina de plan (`pre-asia`, `pre-london`, `pre-ny`, `crypto-close`,
+  `crypto-ny`) **y** su plan tampoco está en `plans/`: es la lista `notify` del script. Ejemplo:
+  `"pre-ny 2026-11-13 no subió y no hay plan, revisa la rutina (sources / git)"`. Un push que falta
+  con el plan presente, o de otra rutina (watchdog, weekly, zonas), queda en `issues` sin avisar.
 - Una fuente lleva `dead`/`frozen` ≥ 2 checks hábiles seguidos (compáralo con el
   `live/health.json` anterior, que lees ANTES de reescribirlo): `"<fuente>@<SYM> lleva <n> h
   caída, reinicia su alerta en TradingView"`.

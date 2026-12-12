@@ -1,60 +1,16 @@
-# Revision semanal cripto · domingo 2026-11-01 (CT)
+# Revision semanal cripto · 2026-11-30 a 2026-12-06
 
-Semana cripto lunes 00:00 UTC a lunes 00:00 UTC. El metodo diario (crypto-close +
-crypto-ny) arranco apenas el 30-31 de octubre: esta es la PRIMERA revision semanal real,
-con solo 2 dias de datos completos (sabado 31-oct y domingo 1-nov, 4 corridas en total).
-Todos los numeros de abajo son de muestra chica; se leen como arranque, no como veredicto.
+**Marcador**: zonas 13/44 tocadas-ganadoras (29 tocadas, 44.8% de las tocadas), la mejor semana en tocadas-ganadoras en mas de un mes; por simbolo BTC 7/14=50% algo mejor que ETH 6/15=40%. Sesgo diario automatico (grade_plans.py) 3/8=37.5%, casi moneda al aire, mas debil que la semana pasada (61.9%). Predicciones de texto 15/48=31.3%, con el peor tramo el miercoles-jueves (derrumbe cripto que rompio las dos bandas citadas varios dias seguidos). Close contra ny: close 7/15=46.7% tocadas-ganadoras (15 tocadas), ny 6/14=42.9% (14 tocadas): la brecha se achica mucho frente a semanas anteriores (21.4% contra 14.3% la semana pasada), aunque el close sigue adelante.
 
-## Marcador
+**Fin de semana contra entre semana**: entre semana (lun 30 nov a jue 3 dic) 11/21=52.4% tocadas-ganadoras (21 tocadas, 48% de la semana); fin de semana (vie 4 a dom 6 dic) 2/8=25% (8 tocadas, 18% de la semana). Primera semana en el registro que invierte la direccion: las tres semanas previas tenian el fin de semana por encima de entre semana (25% contra 12.5% la pasada, antes 6.25% contra 27.5%, antes 12.5% contra 54.5%). La racha se rompe justo cuando mas evidencia tenia acumulada; refuerza la idea de que la direccion no es estable y conviene un prior que se actualice en vez de uno fijo (ver propuestas).
 
-- **ETHUSDT**: zonas 5/8 funcionaron (62.5%), sesgo 2/2 acertado. Predicciones de texto
-  (solo se generan en el close) 5/8 aciertos (62.5%).
-- **BTCUSDT**: zonas 1/6 funcionaron (16.7%), sesgo 1/3 acertado (el fallo grande: 1-nov
-  close predijo corto y BTC subio 453.7 pts con el interes abierto cayendo).
-- **Close vs ny**: en las zonas TOCADAS, el close acerto 2/3 (66.7%) y el ny 4/4 (100%);
-  el update de ny no empeoro ningun plan esta semana, en todo caso lo confirmo. n muy
-  chico (3-4 por lado), no es un patron todavia.
+**Donde fallo**: con el scorecard acumulado (`state/crypto-state.json`, n grande en todas las claves) NINGUNA categoria cruza 40% otra vez: lo mas bajo, hueco por debajo del CME 5/38=13.2% y titular de ETF 8/55=14.5%; tambien debiles titular de regulacion 4/24=16.7%, checklist en contra 14/75=18.7% y fondeo con los cortos cargados 23/117=19.7%. Lo "mejor" sigue debil: sin titular que cuente 12/44=27.3% y fondeo neutral 36/145=24.8%, ninguno cerca de un nivel operable. Por tipo de zona esta semana: `sweep_onh` 6/7=85.7% (la mejor con muestra real, un salto grande frente a su historico), `poc_reversion` 1/2=50% (n chico), `fade_vah` 3/10=30% (el mas usado, sigue debil), `sweep_onl` 1/3=33%, `ib_fade` 0/3 y `golden_zone` 0/2 (los dos sin ningun acierto).
 
-## Fin de semana contra entre semana
+**Contexto fuera del grafico**: la semana abrio con el derrumbe cripto especifico del miercoles-jueves (temor a que la computacion cuantica o la IA rompan la criptografia de Bitcoin, titulares de la NSA y "Code Red" de Coinbase): BTC cayo a un minimo de dos anios (-10.71% en 24 horas en el peor momento) y ETH se contuvo mejor (-3.07%). El rebote de fin de semana devolvio todo y mas (ETH y BTC +5 a +8% en 24 horas el domingo), sin que el miedo extremo lo reflejara (se quedo entre 6 y 13 toda la semana, profundizando el domingo en vez de calmarse). El fondeo oscilo entre neutral y cortos cargados varias veces; el hueco del CME de ETH se abrio hasta -14.38% el viernes y se achico a -6.94% el domingo. Un titular nuevo y separado llego el domingo por la tarde/noche: la Fundacion Ethereum y Vitalik Buterin senalando una debilidad real en la criptografia de los validadores (BN254), distinto del miedo generico de IA que ya salio de la ventana de 24 horas. El NFP del viernes 4 de diciembre no aparece como catalizador citado en las corridas de esa ventana.
 
-No hay comparacion posible: las dos corridas con dato real caen en fin de semana (sabado
-y domingo). El metodo diario entre semana (lunes a viernes) todavia no acumula un dia
-completo calificado.
-
-## Donde fallo
-
-- **BTC fallo el sesgo 1 de 3 veces**, y la vez que fallo fue la mas cara (453.7 pts en
-  contra, interes abierto cayendo mientras el precio subia: cerro de cortos, no dinero
-  nuevo, la pista que el plan si nombro pero que no evito la perdida en el papel).
-- **`funding=shorts-crowded` (fondeo de ETH con los cortos pagando) rinde 3/10 (30%,
-  n ≥ 8)**: ya toca la regla dura de la seccion 4 (baja la conviccion un escalon). El
-  contraste con `funding=neutral` (3/4, 75%, n chico) sugiere que el viento de cola de
-  fin de semana medido en semanas pasadas (5/5) no se esta repitiendo en estos 2 dias; se
-  aplico ya en el plan del lunes y se sigue vigilando.
-- Las 2 mejores: continuacion con la tendencia (`liq_reclaim`/`sweep_pdl` LONG, 3/3
-  tocadas funcionaron) y reversion en el maximo (`sweep_pdh`/`fade_pdh` SHORT, 3/4
-  resueltas funcionaron); ninguna con n ≥ 8 todavia.
-
-## Contexto fuera del grafico
-
-El hackeo de Binance (6.3B) dominó toda la semana: paso de riesgo ALTO a recuperacion
-(90% repuesto, reapertura de retiros) y volvio a escalar el domingo/lunes (retiros
-3.64B a 5.8B, atribucion del FBI a Corea del Norte). No se le midio impacto directo en
-precio en ninguna de las 2 jornadas calificadas; el funding y el interes abierto
-(dinero nuevo en ETH, cierres en BTC) explicaron mas del movimiento que los titulares.
-
-## Semana que entra
-
-Lunes 2-nov: ISM Manufacturing PMI (impacto medio, EEUU). Martes 3-nov: elecciones
-legislativas de EEUU (impacto alto, puede mover el sentimiento de riesgo general) y
-RBA (AUD, no cripto). Miercoles: ISM Services + inventarios de crudo. Seguir el
-hackeo de Binance: si los retiros netos se estabilizan o si aparece un nuevo titular de
-"hack"/"liquidation", actualizar `cryptoContext.risk` en la corrida que corresponda.
+**Semana que entra**: FOMC el miercoles 9 de diciembre (19:00 UTC, 13:00 CT, decision de tasas) y el CPI el jueves 10 de diciembre (13:30 UTC, 07:30 CT) son los dos eventos USD de alto impacto; sin megacaps relevantes para cripto en el calendario de resultados (Broadcom y Costco esta semana pesan mas para NQ/ES que para ETH/BTC).
 
 ## Propuestas de metodo
-
-Sin propuestas, muestra corta (n < 8 en casi todos los cortes; el metodo diario lleva
-solo 2 dias calificados). Unico punto a vigilar sin tocar nada todavia: `funding=
-shorts-crowded` ya tiene n ≥ 8 y rinde 30%, justo bajo el umbral de 0.4 de la regla
-dura; si en 1-2 semanas mas se mantiene bajo con n mayor, ahi si proponer bajar o
-quitar la excepcion de +1 por apalancamiento de la seccion 1b.
+1. Empezar a acumular el win-rate por tipo de zona (`byType`) en `state/crypto-state.json`, igual que ya se hace con `bySym`/`byTcl`/`byContext`: esta semana sola muestra un rango enorme (`sweep_onh` 85.7% n=7 contra `ib_fade` y `golden_zone` en 0% n=2-3, `fade_vah`, el tipo mas repetido, en 30% n=10) que hoy no tiene memoria entre semanas. Sin esa serie no se puede saber si `sweep_onh` de verdad mejoro o fue una semana suelta.
+2. La direccion fin de semana/entre semana se invirtio esta semana (52.4% entre semana contra 25% fin de semana) tras tres semanas seguidas con el fin de semana arriba: la propuesta del 22 de noviembre de separar un prior `byWeekend`/`byWeekday` fijo queda mas debil con este dato. Mejor un prior con ventana movil (ultimas 4-6 semanas, recalculado cada domingo) que no asuma una direccion fija.
+3. Con `zones.n` ya en 262 (desde 226 hace tres semanas) y NINGUNA clave de `byContext` cruzando 40%, el piso real del metodo en cripto se sigue viendo entre 13-27%, lejos del 40-55% de futuros: la pregunta del 29 de noviembre sigue sin respuesta, y cada semana que pasa con el mismo patron pesa mas a favor de recalibrar el score de confluencia o el umbral de "conviccion alta" para cripto en vez de seguir bajando la conviccion todos los dias por regla.

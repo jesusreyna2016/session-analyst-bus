@@ -62,13 +62,23 @@ def execution(by_day, end):
     s = lambda k: sum(int(d.get(k) or 0) for d in days)
     pos = s("positions")
     flags = {k: sum(1 for d in days if d.get(k)) for k in ("overtrade", "revenge", "roundTrip")}
+    # the journal's bias/zone classifier: graded trades that land in none of withBias/againstBias/
+    # validEdge mean it did not classify (everything falls into outsideEdge). Since 2026-11-06 it is so
+    # on every day; plans and the weekly must not read that as "100% outside the zone" (section 6).
+    gd = [d for d in days if int(d.get("graded") or 0) > 0]
+    cls_days = [d for d in gd if int(d.get("withBias") or 0) + int(d.get("againstBias") or 0) + int(d.get("validEdge") or 0) > 0]
     return {
+        "classified": bool(cls_days),   # false too when nothing was graded (no fichas): nothing to read as conduct
+        "classifiedDays": len(cls_days), "gradedDays": len(gd),
         "days": len(days), "n": s("trades"), "graded": s("graded"),
         "withBias": s("withBias"), "againstBias": s("againstBias"),
         "validEdge": s("validEdge"), "outsideEdge": s("outsideEdge"),
         "disciplinedPct": round(100 * sum(1 for d in days if d.get("disciplined")) / len(days)),
         "positions": pos,
-        "partialRate": round(s("partials") / pos, 3) if pos else None,
+        # partials null = the journal did not send it (not zero): rate only over days that carry it
+        "partialRate": (lambda ds: round(sum(int(d["partials"]) for d in ds) / sum(int(d.get("positions") or 0) for d in ds), 3)
+                        if ds and sum(int(d.get("positions") or 0) for d in ds) else None)(
+                            [d for d in days if d.get("partials") is not None]),
         "scratchRate": round(s("scratches") / pos, 3) if pos else None,
         "fullStopRate": round(s("fullStops") / pos, 3) if pos else None,
         "overtradeDays": flags["overtrade"], "revengeDays": flags["revenge"], "roundTripDays": flags["roundTrip"],
@@ -108,8 +118,13 @@ def em_calibration_auto(sc, end):
                 except ValueError:
                     pm = 1.0
                 raw = base / pm if pm else base
+                # daily ATR of that plan (expectedMove.dayBudget = feed.raw.atrD), for errPctAtr
+                try:
+                    atr = float((((plan.get("instruments") or {}).get(sym) or {}).get("expectedMove") or {}).get("dayBudget") or 0)
+                except (TypeError, ValueError):
+                    atr = 0.0
                 if raw > 0:
-                    samples.setdefault("%s|%s" % (sym, sess), []).append((f[:10], raw, real))
+                    samples.setdefault("%s|%s" % (sym, sess), []).append((f[:10], raw, real, atr))
     if not samples:
         return False
     old = {k: v for k, v in (sc.get("emCalibration") or {}).items() if k != "_hand"}
@@ -117,14 +132,17 @@ def em_calibration_auto(sc, end):
            "_note": "auto from grades/ (real-bar session range vs raw plan base), last %d sessions per cell" % EM_WINDOW}
     for key, v in sorted(samples.items()):
         v = sorted(v)[-EM_WINDOW:]
-        ratios = sorted(r / b for _, b, r in v)
+        ratios = sorted(r / b for _, b, r, _ in v)
         tick = EM_TICK.get(key.split("|")[0], 0.01)
-        errs = [(r - b) / tick for _, b, r in v]
+        errs = [(r - b) / tick for _, b, r, _ in v]
+        pct = [abs(r - b) / atr * 100 for _, b, r, atr in v if atr > 0]
         n = len(v)
         cal[key] = {"n": n, "mult": round(min(3.0, max(0.7, ratios[n // 2])), 2),
                     "p25": round(ratios[n // 4], 2), "p75": round(ratios[(3 * n) // 4], 2),
                     "meanErrTk": round(sum(abs(e) for e in errs) / n, 1), "biasTk": round(sum(errs) / n, 1),
-                    "biasTkSign": "+" if sum(errs) > 0 else "-", "src": "auto"}
+                    "biasTkSign": "+" if sum(errs) > 0 else "-",
+                    "errPctAtr": round(sum(pct) / len(pct), 1) if pct else None,
+                    "errPctAtrN": len(pct), "src": "auto"}
     cal["_lastDate"] = end
     sc["emCalibration"] = cal
     return True
@@ -264,6 +282,50 @@ def context_score(sc, end):
     sc["strengths"] = sorted(strong, key=lambda r: -r["pct"])
 
 
+SESSION_ALIAS = {"londres": "london"}
+
+
+def normalize_sessions(sc):
+    """Hand-kept cells keyed "<SYM>|<session>[|...]": merge the old "londres" spelling into
+    "london" (counts summed, rate recomputed). Idempotent; returns how many keys were merged."""
+    merged = 0
+
+    def add(dst, src):
+        for k, v in src.items():
+            if isinstance(v, dict):
+                add(dst.setdefault(k, {}), v)
+            elif isinstance(v, (int, float)) and not isinstance(v, bool) and k != "rate":
+                dst[k] = dst.get(k, 0) + v
+            elif k not in dst:
+                dst[k] = v
+
+    def fix_rates(o, num, den):
+        if isinstance(o, dict):
+            for v in o.values():
+                fix_rates(v, num, den)
+            if num in o and den in o:
+                o["rate"] = round(o[num] / max(1, o[den]), 4)
+
+    for name, pairs in (("missedOps", [("wouldvePaid", "waitAvoid")]),
+                        ("sourceReliability", [("hits", "calls")]),
+                        ("verdictScore", [("hits", "n"), ("saves", "n")])):
+        obj = sc.get(name)
+        if not isinstance(obj, dict):
+            continue
+        for key in [k for k in obj if "|londres" in k]:
+            new = key.replace("|londres", "|london")
+            add(obj.setdefault(new, {}), obj.pop(key))
+            merged += 1
+            for num, den in pairs:
+                if name == "verdictScore":
+                    for side in obj[new].values():
+                        if isinstance(side, dict) and num in side and den in side:
+                            side["rate"] = round(side[num] / max(1, side[den]), 4)
+                else:
+                    fix_rates(obj[new], num, den)
+    return merged
+
+
 def zone_edge(sc, end):
     acc = {}
     for f in sorted(os.listdir("grades")) if os.path.isdir("grades") else []:
@@ -280,7 +342,7 @@ def zone_edge(sc, end):
                         continue
                     v = z.get("vs24h") or "n/a"
                     for key in ("%s|%s" % (z.get("family"), v), "%s|%s" % (z.get("type"), v),
-                                "%s|%s" % (z.get("family"), run.get("session"))):
+                                "%s|%s" % (z.get("family"), SESSION_ALIAS.get(run.get("session"), run.get("session")))):
                         t = acc.setdefault(key, [0, 0, 0.0])
                         t[0] += 1
                         t[1] += z["outcome"] == "worked"
@@ -315,6 +377,8 @@ def main():
     state = load(STATE)
     sc = state.setdefault("scorecard", {})
     errs = []
+    if not check_only:
+        normalize_sessions(sc)
 
     try:
         by_day = sorted(load("live/journal.json").get("byDay") or [], key=lambda d: d.get("date", ""))

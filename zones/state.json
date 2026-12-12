@@ -1,171 +1,216 @@
 {
- "generatedAt": "2026-11-08T22:19:56Z",
+ "generatedAt": "2026-12-11T02:33:54Z",
  "weightsVersion": "v1",
- "shadowVersion": null,
+ "shadowVersion": "s1",
  "counts": {
-  "events": 0,
-  "zones": 0,
-  "armed": 0,
-  "resolved": 0,
-  "open": 0,
-  "days": 0,
-  "trades": 1159
+  "events": 15452,
+  "zones": 11585,
+  "armed": 1440,
+  "resolved": 1140,
+  "open": 300,
+  "days": 33,
+  "trades": 1989
  },
- "byGrade": {},
+ "byGrade": {
+  "A+": {
+   "n": 112,
+   "wins": 72,
+   "wr": 0.643,
+   "wrLo": 0.551,
+   "wrHi": 0.726,
+   "eR": 0.633,
+   "pf": 2.77,
+   "enough": true
+  },
+  "A": {
+   "n": 644,
+   "wins": 418,
+   "wr": 0.649,
+   "wrLo": 0.611,
+   "wrHi": 0.685,
+   "eR": 0.633,
+   "pf": 2.8,
+   "enough": true
+  },
+  "B": {
+   "n": 384,
+   "wins": 260,
+   "wr": 0.677,
+   "wrLo": 0.629,
+   "wrHi": 0.722,
+   "eR": 0.767,
+   "pf": 3.37,
+   "enough": true
+  }
+ },
  "recent": {
-  "since": "2026-10-25",
-  "n": 0,
-  "wins": 0,
-  "wr": null,
-  "wrLo": null,
-  "wrHi": null,
-  "eR": null,
-  "pf": null,
-  "enough": false
+  "since": "2026-11-27",
+  "n": 711,
+  "wins": 464,
+  "wr": 0.653,
+  "wrLo": 0.617,
+  "wrHi": 0.687,
+  "eR": 0.685,
+  "pf": 2.97,
+  "enough": true
  },
  "trades": {
   "en zona": {
-   "n": 0,
-   "wr": null,
-   "eR": null,
-   "totalR": 0,
-   "pf": null
+   "n": 226,
+   "wr": 0.119,
+   "eR": -0.971,
+   "totalR": -219.44,
+   "pf": 0.09
   },
   "fuera de zona": {
-   "n": 0,
-   "wr": null,
-   "eR": null,
-   "totalR": 0,
-   "pf": null
+   "n": 767,
+   "wr": 0.202,
+   "eR": -1.07,
+   "totalR": -820.54,
+   "pf": 0.15
   },
   "antes del gatillo": {
-   "n": 0,
-   "wr": null,
-   "eR": null,
-   "totalR": 0,
-   "pf": null
+   "n": 1,
+   "wr": 0.0,
+   "eR": -1.31,
+   "totalR": -1.31,
+   "pf": 0.0
   },
   "despues del gatillo": {
-   "n": 0,
-   "wr": null,
-   "eR": null,
-   "totalR": 0,
-   "pf": null
+   "n": 16,
+   "wr": 0.0,
+   "eR": -1.039,
+   "totalR": -16.62,
+   "pf": 0.0
   }
  },
  "execution": {
-  "zonaGanoTuPerdiste": 0,
-  "zonaPerdioTuGanaste": 0,
-  "n": 0,
-  "tuRvsZonaR": null
+  "zonaGanoTuPerdiste": 37,
+  "zonaPerdioTuGanaste": 6,
+  "n": 106,
+  "tuRvsZonaR": -0.85
  },
- "experiments": [],
+ "experiments": [
+  {
+   "id": "z-2026-11-16-rrmin",
+   "status": "shadow",
+   "hypothesis": "Las zonas con R a TP1 corto (<1.5R) friegan el E[R] aunque ganan casi igual de seguido que las de R medio (67% vs 68% en vivo, n 75/62): 1.5-2.5R deja +0.88R y <1.5R solo +0.45R. Subir rrMin filtra esos setups chicos antes de calificar.",
+   "verdict": "igual",
+   "startDate": "2026-11-16"
+  }
+ ],
  "insights": [
   {
-   "es": "Histórico: entrar al cierre de la vela del gatillo deja −0.13R por trade aunque gana 60%; entras tarde y el objetivo queda corto (n 2452).",
-   "en": "History: entering at the trigger candle close leaves −0.13R per trade even though it wins 60%; you enter late and the target ends up short (n 2452).",
-   "n": 2452,
-   "kind": "ejecucion"
-  },
-  {
-   "es": "Histórico: el gatillo sí filtra. Con orden límite en la entrada, las zonas que luego se armaron dan +0.23R y las que nunca se armaron −0.27R (n 2116 / 1424).",
-   "en": "History: the trigger does filter. With a limit at the entry, zones that later armed made +0.23R and those that never armed −0.27R (n 2116 / 1424).",
-   "n": 2116,
+   "es": "La orden limite en la entrada de la zona (armadas, toca) gana menos seguido que el gatillo pero deja mas dinero: 59% (56%-63%) a +0.275R (n 665, PF 1.48) contra 63% (60%-66%) a -0.044R (n 872, PF 0.9) del gatillo. El gatillo entra tarde: gana mas veces y pierde plata.",
+   "en": "The limit order at the zone entry (armed, touch rule) wins less often than the trigger but makes more money: 59% (56%-63%) at +0.275R (n 665, PF 1.48) vs 63% (60%-66%) at -0.044R (n 872, PF 0.9) for the trigger. The trigger enters late: it wins more but loses money.",
+   "n": 665,
    "kind": "fuerte"
   },
   {
-   "es": "Histórico: las A+ no son mejores que las A (−0.18R contra −0.07R); en ETH y BTC las A+ son las peores (n 363).",
-   "en": "History: A+ zones are not better than A (−0.18R vs −0.07R); in ETH and BTC A+ are the worst (n 363).",
-   "n": 363,
+   "es": "Por calificacion la A+ sigue sin superar a la B: A+ gana 64% (55%-73%) a +0.633R (n 112), A gana 65% (61%-68%) a +0.633R (n 644) y B gana 68% (63%-72%) a +0.767R (n 384).",
+   "en": "By grade, A+ still does not beat B: A+ wins 64% (55%-73%) at +0.633R (n 112), A wins 65% (61%-68%) at +0.633R (n 644) and B wins 68% (63%-72%) at +0.767R (n 384).",
+   "n": 644,
    "kind": "debil"
   },
   {
-   "es": "Histórico: 402 de 910 perdedoras llegaron a +1R antes del stop: hay espacio para mover el stop o tomar parcial (n 910).",
-   "en": "History: 402 of 910 losers reached +1R before the stop: there is room to move the stop or take a partial (n 910).",
-   "n": 910,
+   "es": "Brecha de ejecucion sigue mal: tus trades en zona ganan 12% a -0.971R (n 226) y fuera de zona 20% a -1.07R (n 767). En 106 trades comparables con zona resuelta, la zona gano y tu perdiste 37 veces, al reves solo 6; tu R quedo 0.85 por debajo del de la zona en promedio.",
+   "en": "Execution gap still bad: your in-zone trades win 12% at -0.971R (n 226) and out-of-zone 20% at -1.07R (n 767). Of 106 comparable trades with a resolved zone, the zone won and you lost 37 times, the reverse only 6 times; your R averaged 0.85 below the zone's.",
+   "n": 226,
    "kind": "ejecucion"
+  },
+  {
+   "es": "El experimento en sombra rrMin 1.2 -> 1.5 sigue en 'igual' con muestra mayor (grado A: activo 65% a +0.651R n 437, sombra 65% a +0.681R n 405): los ICs se cruzan por completo (activo 60%-69%, sombra 60%-69%). Sigue en sombra sin aprobar.",
+   "en": "Shadow experiment rrMin 1.2 -> 1.5 remains 'same' with a larger sample (grade A: active 65% at +0.651R n 437, shadow 65% at +0.681R n 405): the CIs fully overlap (active 60%-69%, shadow 60%-69%). Still in shadow, unapproved.",
+   "n": 437,
+   "kind": "experimento"
+  },
+  {
+   "es": "Confluencias que mas suben el acierto: pdMid +13 pts (n 114), val +11 pts (n 152), pml +8 pts (n 27). Las que mas lo bajan: pwl -13 pts (n 52), sh4h -10 pts (n 46), dpoc -8 pts (n 347).",
+   "en": "Confluences that raise win rate the most: pdMid +13 pts (n 114), val +11 pts (n 152), pml +8 pts (n 27). The ones that lower it most: pwl -13 pts (n 52), sh4h -10 pts (n 46), dpoc -8 pts (n 347).",
+   "n": 347,
+   "kind": "fuerte"
   }
  ],
  "backtest": {
   "counts": {
-   "zones": 4327,
-   "armed": 2596,
-   "resolved": 2452,
-   "days": 59,
+   "zones": 6303,
+   "armed": 3771,
+   "resolved": 3566,
+   "days": 87,
    "from": "2026-09-10",
-   "to": "2026-11-08"
+   "to": "2026-12-06"
   },
   "overall": {
-   "n": 2452,
-   "wins": 1542,
-   "wr": 0.629,
-   "wrLo": 0.61,
-   "wrHi": 0.648,
-   "eR": -0.13,
+   "n": 3566,
+   "wins": 2246,
+   "wr": 0.63,
+   "wrLo": 0.614,
+   "wrHi": 0.646,
+   "eR": -0.131,
    "pf": 0.73,
    "enough": true
   },
   "byGrade": {
    "A+": {
-    "n": 363,
-    "wins": 216,
-    "wr": 0.595,
-    "wrLo": 0.544,
-    "wrHi": 0.644,
-    "eR": -0.175,
-    "pf": 0.66,
+    "n": 548,
+    "wins": 330,
+    "wr": 0.602,
+    "wrLo": 0.561,
+    "wrHi": 0.642,
+    "eR": -0.161,
+    "pf": 0.68,
     "enough": true
    },
    "A": {
-    "n": 1256,
-    "wins": 810,
-    "wr": 0.645,
-    "wrLo": 0.618,
-    "wrHi": 0.671,
-    "eR": -0.072,
-    "pf": 0.84,
+    "n": 1855,
+    "wins": 1184,
+    "wr": 0.638,
+    "wrLo": 0.616,
+    "wrHi": 0.66,
+    "eR": -0.089,
+    "pf": 0.81,
     "enough": true
    },
    "B": {
-    "n": 833,
-    "wins": 516,
-    "wr": 0.619,
-    "wrLo": 0.586,
-    "wrHi": 0.652,
-    "eR": -0.198,
-    "pf": 0.61,
+    "n": 1163,
+    "wins": 732,
+    "wr": 0.629,
+    "wrLo": 0.601,
+    "wrHi": 0.657,
+    "eR": -0.184,
+    "pf": 0.63,
     "enough": true
    }
   },
   "noTrigger": {
-   "n": 1656,
-   "wins": 804,
-   "wr": 0.486,
-   "wrLo": 0.461,
+   "n": 2418,
+   "wins": 1185,
+   "wr": 0.49,
+   "wrLo": 0.47,
    "wrHi": 0.51,
-   "eR": 0.199,
-   "pf": 1.39,
+   "eR": 0.206,
+   "pf": 1.4,
    "enough": true
   },
   "entries": {
    "gatillo": {
-    "n": 2452,
-    "wins": 1476,
-    "wr": 0.602,
-    "wrLo": 0.582,
-    "wrHi": 0.621,
-    "eR": -0.13,
+    "n": 3566,
+    "wins": 2164,
+    "wr": 0.607,
+    "wrLo": 0.591,
+    "wrHi": 0.623,
+    "eR": -0.131,
     "pf": 0.73,
     "enough": true
    },
    "limite": {
-    "n": 3540,
-    "wins": 1778,
-    "wr": 0.502,
-    "wrLo": 0.486,
-    "wrHi": 0.519,
-    "eR": 0.031,
-    "pf": 1.04,
+    "n": 5145,
+    "wins": 2592,
+    "wr": 0.504,
+    "wrLo": 0.49,
+    "wrHi": 0.517,
+    "eR": 0.019,
+    "pf": 1.03,
     "enough": true
    }
   }
