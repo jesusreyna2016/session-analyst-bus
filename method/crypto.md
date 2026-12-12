@@ -44,11 +44,43 @@ la fuente de niveles y contexto.
 - **Regla 8e de `instructions.md` (30 oct), versión cripto:** corre `python3 method/move24h.py`
   y guarda `move24h` por símbolo, y `vs24h` en cada zona (mismo esquema que futuros). La
   dirección de las fuentes vale solo como lectura, no decide convicción ni GO (en futuros no
-  predijo nada). La jerarquía de zonas (reversión en contra de las 24 h = A+ del método,
-  continuación tope B) se aplica aquí también, pero **el sesgo por defecto "fade de las 24 h"
-  NO**: en cripto no está medido (n chico). Convicción en dos niveles,
-  "alta" o "baja", con la misma definición de la 8e; el funding negativo (1b) puede sumar el
-  punto de confluencia que ya tenía, no convierte una continuación en A+.
+  predijo nada). **La jerarquía de futuros (reversión en contra de las 24 h = A+) NO se aplica
+  en cripto desde el 2026-12-12**: medida aquí, pierde (ver 1c). Manda la sección 1c. El sesgo
+  por defecto "fade de las 24 h" tampoco. Convicción en dos niveles, "alta" o "baja", con la
+  misma definición de la 8e; el funding negativo (1b) puede sumar el punto de confluencia que
+  ya tenía, no convierte una zona en A+.
+
+## 1c · Reglas medidas (desde el plan del 2026-12-12, regla dura)
+
+Medido sobre 298 zonas calificadas (2026-10-25 a 2026-12-10), en R neto de comisiones
+(0.06 % ida y vuelta) y contra zonas de control al azar (`method/crypto_edge.py`):
+
+| Grupo | resueltas | acierto | E[R] neto |
+|---|---|---|---|
+| plan entero | 103 | 66 % | -0.16R ± 0.15 |
+| control al azar | 72 | 71 % | -0.01R ± 0.19 |
+| a favor de las 24 h | 48 | 77 % | -0.05R |
+| en contra de las 24 h | 47 | 57 % | -0.25R |
+| A+ antiguo (reversión en contra) | 25 | 56 % | -0.24R |
+| cumple la regla de abajo | 25 | 80 % | +0.06R ± 0.26 |
+| zona a más de 3 % del precio | 7 de 45 tocadas | · | -0.56R |
+
+Lectura honesta: **el plan cripto todavía no tiene ventaja medida** (plan menos control,
+-0.15R ± 0.24, ruido). Estas reglas quitan lo que más pierde; no prometen ganar.
+
+1. **A+ solo si se cumplen las cuatro**: tipo REVERSION o CONTINUATION (barridas y golden
+   zone tope B: barrida -0.05R, sin ventaja), `vs24h = "with"`, `tcl` no es `"contra"`, y la
+   zona a ≤ 2 % del precio del plan (borde más cercano). Lo demás, tope B.
+2. **Alcance**: cada símbolo debe tener al menos una zona viva a ≤ 2 %. Una zona a más de 3 %
+   casi nunca se toca (80 % sin tocar) y cuando se toca pierde: no la pongas como zona
+   principal, como mucho como referencia en `levels`.
+3. **Costo**: una zona GO necesita que la comisión ida y vuelta (0.06 % de la entrada) sea
+   ≤ 0.2R, o sea stop ≥ ~0.3 % de la entrada. Con un stop más corto la comisión se come el
+   trade: amplía el stop y baja la cantidad, o WAIT.
+4. `method/lint_plan.py` revisa 1, 2 y 3 en los planes con fecha ≥ 2026-12-12 (en `crypto-ny`
+   el alcance es solo aviso).
+5. Cambiar estas reglas solo con la revisión semanal (sección 8), con ≥ 20 resueltas por
+   grupo y una diferencia contra el control mayor que 2 errores típicos.
 
 ## 1b · Contexto cripto fuera del gráfico (regla dura, cada corrida)
 
@@ -171,6 +203,9 @@ Acumula en `state/crypto-state.json` (créalo si no existe, mergea si existe):
                                 "headline=hack": {"n":n,"worked":n} } },
   "notes": [ "<aprendizaje corto, máx 10, el más nuevo primero>" ] }
 ```
+Cada zona del archivo de calificación trae además `distPct` (distancia al precio del plan),
+`costR` y `rNet` (R neto de comisión), y cada símbolo una lista `control` con una zona gemela al
+azar (mismo alto, stop y objetivo, desplazada 0.3-2 %) calificada igual. Sirve para la sección 8.
 Usa el `scorecard` como prior: si un tipo de zona o un lado lleva `n ≥ 8` con
 `worked/n < 0.4`, baja su clasificación un escalón y dilo.
 **`byContext`** (dónde fallas tú, igual que la regla 8d de futuros): al calificar cada zona,
@@ -190,7 +225,8 @@ contexto (dónde está en el perfil y respecto a PDH/PDL/DO/VWAP/EMAs), 1–3 zo
 de la sección 4 (+ las reglas de `trendcl` y `regime` de la sección 2), verdict y
 predicciones falsables.
 
-`verdict.signal`: **GO** solo con una zona A+ (confluencia ≥ 6) a favor del sesgo, fuentes
+`verdict.signal`: **GO** solo con una zona A+ (confluencia ≥ 6 y las reglas de la 1c, incluida
+la comisión ≤ 0.2R) a favor del sesgo, fuentes
 frescas y sin `riskWindow` en curso (ir contra el Trend Checklist ya no lo impide, 2026-11-14); **WAIT** si hay B o el
 precio está lejos; **AVOID** si está en tierra de nadie o en chop sin borde a tiro.
 
@@ -282,6 +318,9 @@ Después del plan del lunes, la semana cripto que cerró (lunes 00:00 UTC a lune
 las 14 corridas). Lee `state/crypto-state.json`, `grades/crypto/<7 fechas>.json` y los planes
 de la semana. Escribe `reviews/crypto/<fecha del domingo CT>-semana.md` y
 `reviews/crypto/weekly-latest.md` (idéntico), máximo ~60 líneas, con estas líneas fijas:
+- **Ventaja** (primero): corre `python3 method/crypto_edge.py --out reviews/crypto/edge-latest.md`
+  (todo el histórico) y copia la línea "Plan menos control" y la fila de A+ con la regla de la
+  1c. Si el A+ de la 1c no supera al control con ≥ 20 resueltas, dilo sin adornos.
 - **Marcador**: zonas worked/n y predicciones hit/n de la semana por símbolo, y close contra
   ny (¿el update de NY mejora o empeora el plan del close?).
 - **Fin de semana contra entre semana**: zonas worked/n en cada uno.
@@ -291,6 +330,7 @@ de la semana. Escribe `reviews/crypto/<fecha del domingo CT>-semana.md` y
   funding, ETF, macro de EE.UU.) explicaron la semana y cuáles no.
 - **Semana que entra**: eventos USD de alto impacto y megacaps (de `news.events` /
   `news.earnings`).
-- `## Propuestas de método`: 1-3 cambios con evidencia (n, %), sin aplicarlos; "sin propuestas,
-  muestra corta" si n < 8.
+- `## Propuestas de método`: 1-3 cambios con evidencia (n, R neto ± 2 errores típicos, frente
+  al control), sin aplicarlos; "sin propuestas, muestra corta" si un grupo tiene < 20 resueltas
+  o la diferencia es ruido. El % de acierto solo no basta (objetivo y stop cambian de distancia).
 Súmala al commit (`git add reviews/crypto`).

@@ -11,7 +11,9 @@ Only rules the method states without ambiguity are ERROR:
 - instructions.md 8e / 8f (A+ del metodo, caps per zone type, conviction "alta" / "baja"),
   section 9 (GO conditions), section 2 (tcl "contra" = cap B only for plans before 2026-11-14), section 4
   (zone fields, risk flags, rr >= 1.5 for GO), reachability.md (no GO on a WATCH / STRETCHED zone).
-- crypto.md sections 1, 3, 5, 6 (same 8e hierarchy, grade field, stop / tp1 / tp2 on GO zones).
+- crypto.md sections 1, 3, 5, 6 (grade field, stop / tp1 / tp2 on GO zones); before 2026-12-12 the 8e
+  hierarchy, from 2026-12-12 section 1c (A+ = with the 24h move, tcl not contra, within 2 %,
+  reversion / continuation; a live zone within 2 %; fee <= 0.2R on GO).
 Soft issues (numbers that look off, text the script can only parse loosely) are WARN.
 Python 3.11 standard library only.
 """
@@ -118,6 +120,52 @@ def method_aplus(z):
     if z.get("tcl") == "contra" and ctx["old"]:
         return False, "tcl contra (cap B)"
     return True, ""
+
+
+# Crypto A+ change of 2026-12-12 (crypto.md 1c), measured on 298 graded crypto zones
+# (2026-10-25 to 2026-12-10): zones against the 24h move worked 26/85 touched (31 %, -0.22R net
+# of costs) and the A+ against the 24h move 8/31 (26 %, -0.30R); zones with the 24h move 36/61
+# (59 %, -0.04R). Zones more than 3 % away went untouched 34/43 times. From this date a crypto
+# A+ needs the 24h move with it, the Trend Checklist not against it and the price within reach.
+CRYPTO_RULE = "2026-12-12"
+CRYPTO_REACH_PCT = 2.0       # A+ / GO zone edge at most this far from the plan price
+CRYPTO_COST_RT = 0.0006      # 0.03 % per side on MFP crypto perps
+CRYPTO_MAX_COST_R = 0.20     # GO: round-trip cost at most 0.2R (stop >= 0.3 % of price)
+
+
+def zone_dist_pct(z, price):
+    r = z.get("range")
+    if not (num(price) and isinstance(r, list) and len(r) == 2 and all(num(v) for v in r)):
+        return None
+    lo, hi = sorted(r)
+    if lo <= price <= hi:
+        return 0.0
+    return min(abs(price - lo), abs(price - hi)) / price * 100
+
+
+def crypto_aplus(z, price):
+    t = z.get("type")
+    if t not in REVERSION | CONTINUATION:
+        return False, f"type {t} is capped at B (crypto.md 1c)"
+    if z.get("vs24h") != "with":
+        return False, f"crypto A+ needs vs24h with (has {z.get('vs24h')}): against the 24h move measured -0.25R net, n 47 (crypto.md 1c)"
+    if z.get("tcl") == "contra":
+        return False, "crypto A+ cannot go against the Trend Checklist (crypto.md 1c)"
+    d = zone_dist_pct(z, price)
+    if d is not None and d > CRYPTO_REACH_PCT:
+        return False, f"zone is {d:.1f} % from price, beyond the {CRYPTO_REACH_PCT:.0f} % reach of an A+ (crypto.md 1c)"
+    return True, ""
+
+
+def cost_r(z):
+    """Round-trip cost in R for a zone entered at its trigger edge with play.stop."""
+    r, st = z.get("range"), (z.get("play") or {}).get("stop")
+    if not (num(st) and isinstance(r, list) and len(r) == 2 and all(num(v) for v in r)):
+        return None
+    lo, hi = sorted(r)
+    entry = lo if z.get("dir") == "SHORT" else hi
+    risk = abs(entry - st)
+    return entry * CRYPTO_COST_RT / risk if risk else None
 
 
 def cap_reason(z):
@@ -374,6 +422,8 @@ def lint_crypto(plan):
         m24 = ins.get("move24h")
         zones = ins.get("zones") if isinstance(ins.get("zones"), list) else []
         aplus_live = []
+        new_rule = ctx.get("cry_new")
+        price = ins.get("price")
         for i, z in enumerate(zones):
             zl = zlabel(z, i)
             for f in CRY_ZONE_FIELDS:
@@ -381,11 +431,24 @@ def lint_crypto(plan):
                     err(sym, zl, f"missing zone field {f}")
             check_enums_zone(sym, zl, z, crypto=True)
             check_vs24h(sym, zl, z, m24, soft=plan.get("runType") == "crypto-ny")
-            ok, _ = method_aplus(z)
-            if z.get("grade") == "A+" and not ok:
-                err(sym, zl, f"grade A+ but {cap_reason(z)}")
+            if new_rule:
+                ok, why = crypto_aplus(z, price)
+                # crypto-ny leaves the close's zones intact (crypto.md 7): a zone that drifted out
+                # of reach overnight is a warning there, not an error.
+                soft = plan.get("runType") == "crypto-ny" and "reach" in why
+                if z.get("grade") == "A+" and not ok:
+                    (warn if soft else err)(sym, zl, f"grade A+ but {why}")
+                    ok = ok or soft
+            else:
+                ok, _ = method_aplus(z)
+                if z.get("grade") == "A+" and not ok:
+                    err(sym, zl, f"grade A+ but {cap_reason(z)}")
             if z.get("grade") == "A+" and ok and not z.get("broken"):
                 aplus_live.append(z)
+        if new_rule and zones:
+            dists = [d for d in (zone_dist_pct(z, price) for z in zones if not z.get("broken")) if d is not None]
+            if dists and min(dists) > CRYPTO_REACH_PCT:
+                warn(sym, "-", f"no live zone within {CRYPTO_REACH_PCT:.0f} % of price (nearest {min(dists):.1f} %): add one in reach or say why (crypto.md 1c)")
         if conv == "alta" and not aplus_live:
             err(sym, "-", 'conviction "alta" needs a live zone A+ of the method (8e)')
         if sig == "GO":
@@ -409,6 +472,9 @@ def lint_crypto(plan):
                     err(sym, zl, f"SHORT numbers off: stop {st} > {hi} > {lo} > tp1 {t1} >= tp2 {t2} expected")
                 if not num(play.get("maxNotionalUsd")):
                     err(sym, zl, "GO zone needs play.maxNotionalUsd (crypto.md 3)")
+                c = cost_r(z) if new_rule else None
+                if c is not None and c > CRYPTO_MAX_COST_R:
+                    err(sym, zl, f"GO zone stop too tight: fees are {c:.2f}R round trip (max {CRYPTO_MAX_COST_R}R, crypto.md 1c)")
                 if ins.get("biasSession") in DIRS and z["dir"] != ins["biasSession"]:
                     warn(sym, zl, f"GO zone {z['dir']} against biasSession {ins['biasSession']} (crypto.md 5)")
         # numbers on every zone with a stop / targets
@@ -430,6 +496,7 @@ def lint(path):
         err("plan", "-", f"cannot read JSON: {e}")
         return list(out)
     ctx["old"] = str(plan.get("date", "9999")) < RULE_CHANGE
+    ctx["cry_new"] = str(plan.get("date", "9999")) >= CRYPTO_RULE
     crypto = str(plan.get("schema", "")).startswith("crypto") or str(plan.get("runType", "")).startswith("crypto")
     (lint_crypto if crypto else lint_futures)(plan)
     return list(out)
