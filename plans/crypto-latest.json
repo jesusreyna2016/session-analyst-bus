@@ -1,53 +1,53 @@
 {
  "schema": "crypto-plan-1",
- "runType": "crypto-close",
- "builtAt": "2026-12-17T01:25:00Z",
+ "runType": "crypto-ny",
+ "builtAt": "2026-12-17T18:00:11Z",
  "date": "2026-12-17",
- "slot": "close",
- "validUntil": "2026-12-17T14:45:00Z",
+ "slot": "ny",
+ "validUntil": "2026-12-18T00:00:00Z",
  "dataHealth": {
-  "snapshotAgeMin": 10,
+  "snapshotAgeMin": 179,
+  "snapshot": "VIEJO",
   "stale": [],
-  "missing": [],
+  "missing": [
+   "feed@ETHUSDT 179 min",
+   "feed@BTCUSDT 179 min",
+   "orb@ETHUSDT sin datos",
+   "orb@BTCUSDT sin datos",
+   "regime@ETHUSDT 205 min",
+   "regime@BTCUSDT 205 min"
+  ],
   "notes": [
-   "Feed de ETH/BTC fresco (menos de 1 minuto), regimen fresco (~10 minutos) y checklist de tendencia fresco (~15 minutos); Londres de hoy todavia no abre (loH/loL vacios, normal antes de las 08:00 CT). Sin shock activo en live/shock.json.",
-   "Checklist de tendencia sin veredicto confirmado en las dos monedas hoy (v=0, dia/4h bajistas pero 1h neutral sin cerrar la cuenta): tcl queda null en todas las zonas, no cuenta como 'contra'.",
-   "El movimiento neto de 24 horas quedo casi plano en las dos monedas (ETH -0.66%, BTC +0.47%), el mas chico en mas de una semana: no hay ni cierre de 1 hora fuera del rango de ayer ni titular que empuje un sesgo de sesion claro, asi que biasSession queda NEUTRAL en las dos (igual que el 12, 13 y 14 de diciembre con el mismo patron).",
-   "El hueco del CME de ETH no aplica hoy (regla de crypto.md 1b: solo viernes a lunes; el ultimo cierre disponible es del martes 15 de diciembre, no de un viernes): no se cita como iman aunque el campo trae -1.91%.",
-   "Ventas minoristas de EE.UU. (nucleo y general, alto impacto USD) caen a las 13:30 UTC de hoy, dentro de la ventana de este plan: riskWindow 13:15-14:00 UTC, nada de GO en esa franja. Bowman (Fed) habla a las 14:00 UTC, justo al cierre de esa ventana.",
-   "Miedo extremo empeora de 6 a 8 sobre 100 (el peor nivel de toda la racha medida) y la volatilidad implicita general sigue subiendo (+1.2% a 78.62 tras el +1.2% de ayer).",
-   "Racha de salidas de ETF de BTC ya en 5 dias seguidos (-801M en 5 dias); la de ETH se corto a 1 dia de salidas (-28M en 5 dias, mucho mas chica)."
+   "Corrida manual: la programada de las 08:45 CT fallo por el limite de uso de la cuenta; esta corre a las 12:00 CT. El ultimo snapshot de mercado en el bus es de las 15:00 UTC (09:00 CT), 179 minutos antes de esta corrida: snapshot VIEJO, el cron de mercado dejo de subir despues de esa hora (las velas de 5 minutos si siguieron llegando hasta las 17:07 UTC).",
+   "Feed de ETH y BTC con 179-179 minutos de edad (muerto, mas de 90), rango de apertura vacio en las dos y regimen de 205 minutos (muerto, mas de 120): por la regla de frescura de crypto.md seccion 1, las dos monedas salen del plan (instruments vacio, \"sin feed cripto\"). No hay niveles fiables para mover zonas ni dar GO.",
+   "Lo que si se puede comprobar con las velas de 5 minutos (17:07 UTC) y el ultimo snapshot (15:00 UTC), solo como contexto: ETH rompio la venta A+ del close casi enseguida (vela de 5 minutos de las 01:35 UTC cerro en 1,389.36, sobre su stop de 1,386) y subio hasta ~1,501.72 (17:05 UTC), +8.9% desde el close; la compra B de ETH (1,328.14-1,346.66) quedo sin tocar y ya a mas de 10% del precio. BTC nunca bajo a la compra A+ del retroceso (minimo despues del close 44,562.20) y subio hasta ~46,217; la venta B de BTC (44,195.99-44,655.13) quedo rota (cierre sobre su stop de 44,720). La compra A+ de BTC sigue sin tocar pero a mas de 4.5% del precio, fuera de tiro.",
+   "Movimiento de 24 horas recalculado con las velas (17:07 UTC): ETH +14.06% y BTC +8.19%, los dos al alza, el mayor en semanas.",
+   "Ventas minoristas de EE.UU. (13:30 UTC) y Bowman (14:00 UTC) ya pasaron: riskWindow en null. Sin evento USD de alto impacto relevante para cripto en lo que queda del dia cripto (los de las 15:30 UTC son de petroleo). El shock de precio de las 15:00 UTC (ETH +2.29% y BTC +1.34% en 15 minutos) tiene casi 3 horas: fuera de su ventana de 60 minutos.",
+   "Contexto fuera del grafico tomado del snapshot de las 15:00 UTC (3 horas de edad): fondeo de ETH en el tope con interes abierto +14.34% en 24 horas (cargado de largos por la regla 1b); BTC neutral. Hueco del CME no aplica (cierre del miercoles, regla solo viernes a lunes). Vencimientos del viernes 18 bajo los umbrales (BTC 1,612 M, ETH 196 M)."
   ]
  },
  "summary": {
-  "es": "Tercer dia seguido de debilidad en cripto, pero hoy el movimiento neto de 24 horas se quedo casi plano en las dos monedas (ETH -0.66% a 1,378.31, BTC +0.47% a 44,578.32), muy lejos de los golpes del lunes y martes. Las dos cotizan dentro de su propia zona de no operar de hoy y cerca de un racimo de resistencia (VAH de ayer, maximo de la noche/Asia y la media de 50 de 1 hora en ETH; zona dorada de venta en BTC) tras una barrida fuerte de cortos en las ultimas horas (83-95% de las liquidaciones del dia en las dos monedas fueron de cortos): el squeeze ya paso y las cuentas de largo/corto de retail siguen cargadas de largos (ETH 3.93 a 1, BTC 2.94 a 1), la gasolina para otro tramo arriba ya no es tan clara. El checklist de tendencia no confirma veredicto en ninguna moneda hoy (v=0, aunque el marco diario y el de 4 horas siguen bajistas), asi que biasSession queda neutral en las dos, igual que los dias recientes con movimiento chico. El miedo extremo empeora a 8/100 (el peor de la racha) y la volatilidad implicita general sigue subiendo (78.62, +1.2% en 24 horas); el fondeo se mantiene neutral en las dos monedas. Un hackeo menor (Initia, 3.5 millones de dolares, el tercer ataque en menos de dos meses, sin ser un exchange grande ni un protocolo de ETH) y dos titulares de regulacion (la SEC aclara que ciertos pools de prestamo DeFi no necesitan registrarse como valores) se suman como contexto de fondo sin crear setup por si solos; la racha de salidas de ETF de BTC ya lleva 5 dias seguidos. Ventas minoristas de EE.UU. a las 13:30 UTC caen dentro de la ventana de este plan: riskWindow propio. Las dos monedas logran una zona A+ del metodo a tiro (ETH venta 1,381.48-1,383.52 a favor de las 24 horas, confluencia 8; BTC compra en el retroceso 43,838.74-44,093.20 a favor de las 24 horas, confluencia 7, las dos a menos de 1.5% del precio), pero el punto ciego de contexto (miedo extremo 24% de acierto en 319, volatilidad subiendo 20% en 127, fondeo neutral 26% en 182, el titular de hackeo 27% en 166, la prima de Coinbase negativa 28% en 18) mantiene la conviccion baja en las dos: WAIT, vigilando sin perseguir donde esta el precio ahora.",
-  "en": "Third straight day of crypto weakness, but today's net 24h move stayed nearly flat on both coins (ETH -0.66% to 1,378.31, BTC +0.47% to 44,578.32), far from Monday's and Tuesday's hits. Both trade inside their own no-trade zone for today and close to a resistance cluster (yesterday's VAH, the overnight/Asia high and the 1h 50 average on ETH; a sell golden zone on BTC) after a strong short squeeze over the last few hours (83-95% of today's liquidations on both coins were shorts): the squeeze has already happened and retail long/short accounts stay long-crowded (ETH 3.93 to 1, BTC 2.94 to 1), so the fuel for another leg up is no longer obvious. The trend checklist confirms no verdict on either coin today (v=0, though the daily and 4h frames stay bearish), so biasSession stays neutral on both, same as recent days with a small move. Extreme fear worsens to 8/100 (the worst of the run) and overall implied volatility keeps rising (78.62, +1.2% over 24h); funding stays neutral on both coins. A minor hack (Initia, $3.5M, the third attack in under two months, not a major exchange or an ETH protocol) and two regulation headlines (the SEC clarifies certain DeFi lending pools don't need securities registration) add background context without creating a setup on their own; BTC's ETF outflow streak is now 5 days running. US retail sales at 13:30 UTC fall inside this plan's window: its own riskWindow. Both coins land a method A+ zone in reach (ETH sell 1,381.48-1,383.52 with the 24h move, confluence 8; BTC buy on a pullback 43,838.74-44,093.20 with the 24h move, confluence 7, both under 1.5% from price), but the context blind spot (extreme fear 24% hit rate over 319, rising volatility 20% over 127, neutral funding 26% over 182, the hack headline 27% over 166, negative Coinbase premium 28% over 18) keeps conviction low on both: WAIT, watching without chasing where price sits now."
+  "es": "Snapshot VIEJO (179 minutos): sin feed cripto. Los datos de niveles de ETH y BTC llevan unas 3 horas sin llegar (ultimo snapshot 09:00 CT) y por la regla de frescura las dos monedas salen del plan: no hay zonas ni GO en esta actualizacion. Solo como contexto, con las velas de 5 minutos hasta las 11:07 CT: el plan del close quedo atras, ETH rompio su venta A+ en la primera hora y subio a ~1,500 (+8.9% desde el close, +14% en 24 horas), y BTC subio a ~46,200 (+8% en 24 horas) sin bajar nunca a su compra A+ del retroceso. Las acciones acompañaron (NQ +2% y ES +1.6% desde la apertura de NY). Con el miedo extremo en 8/100 y el fondeo de ETH ya cargado de largos, no persigas: espera el siguiente plan completo (00:15 UTC, 18:15 CT).",
+  "en": "Snapshot STALE (179 minutes): no crypto feed. ETH and BTC level data have not arrived for about 3 hours (last snapshot 09:00 CT), and under the freshness rule both coins drop out of the plan: no zones and no GO in this update. For context only, from 5-minute candles through 11:07 CT: the close plan is behind us, ETH broke its A+ sell in the first hour and climbed to ~1,500 (+8.9% since the close, +14% over 24h), and BTC climbed to ~46,200 (+8% over 24h) without ever pulling back to its A+ buy. Stocks went along (NQ +2% and ES +1.6% since the NY open). With extreme fear at 8/100 and ETH funding already long-crowded, do not chase: wait for the next full plan (00:15 UTC, 18:15 CT)."
  },
  "focus": {
   "sym": "ETHUSDT",
   "setup": {
-   "es": "ETH cotiza en 1,378.31, dentro de su propia zona de no operar de hoy (1,315.77-1,380.13) y justo debajo del racimo de resistencia (1,381.48-1,383.52: VAH de ayer, maximo de la noche/Asia, media de 50 de 1 hora y el FVG de 15 minutos encima, confluencia 8, a favor de las 24 horas). La barrida de cortos de las ultimas horas (95% de las liquidaciones de ETH) ya dejo su marca y las cuentas de largo/corto siguen cargadas de largos (3.93 a 1): si el precio empuja hacia el racimo sin romperlo, ahi esta la venta. Sin fondeo cargado de ningun lado y con el miedo extremo (8/100) y la volatilidad subiendo como punto ciego de contexto, la conviccion se queda baja: vigilar el rechazo en la zona, no vender el toque sin cierre de 15 minutos de vuelta abajo.",
-   "en": "ETH trades at 1,378.31, inside its own no-trade zone for today (1,315.77-1,380.13) and just under the resistance cluster (1,381.48-1,383.52: yesterday's VAH, the overnight/Asia high, the 1h 50 average and the 15-minute FVG stacked on top, confluence 8, with the 24h move). The short squeeze of the last few hours (95% of ETH's liquidations) already left its mark and long/short accounts stay long-crowded (3.93 to 1): if price pushes into the cluster without breaking it, that's the sell. With funding not crowded either way and extreme fear (8/100) plus rising volatility as the context blind spot, conviction stays low: watch for the rejection in the zone, don't sell the touch without a 15-minute close back under it."
+   "es": "Sin plan operable en esta actualizacion: los datos de niveles no llegan desde las 09:00 CT. La venta A+ del close (1,381.48-1,383.52) se rompio a la 01:35 UTC y ETH ya esta cerca de 1,500, a mas de 8% de cualquier zona del close. No hay zona nueva sin datos frescos: esperar el plan de las 18:15 CT.",
+   "en": "No tradeable plan in this update: level data have not arrived since 09:00 CT. The close A+ sell (1,381.48-1,383.52) broke at 01:35 UTC and ETH is now near 1,500, more than 8% from any close zone. No new zone without fresh data: wait for the 18:15 CT plan."
   }
  },
- "riskWindow": {
-  "from": "2026-12-17T13:15:00Z",
-  "to": "2026-12-17T14:00:00Z",
-  "why": {
-   "es": "Ventas minoristas de EE.UU. (nucleo y general, alto impacto USD) a las 13:30 UTC: riskWindow 13:15-14:00 UTC, nada de GO en esa franja en ninguna de las dos monedas. Bowman (Fed) habla justo despues, a las 14:00 UTC.",
-   "en": "US retail sales (core and headline, high-impact USD) at 13:30 UTC: riskWindow 13:15-14:00 UTC, no GO in either coin during that window. Fed's Bowman speaks right after, at 14:00 UTC."
-  }
- },
+ "riskWindow": null,
  "cryptoContext": {
   "risk": "MEDIO",
   "deriv": {
-   "es": "Fondeo de ETH (0.0002% cada 8 horas) y de BTC (0.0045%) se mantienen neutrales en las dos, con interes abierto subiendo (ETH +0.84%, BTC +3.11% en 24 horas) mientras el precio apenas se mueve: posiciones nuevas de los dos lados, no solo cierres. Las cuentas de largo/corto siguen cargadas de largos en las dos (ETH 3.93 a 1, subiendo; BTC 2.94 a 1, subiendo), pese a que las liquidaciones de las ultimas horas fueron casi todas de cortos (ETH 95% en 9.3 horas, BTC 95% en 6.6 horas): el squeeze ya limpio a los cortos, pero el retail sigue apostando largo.",
-   "en": "ETH funding (0.0002% every 8h) and BTC's (0.0045%) stay neutral on both, with open interest rising (ETH +0.84%, BTC +3.11% over 24h) while price barely moves: fresh positions on both sides, not just closes. Long/short accounts stay long-crowded on both (ETH 3.93 to 1, rising; BTC 2.94 to 1, rising), even though the last few hours' liquidations were almost all shorts (ETH 95% over 9.3h, BTC 95% over 6.6h): the squeeze already cleared the shorts, but retail keeps betting long."
+   "es": "A las 15:00 UTC: fondeo de ETH en el tope (0.01% cada 8 horas) con interes abierto +14.34% en 24 horas, cargado de largos nuevos; BTC neutral (0.0066%, interes abierto +2.12%). Precio subiendo con interes abierto subiendo: el movimiento trae posiciones nuevas. Las liquidaciones de las ultimas horas fueron casi todas de cortos (ETH 85% en 3.9 horas, BTC 71% en 5.5 horas). Las cuentas de largo/corto bajaron (ETH 2.1 a 1, BTC 2.04 a 1).",
+   "en": "At 15:00 UTC: ETH funding at the cap (0.01% every 8h) with open interest +14.34% over 24h, crowded with fresh longs; BTC neutral (0.0066%, open interest +2.12%). Price rising with open interest rising: the move brings fresh positions. The last few hours' liquidations were almost all shorts (ETH 85% over 3.9h, BTC 71% over 5.5h). Long/short accounts eased (ETH 2.1 to 1, BTC 2.04 to 1)."
   },
-  "dvol": 78.62,
+  "dvol": 71.26,
   "fearGreed": 8,
   "cmeGap": null,
-  "ethBtc24hPct": -0.85,
+  "ethBtc24hPct": 4.31,
   "flowCtx": {
    "ETHUSDT": {
     "liq": "shorts",
@@ -62,345 +62,43 @@
   },
   "drivers": [
    {
-    "theme": "hack",
-    "headline": "Initia hit with $3.5 million exploit in third attack in less than two months",
-    "source": "The Block",
-    "ageH": 9.1,
-    "note": {
-     "es": "Hecho de hace 9.1 horas: exploit chico (3.5 millones de dolares) en un protocolo que no es un exchange grande ni de ETH, el tercero en menos de dos meses. No sube el riesgo a ALTO por si solo, pero se cuenta como titular de hackeo del dia.",
-     "en": "A fact from 9.1 hours ago: a small exploit ($3.5M) on a protocol that is not a major exchange or ETH-specific, the third in under two months. It doesn't push risk to ALTO by itself, but it counts as today's hack headline."
-    }
-   },
-   {
     "theme": "etf",
-    "headline": "Bitcoin sinks below $43K as investors pull $780M from ETFs",
+    "headline": "Crypto ETFs face uncertain 2027 recovery after billions in US outflows",
     "source": "Cointelegraph",
-    "ageH": 8.9,
+    "ageH": 4.8,
     "note": {
-     "es": "Racha de salidas de ETF de BTC ya en 5 dias seguidos (-801 millones de dolares en 5 dias); la de ETH es mucho mas chica, solo 1 dia de salidas (-28 millones).",
-     "en": "BTC's ETF outflow streak is now 5 days running (-$801M over 5 days); ETH's is much smaller, just 1 day of outflows (-$28M)."
+     "es": "El hecho es la racha de salidas de ETF de BTC: 5 dias seguidos, -282 millones el ultimo dia y -1,060 millones en 5 dias. La parte de pronostico del titular se ignora.",
+     "en": "The fact is BTC's ETF outflow streak: 5 days running, -$282M on the last day and -$1,060M over 5 days. The forecast part of the headline is ignored."
     }
    },
    {
     "theme": "regulation",
-    "headline": "SEC staff says certain DeFi lending activities don't require registration",
+    "headline": "EU adopts 22nd Russia sanctions package targeting crypto firms",
     "source": "Cointelegraph",
-    "ageH": 0.5,
+    "ageH": 7.1,
     "note": {
-     "es": "Hecho de hace 30 minutos: normalizacion regulatoria de fondo (la SEC aclara que ciertos pools de prestamo DeFi no necesitan registrarse como valores), no apunta directamente a ETH o BTC.",
-     "en": "A fact from 30 minutes ago: background regulatory normalization (the SEC clarifies certain DeFi lending pools don't need securities registration), not aimed directly at ETH or BTC."
+     "es": "Hecho regulatorio de fondo en Europa contra empresas cripto rusas; no apunta a ETH ni a BTC directamente y el precio subio igual.",
+     "en": "Background regulatory fact in Europe against Russian crypto firms; not aimed at ETH or BTC directly, and price rose anyway."
     }
    }
   ],
   "note": {
-   "es": "Riesgo de fondo se mantiene en MEDIO: sin shock activo y sin hackeo de un exchange grande o protocolo de ETH, pero el miedo extremo empeora al peor nivel de la racha (8/100) y la volatilidad implicita general sigue subiendo (78.62, +1.2% en 24 horas, tras el +1.2% de ayer). Con el fondeo neutral en 26% de acierto sobre 182, el miedo extremo en 24% sobre 319, la volatilidad subiendo en 20% sobre 127 y el titular de hackeo de hoy en 27% sobre 166, el punto ciego de contexto sigue intacto con n grande en casi todas las claves: la conviccion se queda baja en las dos monedas aunque las dos tengan una zona A+ a tiro.",
-   "en": "Background risk stays at MEDIO: no active shock and no hack at a major exchange or ETH protocol, but extreme fear worsens to the worst level of the run (8/100) and overall implied volatility keeps rising (78.62, +1.2% over 24h, after yesterday's +1.2%). With neutral funding at a 26% hit rate over 182, extreme fear at 24% over 319, rising volatility at 20% over 127 and today's hack headline at 27% over 166, the context blind spot stays intact with a large n in almost every key: conviction stays low on both coins even though both have an A+ zone in reach."
+   "es": "Riesgo de fondo en MEDIO: el hackeo menor de ayer ya tiene mas de 24 horas y no hay hackeo nuevo; la volatilidad implicita cayo fuerte (71.26, -9.24 en 24 horas) mientras el precio subia, y el miedo extremo sigue en 8/100 (contexto contrario). Lo nuevo es el fondeo de ETH cargado de largos tras la subida: no suma confluencia, pero es riesgo de barrida de largos si el impulso se apaga. Datos de las 15:00 UTC.",
+   "en": "Background risk at MEDIO: yesterday's minor hack is now more than 24 hours old and there is no new one; implied volatility dropped hard (71.26, -9.24 over 24h) while price rose, and extreme fear stays at 8/100 (contrarian context). What is new is ETH funding crowded with longs after the rally: it adds no confluence, but it is a long-flush risk if the momentum fades. Data from 15:00 UTC."
   }
  },
  "personal": {
   "patternId": "se-me-escapa",
   "note": {
-   "es": "Las dos monedas se mueven cerca de un maximo local sin disparar todavia la zona A+: si sientes que 'se te escapa', es señal de esperar la confirmacion en el nivel, no de perseguir donde esta el precio ahora.",
-   "en": "Both coins move near a local high without the A+ zone triggering yet: if it feels like it's 'getting away from you', that's a signal to wait for confirmation at the level, not to chase where price is right now."
+   "es": "ETH se fue casi 9% sin ti y sin dar la entrada del plan: eso es \"se me escapa\"; el siguiente trade sale de un nivel con gatillo, no de perseguir la vela verde.",
+   "en": "ETH ran almost 9% without you and without giving the plan entry: that is \"it is getting away from me\"; the next trade comes from a level with a trigger, not from chasing the green candle."
   },
   "capLine": {
    "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
    "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
   }
  },
- "instruments": {
-  "ETHUSDT": {
-   "price": 1378.31,
-   "biasDay": "SHORT",
-   "biasSession": "NEUTRAL",
-   "conviction": "baja",
-   "move24h": {
-    "dir": "SHORT",
-    "pct": -0.66
-   },
-   "regime": "BULL",
-   "tcl": {
-    "v": 0,
-    "flip": 1360.44
-   },
-   "context": {
-    "es": "ETH cotiza en 1,378.31, dentro de su propia zona de no operar de hoy (1,315.77-1,380.13, señal NOTRADE del indicador) y justo debajo del cluster de resistencia formado por el VAH de ayer (1,377.78), el maximo de la noche/Asia (1,383.41) y la media de 50 de 1 hora (1,381.67). El checklist de tendencia no confirma veredicto hoy (v=0, aunque el marco diario y el de 4 horas siguen bajistas y el de 1 hora esta neutral). El regimen de 5 minutos marca tendencia alcista sin evento de ruptura. ETH corre peor que BTC en 24 horas (-0.85% en la razon ETH/BTC) y sus liquidaciones del dia son 95% de cortos en las ultimas 9.3 horas: el squeeze ya paso.",
-    "en": "ETH trades at 1,378.31, inside its own no-trade zone for today (1,315.77-1,380.13, NOTRADE signal from the indicator) and just under the resistance cluster formed by yesterday's VAH (1,377.78), the overnight/Asia high (1,383.41) and the 1h 50 average (1,381.67). The trend checklist confirms no verdict today (v=0, though the daily and 4h frames stay bearish and the 1h one is neutral). The 5-minute regime shows a bull trend with no breakout event. ETH is running weaker than BTC over 24h (-0.85% in the ETH/BTC ratio) and today's liquidations are 95% shorts over the last 9.3 hours: the squeeze already happened."
-   },
-   "levels": {
-    "vah": 1377.78,
-    "poc": 1316.62,
-    "val": 1305.59,
-    "pdh": 1414.79,
-    "pdl": 1304.55,
-    "dayOpen": 1360.45,
-    "vwap": 1370.61,
-    "pwh": 1541.74,
-    "pwl": 1402.65
-   },
-   "zones": [
-    {
-     "range": [
-      1381.48,
-      1383.52
-     ],
-     "dir": "SHORT",
-     "type": "fade_vah",
-     "confluence": 8,
-     "grade": "A+",
-     "tcl": null,
-     "vs24h": "with",
-     "why": {
-      "es": "Junta el VAH de ayer (1,377.78, extendido hasta el cluster), el maximo de la noche/Asia (1,383.41, tocado 3 veces hoy sin romperse), la media de 50 de 1 hora (1,381.67) y el FVG de 5 y 15 minutos encima del precio (1,381.48-1,383.32, el de 15 minutos cuenta doble por ser del marco de sesion o mayor), ademas de la zona dorada de venta (1,372.68-1,391.20). A favor de las 24 horas (ETH -0.66%) y sin ir en contra del checklist de tendencia (sin veredicto hoy).",
-      "en": "Stacks yesterday's VAH (1,377.78, extended into the cluster), the overnight/Asia high (1,383.41, tagged 3 times today without breaking), the 1h 50 average (1,381.67) and the 5- and 15-minute FVG right above price (1,381.48-1,383.32, the 15-minute one counts double for being the session frame or bigger), plus the sell golden zone (1,372.68-1,391.20). With the 24h move (ETH -0.66%) and not against the trend checklist (no verdict today)."
-     },
-     "play": {
-      "trigger": {
-       "es": "Esperar un empuje hacia 1,381.48-1,383.52 con rechazo: cierre de 15 minutos de vuelta bajo 1,381.48 confirma la venta. No vender el primer toque sin ese cierre.",
-       "en": "Wait for a push into 1,381.48-1,383.52 with a rejection: a 15-minute close back under 1,381.48 confirms the sell. Do not sell the first touch without that close."
-      },
-      "stop": 1386.0,
-      "tp1": 1370.61,
-      "tp2": 1360.46,
-      "maxNotionalUsd": 50000,
-      "qtyNote": {
-       "es": "Para arriesgar $50: unos 11 ETH (distancia al stop $4.52 desde la entrada en 1,381.48).",
-       "en": "To risk $50: about 11 ETH (stop distance $4.52 from the 1,381.48 entry)."
-      }
-     },
-     "fvg": [
-      {
-       "tf": "15m",
-       "dir": "bear",
-       "range": [
-        1382.17,
-        1383.32
-       ],
-       "weight": 2,
-       "role": {
-        "es": "confluencia",
-        "en": "confluence"
-       }
-      },
-      {
-       "tf": "5m",
-       "dir": "ibear",
-       "range": [
-        1381.48,
-        1382.47
-       ],
-       "weight": 1,
-       "role": {
-        "es": "gatillo",
-        "en": "trigger"
-       }
-      }
-     ]
-    },
-    {
-     "range": [
-      1328.14,
-      1346.66
-     ],
-     "dir": "LONG",
-     "type": "golden_zone",
-     "confluence": 3,
-     "grade": "B",
-     "tcl": null,
-     "vs24h": "against",
-     "why": {
-      "es": "Zona dorada de compra del rango de ayer (0.214-0.382), con un FVG de 1 hora solapado (1,325.44-1,340.85, cuenta doble). Va en contra de las 24 horas y el metodo tapa siempre el golden zone en B.",
-      "en": "Buy golden zone of yesterday's range (0.214-0.382), with a 1-hour FVG overlapping (1,325.44-1,340.85, counts double). It runs against the 24h move and the method always caps the golden zone at B."
-     },
-     "play": {
-      "trigger": {
-       "es": "Requiere reclamo: barrida bajo 1,328.14 con cierre de 15 minutos de vuelta dentro de la franja confirma. Sin ese cierre, no hay zona.",
-       "en": "Needs a reclaim: a sweep below 1,328.14 with a 15-minute close back inside the band confirms it. Without that close, there is no zone."
-      },
-      "stop": 1320.0,
-      "tp1": 1360.45,
-      "tp2": 1377.78,
-      "maxNotionalUsd": 50000,
-      "qtyNote": {
-       "es": "Para arriesgar $50: unos 1.9 ETH (distancia al stop $26.66 desde la entrada en 1,346.66).",
-       "en": "To risk $50: about 1.9 ETH (stop distance $26.66 from the 1,346.66 entry)."
-      }
-     },
-     "fvg": [
-      {
-       "tf": "1h",
-       "dir": "bull",
-       "range": [
-        1325.44,
-        1340.85
-       ],
-       "weight": 2,
-       "role": {
-        "es": "confluencia",
-        "en": "confluence"
-       }
-      }
-     ]
-    }
-   ],
-   "verdict": {
-    "signal": "WAIT",
-    "reason": {
-     "es": "Hay una venta A+ a solo 0.23% por encima del precio (1,381.48-1,383.52, confluencia 8, a favor de las 24 horas), pero el fondeo neutral (26% de acierto en 182), el miedo extremo (24% en 319), la volatilidad subiendo (20% en 127) y el titular de hackeo de hoy (27% en 166) mantienen la conviccion baja: vigilancia del empuje hacia esa zona, no venta en el toque sin rechazo confirmado.",
-     "en": "There is an A+ sell only 0.23% above price (1,381.48-1,383.52, confluence 8, with the 24h move), but neutral funding (26% hit rate over 182), extreme fear (24% over 319), rising volatility (20% over 127) and today's hack headline (27% over 166) keep conviction low: watch for the push into that zone, don't sell the touch without a confirmed rejection."
-    }
-   },
-   "counterCase": {
-    "es": "El fondeo no esta cargado de ningun lado y el interes abierto sube con el precio en las dos monedas (posiciones nuevas, no cierres): si entran compradores frescos con fuerza, ETH puede romper el racimo 1,381-1,384 sin pausar y dirigirse hacia el PWL (1,402.65) o el PDH de ayer (1,414.79), dejando la venta sin disparar. Del otro lado, el checklist de tendencia sigue bajista en el marco diario y de 4 horas, y las cuentas de largo/corto ya muy cargadas de largos (3.93 a 1) son combustible para una barrida hacia abajo si el precio ni siquiera llega a tocar el racimo.",
-    "en": "Funding is not crowded on either side and open interest rises with price on both coins (fresh positions, not closes): if fresh buyers step in with force, ETH could break the 1,381-1,384 cluster without pausing and head for the PWL (1,402.65) or yesterday's PDH (1,414.79), leaving the sell untriggered. On the other side, the trend checklist stays bearish on the daily and 4h frames, and long/short accounts already long-crowded (3.93 to 1) are fuel for a flush down even if price never reaches the cluster."
-   },
-   "predictions": [
-    {
-     "id": "ETH-1",
-     "kind": "level",
-     "text": {
-      "es": "ETH no cierra ninguna vela de 15 minutos por debajo de 1,304.55 (PDL de ayer) antes de las 14:45 UTC de hoy.",
-      "en": "ETH does not close any 15-minute candle below 1,304.55 (yesterday's PDL) before 14:45 UTC today."
-     },
-     "resolveAt": "2026-12-17T14:45:00Z"
-    },
-    {
-     "id": "ETH-2",
-     "kind": "range",
-     "text": {
-      "es": "ETH se mantiene entre 1,304.55 (PDL de ayer) y 1,414.79 (PDH de ayer) en cierres de 15 minutos hasta las 14:45 UTC.",
-      "en": "ETH stays between 1,304.55 (yesterday's PDL) and 1,414.79 (yesterday's PDH) in 15-minute closes until 14:45 UTC."
-     },
-     "resolveAt": "2026-12-17T14:45:00Z"
-    }
-   ]
-  },
-  "BTCUSDT": {
-   "price": 44578.32,
-   "biasDay": "LONG",
-   "biasSession": "NEUTRAL",
-   "conviction": "baja",
-   "move24h": {
-    "dir": "LONG",
-    "pct": 0.47
-   },
-   "regime": "BULL",
-   "tcl": {
-    "v": 0,
-    "flip": 44002.41
-   },
-   "context": {
-    "es": "BTC cotiza en 44,578.32, dentro de su propia zona de no operar de hoy (43,825.25-45,116.71) y dentro de la zona dorada de venta (44,195.99-44,655.13), por encima del VAH de hoy en formacion (44,543.15). El checklist de tendencia no confirma veredicto hoy (v=0, dia y 4h bajistas, 1h neutral). El dia es de tendencia segun el indicador (ruptura de estructura al alza) tras barrer el minimo de Asia hace 27 velas y cerrar abajo. Sus liquidaciones del dia son 95% de cortos en las ultimas 6.6 horas: el squeeze ya paso.",
-    "en": "BTC trades at 44,578.32, inside its own no-trade zone for today (43,825.25-45,116.71) and inside the sell golden zone (44,195.99-44,655.13), above today's forming VAH (44,543.15). The trend checklist confirms no verdict today (v=0, daily and 4h bearish, 1h neutral). The indicator reads today as a trend day (bullish break of structure) after sweeping the Asia low 27 candles ago and closing below it. Today's liquidations are 95% shorts over the last 6.6 hours: the squeeze already happened."
-   },
-   "levels": {
-    "vah": 44901.69,
-    "poc": 43838.74,
-    "val": 43033.47,
-    "pdh": 45239.99,
-    "pdl": 42507.0,
-    "dayOpen": 44038.32,
-    "vwap": 44329.07,
-    "pwh": 51100.24,
-    "pwl": 45649.23
-   },
-   "zones": [
-    {
-     "range": [
-      43838.74,
-      44093.2
-     ],
-     "dir": "LONG",
-     "type": "pullback_cont",
-     "confluence": 7,
-     "grade": "A+",
-     "tcl": null,
-     "vs24h": "with",
-     "why": {
-      "es": "Junta el POC de ayer (43,838.74), la apertura del dia (44,038.32, igual que el cierre de ayer 44,038.03), la media de 20 de 1 hora (43,963.37) y la media de 50 de 5 minutos (44,093.20): el retroceso natural del dia de tendencia alcista que marca el indicador. A favor de las 24 horas (BTC +0.47%) y sin ir en contra del checklist de tendencia (sin veredicto hoy).",
-      "en": "Stacks yesterday's POC (43,838.74), today's day open (44,038.32, same as yesterday's close 44,038.03), the 1h 20 average (43,963.37) and the 5-minute 50 average (44,093.20): the natural pullback of the bullish trend day the indicator flags. With the 24h move (BTC +0.47%) and not against the trend checklist (no verdict today)."
-     },
-     "play": {
-      "trigger": {
-       "es": "Esperar un retroceso hacia 43,838.74-44,093.20 con reclamo: cierre de 15 minutos de vuelta sobre 44,038 confirma la compra. No comprar el primer toque sin ese cierre.",
-       "en": "Wait for a pullback into 43,838.74-44,093.20 with a reclaim: a 15-minute close back above 44,038 confirms the buy. Do not buy the first touch without that close."
-      },
-      "stop": 43790.0,
-      "tp1": 44543.15,
-      "tp2": 44859.6,
-      "maxNotionalUsd": 50000,
-      "qtyNote": {
-       "es": "Para arriesgar $50: unos 0.2 BTC (distancia al stop $248 desde la entrada en 44,038).",
-       "en": "To risk $50: about 0.2 BTC (stop distance $248 from the 44,038 entry)."
-      }
-     },
-     "fvg": []
-    },
-    {
-     "range": [
-      44195.99,
-      44655.13
-     ],
-     "dir": "SHORT",
-     "type": "golden_zone",
-     "confluence": 2,
-     "grade": "B",
-     "tcl": null,
-     "vs24h": "against",
-     "why": {
-      "es": "Zona dorada de venta del rango de ayer/hoy (0.618-0.786), con la media de 50 de 1 hora (44,642.68) cerca del borde alto. Va en contra de las 24 horas y el metodo tapa siempre el golden zone en B.",
-      "en": "Sell golden zone of yesterday/today's range (0.618-0.786), with the 1h 50 average (44,642.68) near the top edge. It runs against the 24h move and the method always caps the golden zone at B."
-     },
-     "play": {
-      "trigger": {
-       "es": "Requiere barrida: cierre de 15 minutos sobre 44,655.13 seguido de vuelta de cierre bajo ese nivel confirma la venta. Sin ese rechazo, no hay zona.",
-       "en": "Needs a sweep: a 15-minute close above 44,655.13 followed by a close back under that level confirms the sell. Without that rejection, there is no zone."
-      },
-      "stop": 44720.0,
-      "tp1": 44329.07,
-      "tp2": 43838.74,
-      "maxNotionalUsd": 50000,
-      "qtyNote": {
-       "es": "Para arriesgar $50: unos 0.077 BTC (distancia al stop $648 desde la entrada en 44,655.13).",
-       "en": "To risk $50: about 0.077 BTC (stop distance $648 from the 44,655.13 entry)."
-      }
-     },
-     "fvg": []
-    }
-   ],
-   "verdict": {
-    "signal": "WAIT",
-    "reason": {
-     "es": "Hay una compra A+ a 1.08% por debajo del precio (43,838.74-44,093.20, confluencia 7, a favor de las 24 horas), pero el fondeo neutral (26% de acierto en 182), el miedo extremo (24% en 319), la volatilidad subiendo (20% en 127) y la racha de salidas de ETF de 5 dias mantienen la conviccion baja: vigilancia del retroceso hacia esa zona, no compra donde esta el precio ahora.",
-     "en": "There is an A+ buy 1.08% below price (43,838.74-44,093.20, confluence 7, with the 24h move), but neutral funding (26% hit rate over 182), extreme fear (24% over 319), rising volatility (20% over 127) and the 5-day ETF outflow streak keep conviction low: watch for the pullback into that zone, don't buy where price is right now."
-    }
-   },
-   "counterCase": {
-    "es": "El interes abierto sube fuerte con el precio (+3.11% en 24 horas, posiciones nuevas): si entran compradores frescos sin pausar, BTC puede romper directo hacia el maximo de la noche (44,859.60) o el VAH de ayer (44,901.69) sin darle al retroceso, dejando la compra sin disparar. Del otro lado, la racha de salidas de ETF de BTC ya lleva 5 dias seguidos y las cuentas de largo/corto siguen cargadas de largos (2.94 a 1): si el flujo de ETF sigue pesando, el precio puede irse directo hacia el POC/VAL de ayer sin reclamar nunca el retroceso.",
-    "en": "Open interest rises hard with price (+3.11% over 24h, fresh positions): if fresh buyers step in without pausing, BTC could break straight for the overnight high (44,859.60) or yesterday's VAH (44,901.69) without giving the pullback, leaving the buy untriggered. On the other side, BTC's ETF outflow streak is already 5 days running and long/short accounts stay long-crowded (2.94 to 1): if the ETF flow keeps weighing, price could go straight for yesterday's POC/VAL without ever reclaiming the pullback."
-   },
-   "predictions": [
-    {
-     "id": "BTC-1",
-     "kind": "level",
-     "text": {
-      "es": "BTC no cierra ninguna vela de 15 minutos por debajo de 42,507.00 (PDL de ayer) antes de las 14:45 UTC de hoy.",
-      "en": "BTC does not close any 15-minute candle below 42,507.00 (yesterday's PDL) before 14:45 UTC today."
-     },
-     "resolveAt": "2026-12-17T14:45:00Z"
-    },
-    {
-     "id": "BTC-2",
-     "kind": "range",
-     "text": {
-      "es": "BTC se mantiene entre 42,507.00 (PDL de ayer) y 45,239.99 (PDH de ayer) en cierres de 15 minutos hasta las 14:45 UTC.",
-      "en": "BTC stays between 42,507.00 (yesterday's PDL) and 45,239.99 (yesterday's PDH) in 15-minute closes until 14:45 UTC."
-     },
-     "resolveAt": "2026-12-17T14:45:00Z"
-    }
-   ]
-  }
- },
+ "instruments": {},
  "graded": {
   "plan": "2026-12-16",
   "line": {
@@ -408,5 +106,8 @@
    "en": "On December 16 the eight text predictions failed again (0/8, both cited floors, yesterday's PDL on both coins, broke in 15-minute closes within the close window itself). Zones: in the close, BTC's B buy (golden zone) was the only winner; BTC's A+ sell broke with no reclaim and ETH's A+ sell broke without a real trigger while its B buy also broke (1 of 4 winners). In the ny the four zones still live went untouched, already far from price after the drop."
   }
  },
- "updated": null
+ "updated": {
+  "es": "Casi nada del close aguanto: ETH rompio su venta A+ en la primera hora (cierre sobre el stop a la 01:35 UTC) y subio cerca de 9% hasta ~1,500, mientras BTC nunca bajo a su compra A+ del retroceso y subio a ~46,200, rompiendo de paso su venta B. NQ y ES abrieron el efectivo de NY al alza y siguieron subiendo (+2% y +1.6% desde las 08:30 CT); ETH acompaño con mas fuerza (+4.2%), BTC parecido (+2.1%). El dato de las 07:30 CT (Philly Fed) es de impacto medio y no trae lectura. Cambio de estado: las dos monedas salen del plan porque los datos de niveles llevan unas 3 horas sin llegar; sin zonas ni GO hasta el plan de las 18:15 CT.",
+  "en": "Almost nothing from the close held: ETH broke its A+ sell in the first hour (close above the stop at 01:35 UTC) and rose nearly 9% to ~1,500, while BTC never pulled back to its A+ buy and rose to ~46,200, breaking its B sell along the way. NQ and ES opened the NY cash session higher and kept climbing (+2% and +1.6% since 08:30 CT); ETH went along harder (+4.2%), BTC about the same (+2.1%). The 07:30 CT data point (Philly Fed) is medium impact and has no reading. State change: both coins drop out of the plan because level data have not arrived for about 3 hours; no zones and no GO until the 18:15 CT plan."
+ }
 }
