@@ -1,7 +1,7 @@
 {
   "schema": "trader-profile-1",
   "note": "Shared profile of the trader, read by every agent (Session Analyst, Scalp CC, Plan Coach, Watchdog). Behavioral and rule data only: no balances, no P&L, no personal life, and no broker, firm or account details. Humans own `core`; the weekly run may only rewrite `observed`.",
-  "updatedAt": "2026-12-12T16:10:00Z",
+  "updatedAt": "2026-12-19T16:20:53Z",
   "core": {
     "instruments": [
       "NQ / NDX (Nasdaq 100)",
@@ -80,6 +80,22 @@
       "en": "No new file since the prior read (../scalp-cc-bus/exit-baseline.json is still dated 2026-11-22, same n=12843): only ~33.8% of entries reach 1R and barely ~5.3% reach TP2, the home run is still rare. ~31.8% of stops were +0.5R green first before getting hit: the early partial is still the missing lever, unchanged from the prior read."
     }
   },
+  "observed": {
+    "updatedBy": "weekly 2026-12-19",
+    "window": "2026-12-14..2026-12-18 (los 5 dias con entrada en live/journal.json byDay, la primera semana completa sin huecos en 3 semanas)",
+    "disciplinedPct": 0,
+    "againstBiasRate": null,
+    "outsideEdgeRate": null,
+    "trend": {
+      "es": "Semana del 14 al 18-dic con dato real los 5 dias (72 trades: 35/17/2/12/6), la primera semana sin huecos en el journal desde hace 3 semanas. Ningun dia clasifico sesgo ni zona (graded=0), igual que el resto de la ventana. disciplinedPct 0/5, overtrade y revenge TRUE 4/5 dias (unica excepcion limpia: martes 16-dic, 2 trades sin churn), round-trip 3/5 dias (15, 17 y 18-dic), racha de perdidas peor 7 seguidas (lunes 14-dic, mucho mejor que las 23 seguidas de hace 2 semanas). fullStopRate semanal ~52.8% (38/72), peor que el 41% acumulado de 45 dias pero mejor que el 76% de la semana pasada (esa cifra con solo 2 dias de muestra). Aparte, en la ventana rodante de planFit el patron 'in-plan pierde menos' se invirtio en NQ (-20.77pts n=50 vs -6.91pts off-zone n=553 y -11.42pts against n=534): primera vez en semanas que entrar en la zona del plan no protegio mejor.",
+      "en": "Week of Dec 14-18 with real data all 5 days (72 trades: 35/17/2/12/6), the first week with no journal gaps in 3 weeks. No day classified bias or zone (graded=0), same as the rest of the window. disciplinedPct 0/5, overtrade and revenge TRUE 4/5 days (the one clean exception: Tuesday Dec 16, 2 trades, no churn), round-trip 3/5 days (15th, 17th and 18th), worst losing streak 7 in a row (Monday Dec 14, much better than the 23 in a row from 2 weeks ago). Weekly fullStopRate ~52.8% (38/72), worse than the 45-day cumulative 41% but better than last week's 76% (that figure from only a 2-day sample). Separately, in the rolling planFit window the 'in-plan loses less' pattern reversed in NQ (-20.77pts n=50 vs -6.91pts off-zone n=553 and -11.42pts against n=534): the first time in weeks that trading the plan's zone did not protect better."
+    },
+    "exitQuality": {
+      "partialRate": null,
+      "scratchRate": 0.014,
+      "fullStopRate": 0.528
+    }
+  },
   "dailyRules": {
     "capLine": {
       "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
@@ -91,26 +107,6 @@
     "entryOnlyIf": {
       "es": "Precio en un nivel del plan Y a favor del sesgo Y con gatillo.",
       "en": "Price at a plan level AND with the bias AND on a trigger."
-    }
-  },
-  "observed": {
-    "updatedBy": "weekly 2026-12-12",
-    "window": "2026-12-07..2026-12-11 (SOLO 2 de 5 dias con entrada en live/journal.json byDay: lunes y martes, ambos via src:\"mfp\"; miercoles, jueves y viernes sin ninguna entrada, peor que el hueco de semanas recientes donde los 5 dias si tenian dato aunque sin clasificar; updatedAt del journal 2026-12-12T04:40:29Z)",
-    "disciplinedPct": 0,
-    "againstBiasRate": null,
-    "outsideEdgeRate": null,
-    "trend": {
-      "es": "Semana del 07 al 11-dic con dato real solo lunes y martes (38 trades: 23/15), miercoles a viernes sin ninguna entrada en el journal (justo los dias de FOMC, CPI y las reversiones). Los 2 dias con dato NO clasificaron sesgo ni zona (graded=0), igual que el resto de la ventana: no se puede hablar de contra-sesgo ni fuera de zona, solo de conteos. disciplinedPct 0/2, overtrade y revenge TRUE los 2 dias, racha de perdidas peor 23 seguidas (lunes), fullStopRate semanal ~76% (29/38), peor que el 39.1% acumulado de 45 dias aunque con muestra chica (solo 2 dias). El hueco de datos esta semana es mayor que el de semanas recientes, no solo un problema de clasificacion.",
-      "en": "Week of Dec 7-11 with real data only Monday and Tuesday (38 trades: 23/15); Wednesday through Friday have no journal entry at all (exactly the days with the FOMC, the CPI print and the reversals). The 2 days with data did NOT classify bias or zone (graded=0), same as the rest of the window: against-bias and outside-edge cannot be assessed, only raw counts. disciplinedPct 0/2, overtrade and revenge TRUE both days, worst losing streak 23 in a row (Monday), weekly fullStopRate ~76% (29/38), worse than the 45-day cumulative 39.1% though on a small 2-day sample. This week's data gap is bigger than recent weeks', not just a classification problem."
-    },
-    "exitQuality": {
-      "partialRate": null,
-      "scratchRate": 0.026,
-      "fullStopRate": 0.763
-    },
-    "dataIssue": {
-      "es": "Miercoles, jueves y viernes (2026-12-09 a 11) no tienen ninguna entrada en live/journal.json byDay (el archivo se detiene en 2026-12-08); no es solo falta de clasificacion sesgo/zona como en semanas anteriores, falta el dato crudo entero esos 3 dias. Los 2 dias con dato (lunes, martes) tampoco clasificaron: graded=0, withBias/againstBias/validEdge/outsideEdge en 0. disciplinedPct y exitQuality de esta ventana salen de 38 trades crudos de 2 dias, no de 5.",
-      "en": "Wednesday through Friday (2026-12-09 to 11) have no entry at all in live/journal.json byDay (the file stops at 2026-12-08); unlike recent weeks, this is not just a missing bias/zone classification, the raw data itself is missing those 3 days. The 2 days with data (Monday, Tuesday) also did not classify: graded=0, withBias/againstBias/validEdge/outsideEdge all 0. This window's disciplinedPct and exitQuality come from 38 raw trades over 2 days, not 5."
     }
   }
 }
