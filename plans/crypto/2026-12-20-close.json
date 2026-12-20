@@ -1,0 +1,143 @@
+{
+ "schema": "crypto-plan-1",
+ "runType": "crypto-close",
+ "builtAt": "2026-12-20T01:20:38Z",
+ "date": "2026-12-20",
+ "slot": "close",
+ "validUntil": "2026-12-20T14:45:00Z",
+ "dataHealth": {
+  "snapshotAgeMin": 1160,
+  "snapshot": "VIEJO",
+  "stale": [],
+  "missing": [
+   "feed@ETHUSDT 1161 min",
+   "feed@BTCUSDT 1161 min",
+   "orb@ETHUSDT 1161 min",
+   "orb@BTCUSDT 1161 min",
+   "regime@ETHUSDT 1171 min",
+   "regime@BTCUSDT 1186 min",
+   "trendcl@ETHUSDT 1161 min",
+   "trendcl@BTCUSDT 1161 min"
+  ],
+  "notes": [
+   {
+    "es": "Apagón de datos prolongado: el último snapshot de live/market.json sigue siendo el de las 06:00 UTC del 19 de diciembre, 1160 minutos (19.3 horas) antes de esta corrida: snapshot VIEJO. Feed, rango de apertura, régimen y checklist de tendencia de ETH y BTC llevan 1161-1186 minutos muertos (más de 90). Por la regla dura de frescura de crypto.md sección 1, las dos monedas salen del plan: instruments vacío, sin zonas, sin sesgo nuevo y sin GO. No se inventa ningún nivel.",
+    "en": "Extended data blackout: the live/market.json snapshot is still the one from 06:00 UTC on December 19, 1160 minutes (19.3 hours) before this run: snapshot STALE. ETH and BTC feed, opening range, regime and trend checklist are 1161-1186 minutes dead (over 90). Under the hard freshness rule in crypto.md section 1, both coins drop out of the plan: empty instruments, no zones, no new bias and no GO. No level is made up."
+   },
+   {
+    "es": "El cierre de ayer (plan de 2026-12-19, la corrida de las 00:15 UTC) no llegó a subirse al bus: no existe plans/crypto/2026-12-19-close.json. live/health.json (chequeado a las 23:31 UTC del 19) lo confirma: status del snapshot \"down\", pushes.missing incluye \"crypto-close 2026-12-18\" (fecha CT de esa corrida), y también faltan el watchdog de las 17:30 y 20:30 CT del 18 de diciembre, el de las 02:30 CT del 19, y la corrida de zones-agent del 18 de diciembre. El webhook de ind-ingest lleva más de 1500 minutos (25+ horas) en silencio y el bus de scalp está atascado. Esta es la cuarta corrida cripto seguida sin niveles fiables: close del 18-dic, ny del 18-dic, ny del 19-dic (armada completa por la regla de la sección 7 porque no había close de hoy) y este close del 20-dic.",
+    "en": "Yesterday's close (the 2026-12-19 plan, the 00:15 UTC run) never made it to the bus: plans/crypto/2026-12-19-close.json does not exist. live/health.json (checked at 23:31 UTC on the 19th) confirms it: snapshot status \"down\", pushes.missing includes \"crypto-close 2026-12-18\" (the CT date of that run), and also missing are the 17:30 and 20:30 CT watchdog runs on December 18, the 02:30 CT one on the 19th, and the December 18 zones-agent run. The ind-ingest webhook has been silent for over 1500 minutes (25+ hours) and the scalp bus is stuck. This is the fourth crypto run in a row with no reliable levels: the Dec 18 close, the Dec 18 ny, the Dec 19 ny (built as a full close per the section 7 rule since there was no close today) and this Dec 20 close."
+   },
+   {
+    "es": "Calificación del día que cerró (sección 4): python3 method/grade_plans.py --crypto 2026-12-19 no encontró nada que calificar (0 zonas, 0 predicciones): la única corrida de ese día con archivo (la ny) salió con instruments vacío por el mismo apagón, y el close ni existe. state/crypto-state.json se actualiza con una entrada en cero; el marcador acumulado no cambia.",
+    "en": "Grading of the day that closed (section 4): python3 method/grade_plans.py --crypto 2026-12-19 found nothing to grade (0 zones, 0 predictions): the only run of that day with a file (the ny) went out with empty instruments from the same outage, and the close does not even exist. state/crypto-state.json gets a zero entry; the cumulative scorecard does not change."
+   },
+   {
+    "es": "Solo como contexto, con las velas de 5 minutos (bars/, respaldo, no reemplaza al feed de niveles; última actualización 2026-12-20T01:07 UTC, siguen llegando con normalidad): el día cripto del 19 de diciembre en ETH abrió ~1,514.27, tocó un máximo de ~1,588.00, un mínimo de ~1,513.57 y cerró ~1,562.75 (+3.2% en el día); en BTC abrió ~45,696.65, máximo ~47,419.67, mínimo ~45,667.02 y cerró ~47,146.65 (+3.2%). Las dos monedas rompieron con fuerza el máximo del día anterior en la madrugada y se quedaron arriba. Lo que va del día de hoy (20 de diciembre, apenas 80 minutos): ETH entre ~1,553.28 y ~1,565.08, última ~1,562.82; BTC entre ~46,802.69 y ~47,041.60, última ~46,929.70: consolidando, sin romper ni el máximo ni el mínimo de la noche. Movimiento de 24 horas recalculado con move24h.py a esta hora: ETH +1.15% y BTC +1.45%, las dos al alza pero ya digerido, no la subida fuerte de ayer.",
+    "en": "For context only, from 5-minute candles (bars/, backup, it does not replace the level feed; last update 2026-12-20T01:07 UTC, still arriving normally): the December 19 crypto day in ETH opened ~1,514.27, tagged a high of ~1,588.00, a low of ~1,513.57 and closed ~1,562.75 (+3.2% on the day); BTC opened ~45,696.65, high ~47,419.67, low ~45,667.02, closed ~47,146.65 (+3.2%). Both coins broke hard above the prior day's high overnight and stayed up there. So far today (December 20, just 80 minutes in): ETH between ~1,553.28 and ~1,565.08, last ~1,562.82; BTC between ~46,802.69 and ~47,041.60, last ~46,929.70: consolidating, breaking neither the overnight high nor low. 24h move recomputed with move24h.py at this hour: ETH +1.15% and BTC +1.45%, both up but already digested, not yesterday's hard rally."
+   },
+   {
+    "es": "Calendario y titulares del snapshot son del 19 de diciembre (06:00 UTC) o antes; el calendario de news.events ni siquiera llega a esta fecha (su último evento listado es del 18 a las 15:00 UTC, más de un día y medio viejo): no se puede confirmar nada fresco. Domingo UTC, no suele haber evento USD de alto impacto. live/shock.json (actualizado por última vez el 18 a las 07:50 UTC, también viejo) no traía ningún shock activo; las velas de hoy no muestran ningún movimiento violento que sugiera uno nuevo. Sin ventana de riesgo.",
+    "en": "The snapshot's calendar and headlines are from December 19 (06:00 UTC) or earlier; the news.events calendar does not even reach this date (its last listed event is from the 18th at 15:00 UTC, over a day and a half old): nothing fresh can be confirmed. Sunday UTC, there usually is no high-impact USD event anyway. live/shock.json (last updated on the 18th at 07:50 UTC, also stale) carried no active shock; today's candles show no violent move that would suggest a new one. No risk window."
+   },
+   {
+    "es": "Contexto fuera del gráfico, congelado desde el mismo snapshot de las 06:00 UTC del 19 (19.3 horas, sin forma de refrescarlo): fondeo neutral en las dos monedas (ETH +0.0095%, BTC +0.004% cada 8 horas) con interés abierto subiendo (ETH +5.87%, BTC +1.81% en 24 horas), dinero nuevo entrando con la subida de ayer. En las 8-10 horas previas a ese corte se liquidaron sobre todo cortos (ETH 90%, BTC 79%): la subida de ayer fue en buena parte un apretón de cortos. Prima de Coinbase negativa en las dos (venta de EE.UU. o desvío del USDT). Miedo extremo 12/100, raro con el precio arriba: contrario, no sesgo. Hueco del CME de ETH (cierre del viernes 1,500, 4.42% por debajo del precio de entonces): aplica de viernes noche a lunes, sigue siendo imán hacia abajo para la reapertura de esta noche (17:00 CT / 23:00 UTC) y, si no se llena, durante el lunes; nunca gatillo. Vencimientos de hoy y mañana bajo los umbrales (ETH 33-72 millones, BTC 103-370 millones); el grande del 25 de diciembre (ETH 1,319 millones, BTC 9,885 millones) sigue a varios días y el max pain lejos del precio: no es imán todavía. ETF: BTC cortó su racha de 6 días de salidas con una entrada chica (+13 millones el 18-dic, neto de 5 días aún -898 millones); ETH lleva 2 días de entradas (+43 millones el 18-dic, +48 millones en 5 días). Sin hecho nuevo de hackeo de fondos, ETF, regulación o liquidación en las últimas 24 horas confirmables con este snapshot.",
+    "en": "Off-chart context, frozen since the same 06:00 UTC snapshot on the 19th (19.3 hours, no way to refresh it): neutral funding on both coins (ETH +0.0095%, BTC +0.004% per 8h) with open interest rising (ETH +5.87%, BTC +1.81% over 24h), fresh money coming in with yesterday's rally. In the 8-10 hours before that cut mostly shorts were liquidated (ETH 90%, BTC 79%): yesterday's rally was largely a short squeeze. Coinbase premium negative on both (US selling, or USDT skew). Extreme fear 12/100, odd with price up: contrarian, not bias. ETH's CME gap (Friday close 1,500, 4.42% below price back then): applies Friday night through Monday, still a downward magnet toward tonight's reopen (17:00 CT / 23:00 UTC) and, if unfilled, through Monday; never a trigger. Today's and tomorrow's expiries are below the thresholds (ETH $33-72M, BTC $103-370M); the big one on December 25 (ETH $1,319M, BTC $9,885M) is still several days out and max pain is far from price: not a magnet yet. ETF: BTC broke its 6-day outflow streak with a small inflow (+$13M on the 18th, 5-day net still -$898M); ETH has had 2 days of inflows (+$43M on the 18th, +$48M over 5 days). No new fact of a funds hack, ETF move, regulation or liquidation cascade in the last 24 hours confirmable with this snapshot."
+   }
+  ]
+ },
+ "summary": {
+  "es": [
+   "Snapshot VIEJO (1160 minutos, 19.3 horas): el apagón del feed cripto sigue, cuarta corrida seguida sin niveles fiables. Instruments vacío, sin zonas, sin GO.",
+   "El close de ayer (2026-12-19) ni siquiera se subió al bus: según live/health.json el pipeline está \"down\" hace más de 25 horas, con varios watchdogs y la corrida de zones-agent también perdidos.",
+   "Solo como contexto, con velas: ETH y BTC cerraron el 19 de diciembre con +3.2% cada uno tras un apretón de cortos fuerte en la madrugada (ETH tocó ~1,588, BTC ~47,420); hoy consolidan, ETH ~1,562.82 y BTC ~46,929.70, movimiento de 24 horas ya modesto (ETH +1.15%, BTC +1.45%).",
+   "Sin evento de calendario confirmable ni shock activo; miedo extremo en 12/100 pese a la subida es una divergencia a vigilar. Hueco del CME de ETH en 1,500 sigue como imán hacia la reapertura de esta noche. No perseguir: esperar a que vuelva el feed."
+  ],
+  "en": [
+   "Snapshot STALE (1160 minutes, 19.3 hours): the crypto feed outage continues, fourth run in a row with no reliable levels. Empty instruments, no zones, no GO.",
+   "Yesterday's close (2026-12-19) never even made it to the bus: per live/health.json the pipeline has been \"down\" for over 25 hours, with several watchdog runs and the zones-agent run also missed.",
+   "For context only, from candles: ETH and BTC closed December 19 up +3.2% each after a hard short squeeze overnight (ETH tagged ~1,588, BTC ~47,420); today they are consolidating, ETH ~1,562.82 and BTC ~46,929.70, 24h move now modest (ETH +1.15%, BTC +1.45%).",
+   "No confirmable calendar event or active shock; extreme fear at 12/100 despite the rally is a divergence worth watching. ETH's CME gap at 1,500 is still a magnet toward tonight's reopen. Do not chase: wait for the feed to come back."
+  ]
+ },
+ "focus": {
+  "sym": "ETHUSDT",
+  "setup": {
+   "es": "Sin plan operable en este cierre, cuarta corrida seguida sin niveles fiables (el feed lleva muerto 19.3 horas). ETH cotiza ~1,562.82, consolidando entre ~1,553 y ~1,565 tras el salto de ayer; no hay PDH/PDL ni perfil nuevos fiables para armar zonas. El hueco del CME en 1,500 es solo referencia de fondo (imán hacia abajo para la reapertura de esta noche), nunca gatillo. Espera la próxima corrida con el feed recuperado.",
+   "en": "No tradeable plan at this close, fourth run in a row with no reliable levels (the feed has been dead for 19.3 hours). ETH trades ~1,562.82, consolidating between ~1,553 and ~1,565 after yesterday's jump; there are no reliable new PDH/PDL or profile to build zones. The CME gap at 1,500 is only background reference (downward magnet toward tonight's reopen), never a trigger. Wait for the next run with the feed back."
+  }
+ },
+ "riskWindow": null,
+ "cryptoContext": {
+  "risk": "MEDIO",
+  "deriv": {
+   "es": "Datos congelados desde las 06:00 UTC del 19 (19.3 horas): fondeo neutral en ETH (+0.0095% cada 8 horas) y BTC (+0.004%); interés abierto subiendo en las dos (ETH +5.87%, BTC +1.81% en 24 horas). En las horas previas a ese corte se liquidaron sobre todo cortos (ETH 90%, BTC 79%): la subida de ayer fue en parte un apretón de cortos.",
+   "en": "Data frozen since 06:00 UTC on the 19th (19.3 hours): neutral funding on ETH (+0.0095% per 8h) and BTC (+0.004%); open interest rising on both (ETH +5.87%, BTC +1.81% over 24h). In the hours before that cut mostly shorts were liquidated (ETH 90%, BTC 79%): yesterday's rally was partly a short squeeze."
+  },
+  "dvol": 72.21,
+  "fearGreed": 12,
+  "cmeGap": {
+   "price": 1500,
+   "gapPct": 4.42
+  },
+  "ethBtc24hPct": 3.88,
+  "flowCtx": {
+   "ETHUSDT": {
+    "liq": "shorts",
+    "cbp": "sell"
+   },
+   "BTCUSDT": {
+    "liq": "shorts",
+    "cbp": "sell"
+   },
+   "etf": "in",
+   "expiry": "none"
+  },
+  "drivers": [
+   {
+    "theme": "liquidation",
+    "headline": "Liquidaciones de las 8-10 horas previas al snapshot del 19 (OKX, via macro.crypto): 90% cortos en ETH, 79% cortos en BTC",
+    "source": "OKX",
+    "ageH": 19.3,
+    "note": {
+     "es": "Hecho del snapshot de las 06:00 UTC del 19: limpieza sobre todo de cortos en las dos monedas, consistente con el apretón detrás de la subida de la madrugada. Sin dato más fresco.",
+     "en": "Fact from the 06:00 UTC Dec 19 snapshot: the flush was mostly shorts on both coins, consistent with the squeeze behind the overnight rally. No fresher data."
+    }
+   },
+   {
+    "theme": "etf",
+    "headline": "ETF spot: BTC corta su racha de 6 días de salidas con una entrada chica, ETH sigue entrando",
+    "source": "DefiLlama",
+    "ageH": 19.3,
+    "note": {
+     "es": "Hecho del 18 de diciembre: BTC +13 millones (racha de salidas rota, pero neto de 5 días aún -898 millones); ETH +43 millones, 2 días seguidos de entradas (+48 millones en 5 días). Sin dato del fin de semana (DefiLlama no publica).",
+     "en": "Fact from December 18: BTC +$13M (outflow streak broken, but 5-day net still -$898M); ETH +$43M, 2 straight days of inflows (+$48M over 5 days). No weekend data (DefiLlama does not publish)."
+    }
+   }
+  ],
+  "note": {
+   "es": "Riesgo de fondo en MEDIO: sin hackeo de fondos ni de ETH, sin shock activo, pero cuatro corridas seguidas sin niveles fiables (feed muerto 19.3 horas, el pipeline entero marcado \"down\" en live/health.json) sobre una subida grande ya hecha (ETH y BTC +3.2% el 19 de diciembre) en fin de semana de liquidez fina, con el hueco del CME sin llenar (imán hacia abajo). Miedo extremo 12/100 pese a la subida es una divergencia a vigilar, no una señal.",
+   "en": "Background risk at MEDIO: no hack of funds or of ETH, no active shock, but four runs in a row with no reliable levels (feed dead 19.3 hours, the whole pipeline marked \"down\" in live/health.json) on top of a big rally already done (ETH and BTC +3.2% on December 19) on thin weekend liquidity, with the CME gap unfilled (downward magnet). Extreme fear at 12/100 despite the rally is a divergence to watch, not a signal."
+  }
+ },
+ "personal": {
+  "patternId": "no-stop-averaging",
+  "note": {
+   "es": "Sin plan ni niveles por cuarta corrida seguida: si operas a mano mientras vuelve el feed, el stop va en el libro siempre, nunca promediar en contra a 50x.",
+   "en": "No plan and no levels for the fourth run in a row: if you trade by hand while the feed is down, the stop always goes in the book, never average against at 50x."
+  },
+  "capLine": {
+   "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
+   "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+  }
+ },
+ "instruments": {},
+ "graded": {
+  "plan": "2026-12-19",
+  "line": {
+   "es": "El 19 de diciembre no dejó nada que calificar: el close de ese día nunca se subió al bus (push perdido) y la única corrida con archivo, la ny, salió con instruments vacío por el mismo apagón de feed. python3 method/grade_plans.py --crypto 2026-12-19 confirma 0 zonas y 0 predicciones graduables; el marcador acumulado de state/crypto-state.json no cambia esta vez.",
+   "en": "December 19 left nothing to grade: that day's close never made it to the bus (lost push) and the only run with a file, the ny, went out with empty instruments from the same feed outage. python3 method/grade_plans.py --crypto 2026-12-19 confirms 0 zones and 0 gradable predictions; state/crypto-state.json's cumulative scorecard does not change this time."
+  }
+ },
+ "updated": null
+}
