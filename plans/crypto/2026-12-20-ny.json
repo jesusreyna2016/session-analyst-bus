@@ -1,0 +1,155 @@
+{
+ "schema": "crypto-plan-1",
+ "runType": "crypto-ny",
+ "builtAt": "2026-12-20T14:50:20Z",
+ "date": "2026-12-20",
+ "slot": "ny",
+ "validUntil": "2026-12-21T00:00:00Z",
+ "dataHealth": {
+  "snapshotAgeMin": 5,
+  "stale": [
+   "orb@ETHUSDT 140 min",
+   "orb@BTCUSDT 595 min"
+  ],
+  "missing": [
+   "trendcl@ETHUSDT 1850 min",
+   "trendcl@BTCUSDT 1850 min"
+  ],
+  "notes": [
+   {
+    "es": "El apagón del feed cripto terminó: live/market.json llega fresco (snapshot de hace unos 5 minutos), ETH y BTC con feed y regimen recibidos a las 14:35-14:45 UTC, tras más de 19 horas muertos. orb sigue viejo en las dos monedas (ETH 140 min, BTC 595 min) y trendcl sigue muerto desde el 19 de diciembre en las dos; ninguno de los dos bloquea nada porque feed manda y está fresca (sección 2 del método).",
+    "en": "The crypto feed outage is over: live/market.json is arriving fresh (snapshot about 5 minutes old), ETH and BTC feed and regime received at 14:35-14:45 UTC, after more than 19 hours dead. orb is still old on both coins (ETH 140 min, BTC 595 min) and trendcl is still dead since December 19 on both; neither blocks anything because feed rules and it is fresh (method section 2)."
+   },
+   {
+    "es": "Pese a la recuperación del feed, este update ligero de crypto-ny NO puede armar zonas ni sesgo nuevos (sección 7 de crypto.md: no re-deriva sesgo de día, no re-puntúa confluencia, no mueve rangos). El close de hoy (2026-12-20, plans/crypto/2026-12-20-close.json) salió con instruments vacío por el mismo apagón, así que no hay zonas de ese close que actualizar: instruments sigue vacío en esta corrida. El plan completo con niveles y zonas nuevas lo arma la próxima crypto-close, 00:15 UTC del 21 de diciembre.",
+    "en": "Despite the feed recovering, this light crypto-ny update CANNOT build new zones or bias from scratch (crypto.md section 7: it does not re-derive day bias, does not re-score confluence, does not move ranges). Today's close (2026-12-20, plans/crypto/2026-12-20-close.json) went out with empty instruments from the same outage, so there are no zones from that close to update: instruments stays empty this run. The full plan with new levels and zones gets built at the next crypto-close, 00:15 UTC on December 21."
+   },
+   {
+    "es": "Shock activo en live/shock.json (visto a las 14:00:30 UTC, dentro de los últimos 60 minutos): ETH -2.96 % y BTC -2.39 % en 15 minutos, junto a un titular geopolítico sin tag cripto (ataque hutí a una planta de gas en Jeddah, Arabia Saudita, CNBC). Por la regla de shock entre corridas, el veredicto máximo en ETH y BTC sería WAIT durante la hora siguiente a ese aviso (hasta ~15:00 UTC), pero no hay zonas ni veredicto que topar. El precio no se recuperó: siguió cayendo después del shock (ver contexto de velas abajo).",
+    "en": "Active shock in live/shock.json (seen at 14:00:30 UTC, within the last 60 minutes): ETH -2.96% and BTC -2.39% in 15 minutes, alongside a geopolitical headline with no crypto tag (Houthi strike on a gas plant in Jeddah, Saudi Arabia, CNBC). Under the shock-between-runs rule, the maximum verdict on ETH and BTC would be WAIT for the hour following that alert (until ~15:00 UTC), but there are no zones or verdict to cap. Price did not bounce back: it kept falling after the shock (see candle context below)."
+   },
+   {
+    "es": "Solo como contexto, con velas de 5 minutos (bars/, respaldo, último corte 14:07 UTC, 38 minutos detrás del feed): el día cripto de hoy (20 de diciembre) en ETH abrió ~1,562.88, tocó un máximo de ~1,578.84, un mínimo de ~1,522.31 y el feed más fresco (14:45 UTC) ya marca ~1,530.92, dentro de su zona dorada larga (1,530.61 a 1,543.30) y justo tras barrer el máximo de la semana pasada (1,541.74) y cerrar de vuelta abajo. En BTC: abrió ~47,041.60, máximo ~47,374.91, mínimo ~46,079.04, feed más fresco ~46,301.23, también dentro de su zona dorada larga (46,090.05 a 46,386.71), tras barrer el mínimo de la sesión de Asia y cerrar de vuelta arriba (el patrón opuesto al de ETH). Régimen confirmado: ETH en BAJISTA (con rango expandiendo), BTC en NEUTRAL. Interés abierto cayendo 24 h en las dos monedas (ETH -5.57 %, BTC -5.54 %): el movimiento de hoy es sobre todo cierre de posiciones, no apalancamiento nuevo persiguiendo el movimiento, lo que lo hace más débil y más dado a revertir con un retest (sección 1b).",
+    "en": "For context only, from 5-minute candles (bars/, backup, last cut 14:07 UTC, 38 minutes behind the feed): today's crypto day (December 20) in ETH opened ~1,562.88, tagged a high of ~1,578.84, a low of ~1,522.31, and the freshest feed (14:45 UTC) already shows ~1,530.92, inside its long golden zone (1,530.61 to 1,543.30) and right after sweeping last week's high (1,541.74) and closing back down. In BTC: opened ~47,041.60, high ~47,374.91, low ~46,079.04, freshest feed ~46,301.23, also inside its long golden zone (46,090.05 to 46,386.71), after sweeping the Asia session low and closing back up (the opposite pattern from ETH). Confirmed regime: ETH in BEARISH (with an expanding range), BTC in NEUTRAL. Open interest falling 24h on both coins (ETH -5.57%, BTC -5.54%): today's move is mostly position closing, not fresh leverage chasing it, which makes it weaker and more prone to reverting on a retest (section 1b)."
+   },
+   {
+    "es": "Calendario sin evento USD de alto impacto cerca (el próximo, CB Consumer Confidence, es el lunes 22 a las 15:00 UTC); calendario fresco (hace 20 minutos). Miedo extremo en 13/100 (antes 12), contrario pese a la caída, no sesgo. El hueco del CME de ETH se redujo a 1.99 % (cierre del viernes en 1,500, frente al 4.42 % del close de esta madrugada): sigue de imán hacia abajo para la reapertura de esta noche, 17:00 CT / 23:00 UTC, nunca gatillo. Esa reapertura es la ventana de riesgo de esta corrida (regla de domingo de la sección 2 del método).",
+    "en": "Calendar with no high-impact USD event nearby (the next one, CB Consumer Confidence, is Monday the 22nd at 15:00 UTC); calendar is fresh (20 minutes old). Extreme fear at 13/100 (was 12), contrarian despite the drop, not a bias signal. ETH's CME gap narrowed to 1.99% (Friday's close at 1,500, versus 4.42% at this morning's close): still a downward magnet toward tonight's reopen, 17:00 CT / 23:00 UTC, never a trigger. That reopen is this run's risk window (the Sunday rule in method section 2)."
+   }
+  ]
+ },
+ "summary": {
+  "es": [
+   "Vuelve el feed cripto tras 19+ horas de apagón (ETH y BTC frescos desde las 14:35-14:45 UTC), pero este update ligero de crypto-ny no puede armar zonas desde cero: el close de hoy salió vacío por el mismo apagón, así que instruments sigue vacío hasta la próxima crypto-close (00:15 UTC del 21 de diciembre).",
+   "Shock activo (visto 14:00 UTC, dentro de la última hora): ETH -2.96 % y BTC -2.39 % en 15 minutos junto a un titular geopolítico (ataque hutí a una planta de gas en Jeddah); el precio no rebotó, siguió cayendo después.",
+   "Precio ahora: ETH ~1,530.92 (hoy entre ~1,522 y ~1,579, régimen BAJISTA confirmado, acaba de barrer el máximo de la semana pasada y cerrar de vuelta abajo) y BTC ~46,301.23 (hoy entre ~46,079 y ~47,375, régimen NEUTRAL, barrió el mínimo de Asia y cerró de vuelta arriba). Las dos dentro de su zona dorada larga, con interés abierto cayendo 24 h (cierres, no persecución nueva): movimiento débil, no se persigue.",
+   "Sin evento de calendario cerca; miedo extremo 13/100. El hueco del CME de ETH bajó a 1.99 % (imán hacia abajo, nunca gatillo). Ventana de riesgo de esta corrida: reapertura del CME esta noche, 17:00 CT / 23:00 UTC."
+  ],
+  "en": [
+   "The crypto feed is back after a 19+ hour outage (ETH and BTC fresh since 14:35-14:45 UTC), but this light crypto-ny update cannot build zones from scratch: today's close went out empty from the same outage, so instruments stays empty until the next crypto-close (00:15 UTC on December 21).",
+   "Active shock (seen 14:00 UTC, within the last hour): ETH -2.96% and BTC -2.39% in 15 minutes alongside a geopolitical headline (Houthi strike on a Jeddah gas plant); price did not bounce, it kept falling afterward.",
+   "Price now: ETH ~1,530.92 (today between ~1,522 and ~1,579, confirmed BEARISH regime, just swept last week's high and closed back down) and BTC ~46,301.23 (today between ~46,079 and ~47,375, NEUTRAL regime, swept the Asia low and closed back up). Both inside their long golden zone, with open interest falling 24h (closing, not fresh chasing): weak move, do not chase.",
+   "No calendar event nearby; extreme fear at 13/100. ETH's CME gap dropped to 1.99% (downward magnet, never a trigger). This run's risk window: tonight's CME reopen, 17:00 CT / 23:00 UTC."
+  ]
+ },
+ "focus": {
+  "sym": "ETHUSDT",
+  "setup": {
+   "es": "Sigue sin plan operable: el feed volvió pero esta corrida ligera no deriva zonas nuevas (eso lo hace la próxima crypto-close). ETH cotiza ~1,530.92, cayó con fuerza desde el cierre de esta madrugada (~1,562.82), barrió el máximo de la semana pasada (1,541.74) y cerró de vuelta abajo, en régimen bajista confirmado y dentro de su zona dorada larga (1,530.61 a 1,543.30). El interés abierto bajando 24 h dice que es cierre de posiciones, no una ruptura con gasolina nueva: no se persigue, se espera un retest. El hueco del CME en 1,500 sigue de imán hacia abajo para la reapertura de esta noche. Próxima oportunidad real: el plan zoneado completo de la crypto-close de las 00:15 UTC.",
+   "en": "Still no tradeable plan: the feed is back but this light run does not derive new zones (that is the next crypto-close's job). ETH trades ~1,530.92, dropped hard from this morning's close (~1,562.82), swept last week's high (1,541.74) and closed back down, in a confirmed bearish regime and inside its long golden zone (1,530.61 to 1,543.30). Falling 24h open interest says this is position closing, not a breakout with fresh fuel: do not chase it, wait for a retest. The CME gap at 1,500 stays a downward magnet toward tonight's reopen. Next real opportunity: the full zoned plan from the 00:15 UTC crypto-close."
+  }
+ },
+ "riskWindow": {
+  "from": "2026-12-20T22:30:00Z",
+  "to": "2026-12-20T23:30:00Z",
+  "why": {
+   "es": "Reapertura del futuro CME de ETH el domingo a las 17:00 CT (23:00 UTC): ventana de volatilidad de fin de semana (regla de la sección 2 del método), con el hueco de 1.99 % todavía sin llenar como imán de fondo. Sin GO en esta hora.",
+   "en": "The ETH CME futures reopen on Sunday at 17:00 CT (23:00 UTC): weekend volatility window (method section 2 rule), with the unfilled 1.99% gap still a background magnet. No GO in this hour."
+  }
+ },
+ "cryptoContext": {
+  "risk": "MEDIO",
+  "deriv": {
+   "es": "Fondeo neutral en las dos monedas (ETH +0.0029 % cada 8 horas, BTC +0.0035 %); interés abierto cayendo en las dos en 24 horas (ETH -5.57 %, BTC -5.54 %): la caída de hoy es sobre todo cierre de posiciones, no apalancamiento nuevo. En la última hora se liquidaron sobre todo largos en las dos monedas (ETH 2.5 millones contra 0.75 millones de cortos; BTC 3.5 millones contra 0.17 millones de cortos), consistente con el shock de las 14:00 UTC; en 24 horas BTC queda sesgado a largos liquidados (65 %), ETH queda parejo.",
+   "en": "Neutral funding on both coins (ETH +0.0029% per 8h, BTC +0.0035%); open interest falling on both over 24 hours (ETH -5.57%, BTC -5.54%): today's drop is mostly position closing, not fresh leverage. In the last hour mostly longs were liquidated on both coins (ETH $2.5M vs $0.75M shorts; BTC $3.5M vs $0.17M shorts), consistent with the 14:00 UTC shock; over 24h BTC skews toward liquidated longs (65%), ETH comes out even."
+  },
+  "dvol": 76.63,
+  "fearGreed": 13,
+  "cmeGap": {
+   "price": 1500,
+   "gapPct": 1.99
+  },
+  "ethBtc24hPct": -0.59,
+  "flowCtx": {
+   "ETHUSDT": {
+    "liq": "mixed",
+    "cbp": "sell"
+   },
+   "BTCUSDT": {
+    "liq": "longs",
+    "cbp": "sell"
+   },
+   "etf": "in",
+   "expiry": "none"
+  },
+  "drivers": [
+   {
+    "theme": "geo",
+    "headline": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
+    "source": "CNBC",
+    "ageH": 0.4,
+    "note": {
+     "es": "Titular geopolítico de hace ~25 minutos, sin tag cripto, coincide con la ventana del shock de precio de las 14:00 UTC (ETH -2.96 %, BTC -2.39 % en 15 minutos) registrado en live/shock.json. No es un hecho cripto (hackeo/ETF/regulación), pero el momento coincide y vale como posible gatillo de risk-off.",
+     "en": "Geopolitical headline from ~25 minutes ago, no crypto tag, coincides with the 14:00 UTC price shock window (ETH -2.96%, BTC -2.39% in 15 minutes) logged in live/shock.json. Not a crypto fact (hack/ETF/regulation), but the timing lines up and it counts as a possible risk-off trigger."
+    }
+   },
+   {
+    "theme": "liquidation",
+    "headline": "Liquidaciones de la última hora (OKX, via macro.crypto): mayoría largos en ETH y BTC",
+    "source": "OKX",
+    "ageH": 1,
+    "note": {
+     "es": "Hecho del snapshot de las 14:45 UTC: el shock de precio limpió sobre todo largos en la última hora en las dos monedas, consistente con la caída repentina. En 24 horas BTC sigue sesgado a largos liquidados (65 %, deja ese lado sin combustible por ahora); ETH queda parejo (47 %).",
+     "en": "Fact from the 14:45 UTC snapshot: the price shock flushed mostly longs in the last hour on both coins, consistent with the sudden drop. Over 24h BTC still skews toward liquidated longs (65%, leaving that side short on fuel for now); ETH comes out even (47%)."
+    }
+   },
+   {
+    "theme": "etf",
+    "headline": "ETF spot: sin dato nuevo de fin de semana (DefiLlama no publica sábado/domingo)",
+    "source": "DefiLlama",
+    "ageH": 1,
+    "note": {
+     "es": "Mismo dato del 18 de diciembre que en el close de esta madrugada: BTC +13 millones (racha de 1 día), ETH +43 millones (racha de 2 días de entradas). Sin cambio.",
+     "en": "Same December 18 figures as this morning's close: BTC +$13M (1-day streak), ETH +$43M (2-day inflow streak). No change."
+    }
+   }
+  ],
+  "note": {
+   "es": "Riesgo de fondo en MEDIO: el apagón del feed terminó (ya no es el factor), pero hay un shock de precio activo de hace menos de una hora (ETH -2.96 %, BTC -2.39 % en 15 minutos) junto a un titular geopolítico, sin que el precio haya rebotado todavía, interés abierto cayendo (movimiento de cierres, no de persecución nueva), miedo extremo 13/100 y el hueco del CME sin llenar del todo (imán hacia abajo) de cara a la reapertura de esta noche. Sin hackeo, ETF o regulación confirmados en las últimas 24 horas.",
+   "en": "Background risk at MEDIO: the feed outage is over (no longer the factor), but there is an active price shock from under an hour ago (ETH -2.96%, BTC -2.39% in 15 minutes) alongside a geopolitical headline, with price not having bounced back yet, open interest falling (closing, not fresh chasing), extreme fear at 13/100, and the CME gap not fully filled (downward magnet) ahead of tonight's reopen. No confirmed hack, ETF move or regulation fact in the last 24 hours."
+  }
+ },
+ "personal": {
+  "patternId": "no-stop-averaging",
+  "note": {
+   "es": "El feed volvió pero sigue sin haber zonas del plan: si operas a mano en este shock, el stop va en el libro siempre, nunca promediar en contra a 50x, sobre todo con el interés abierto ya cayendo (cierres, no gasolina nueva).",
+   "en": "The feed is back but there are still no plan zones: if you trade by hand through this shock, the stop always goes in the book, never average against at 50x, especially with open interest already falling (closing, not fresh fuel)."
+  },
+  "capLine": {
+   "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
+   "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+  }
+ },
+ "instruments": {},
+ "graded": {
+  "plan": "2026-12-19",
+  "line": {
+   "es": "El 19 de diciembre no dejó nada que calificar: el close de ese día nunca se subió al bus (push perdido) y la única corrida con archivo, la ny, salió con instruments vacío por el mismo apagón de feed. python3 method/grade_plans.py --crypto 2026-12-19 confirma 0 zonas y 0 predicciones graduables; el marcador acumulado de state/crypto-state.json no cambia esta vez.",
+   "en": "December 19 left nothing to grade: that day's close never made it to the bus (lost push) and the only run with a file, the ny, went out with empty instruments from the same feed outage. python3 method/grade_plans.py --crypto 2026-12-19 confirms 0 zones and 0 gradable predictions; state/crypto-state.json's cumulative scorecard does not change this time."
+  }
+ },
+ "updated": {
+  "es": "Nada del close se mantiene porque el close salió sin zonas (apagón): no había nada que romper o aguantar. Lo que cambió es el feed mismo, que volvió tras 19+ horas muerto, y el precio, que cayó bastante más de lo que el close alcanzó a ver (de ~1,562.82/~46,929.70 a ~1,530.92/~46,301.23), con un shock de -2.96 %/-2.39 % en 15 minutos a las 14:00 UTC todavía dentro de la última hora. El hueco del CME se achicó de 4.42 % a 1.99 %. instruments sigue vacío: esta corrida no puede armar zonas nuevas, eso le toca a la crypto-close de las 00:15 UTC.",
+  "en": "Nothing from the close carried over because the close went out with no zones (outage): there was nothing to break or hold. What changed is the feed itself, back after 19+ hours dead, and the price, which fell well past where the close last saw it (from ~1,562.82/~46,929.70 to ~1,530.92/~46,301.23), with a -2.96%/-2.39% 15-minute shock at 14:00 UTC still within the last hour. The CME gap narrowed from 4.42% to 1.99%. instruments stays empty: this run cannot build new zones, that is the next crypto-close's (00:15 UTC) job."
+ }
+}
