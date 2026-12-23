@@ -1,17 +1,17 @@
 {
-  "checkedAt": "2026-12-23T08:33:02Z",
-  "status": "ok",
+  "checkedAt": "2026-12-23T15:34:57Z",
+  "status": "warn",
   "snapshot": {
-    "builtAt": "2026-12-23T08:30:41.877Z",
-    "ageMin": 2,
+    "builtAt": "2026-12-23T15:15:31.673Z",
+    "ageMin": 19,
     "state": "OK"
   },
   "webhook": {
-    "lastSeenMin": 2,
-    "state": "ok"
+    "lastSeenMin": 20,
+    "state": "lento"
   },
   "news": {
-    "ageMin": 2,
+    "ageMin": 34,
     "count": 9,
     "state": "ok"
   },
@@ -22,49 +22,53 @@
   },
   "sources": {
     "ES": {
-      "orb": { "ageMin": 2, "state": "fresh" },
-      "feed": { "ageMin": 2, "state": "fresh" },
-      "regime": { "ageMin": 12, "state": "fresh" },
-      "trendcl": { "ageMin": 31, "state": "fresh" }
+      "orb": { "ageMin": 20, "state": "fresh" },
+      "feed": { "ageMin": 20, "state": "fresh" },
+      "regime": { "ageMin": 40, "state": "fresh" },
+      "trendcl": { "ageMin": 30, "state": "fresh" }
     },
     "NQ": {
-      "orb": { "ageMin": 2, "state": "fresh" },
-      "feed": { "ageMin": 2, "state": "fresh" },
-      "regime": { "ageMin": 12, "state": "fresh" },
-      "trendcl": { "ageMin": 27, "state": "fresh" }
+      "orb": { "ageMin": 20, "state": "fresh" },
+      "feed": { "ageMin": 20, "state": "fresh" },
+      "regime": { "ageMin": 45, "state": "fresh" },
+      "trendcl": { "ageMin": 30, "state": "fresh" }
     },
     "GC": {
-      "orb": { "ageMin": 2, "state": "fresh" },
-      "feed": { "ageMin": 2, "state": "fresh" },
-      "regime": { "ageMin": 12, "state": "fresh" },
-      "trendcl": { "ageMin": 27, "state": "fresh" }
+      "orb": { "ageMin": 20, "state": "fresh" },
+      "feed": { "ageMin": 20, "state": "fresh" },
+      "regime": { "ageMin": 45, "state": "fresh" },
+      "trendcl": { "ageMin": 35, "state": "fresh" }
     },
     "YM": {
-      "orb": { "ageMin": 2, "state": "fresh" },
-      "feed": { "ageMin": 2, "state": "fresh" },
-      "regime": { "ageMin": 7, "state": "fresh" },
-      "trendcl": { "ageMin": 15, "state": "fresh" }
+      "orb": { "ageMin": 20, "state": "fresh" },
+      "feed": { "ageMin": 20, "state": "fresh" },
+      "regime": { "ageMin": 20, "state": "fresh" },
+      "trendcl": { "ageMin": 35, "state": "fresh" }
     },
     "CL": {
-      "orb": { "ageMin": 2, "state": "fresh" },
-      "feed": { "ageMin": 2, "state": "fresh" },
-      "regime": { "ageMin": 12, "state": "fresh" },
-      "trendcl": { "ageMin": 32, "state": "fresh" }
+      "orb": { "ageMin": 20, "state": "fresh" },
+      "feed": { "ageMin": 20, "state": "fresh" },
+      "regime": { "ageMin": 45, "state": "fresh" },
+      "trendcl": { "ageMin": 35, "state": "fresh" }
     }
   },
   "scalp": {
-    "ingestMin": 3,
-    "snapshotMin": 32,
+    "ingestMin": 20,
+    "snapshotMin": 34,
     "state": "ok"
   },
   "pushes": {
-    "counts": { "present": 11, "pending": 1 },
-    "missing": [],
+    "counts": { "present": 11, "missing": 1, "pending": 1 },
+    "missing": [ "pre-ny 2026-12-23" ],
     "duplicated": []
   },
-  "issues": [],
+  "issues": [
+    "SA pre-ny no salió · catch-up en curso",
+    "push missing: pre-ny 2026-12-23",
+    "webhook lento (20 min)"
+  ],
   "note": {
-    "es": "Miercoles 02:33 CT (franja 02:30, vigila pre-london): snapshot fresco (2 min), orb/feed/regime/trendcl de los 5 simbolos frescos (2-32 min), PDH/PDL sin congelar en ninguno, webhook ok (2 min), news ok (2 min, 9 eventos). SA pre-london salio OK a las 07:33Z (8 min tarde del cron 01:25 CT). Scalp CC ok (ingest 3 min, snapshot 32 min). check_pushes sin issues (11 presentes, 1 pendiente = este watchdog). Journal al dia (actualizado hace ~4h). Reach de los 5 simbolos TACTICAL, nada fuera de alcance.",
-    "en": "Wednesday 02:33 CT (02:30 slot, watching pre-london): snapshot fresh (2 min), orb/feed/regime/trendcl for all 5 symbols fresh (2-32 min), PDH/PDL not frozen on any, webhook ok (2 min), news ok (2 min, 9 events). SA pre-london came out OK at 07:33Z (8 min late vs 01:25 CT cron). Scalp CC ok (ingest 3 min, snapshot 32 min). check_pushes clean (11 present, 1 pending = this watchdog). Journal current (updated ~4h ago). Reach for all 5 symbols is TACTICAL, nothing out of reach."
+    "es": "Miercoles 09:34 CT (franja 09:30, vigila pre-ny): pre-ny NO dejo commit en las ultimas 3h (cron 07:55 CT) ni plan en plans/2026-12-23-pre-ny.json; catch-up en curso. check_pushes confirma push missing: pre-ny 2026-12-23. Snapshot fresco (19 min), orb/feed/regime/trendcl de los 5 simbolos frescos, PDH/PDL sin congelar. Webhook lento (20 min, dentro de dia habil, no silencioso). News ok (34 min, 9 eventos). Scalp CC ok (ingest 20 min, snapshot 34 min). Journal al dia (actualizado hace ~11h).",
+    "en": "Wednesday 09:34 CT (09:30 slot, watching pre-ny): pre-ny left NO commit in the last 3h (cron 07:55 CT) and no plan at plans/2026-12-23-pre-ny.json; catch-up in progress. check_pushes confirms push missing: pre-ny 2026-12-23. Snapshot fresh (19 min), orb/feed/regime/trendcl for all 5 symbols fresh, PDH/PDL not frozen. Webhook lento (20 min, within business day, not silencioso). News ok (34 min, 9 events). Scalp CC ok (ingest 20 min, snapshot 34 min). Journal current (updated ~11h ago)."
   }
 }
