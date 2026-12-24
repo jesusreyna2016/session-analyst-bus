@@ -33,6 +33,10 @@
       {
         "es": "lint (7 WARN, 0 ERROR): las 4 zonas (2 por moneda) quedan congeladas del close (vs24h, confluencia y grado no se re-derivan en ny, regla 7), por eso vs24h ya no calza con el movimiento de 24 horas recalculado y la venta A+ de BTC sale fuera del 2% de alcance; ninguna moneda tiene zona viva a <=2% del precio (aviso, no bloquea en ny).",
         "en": "lint (7 WARN, 0 ERROR): all 4 zones (2 per coin) stay frozen from the close (vs24h, confluence and grade are not re-derived in ny, rule 7), so vs24h no longer matches the recomputed 24h move and BTC's sell A+ now falls outside the 2% reach; neither coin has a live zone within 2% of price (a warning, not a block, in ny)."
+      },
+      {
+        "es": "Shock entre corridas (live/shock.json, llegado tras el push del pull --rebase): BTC +1.21% en 15 minutos a las 14:50:26 UTC. Coincide con la ruptura ya descrita arriba, no es un evento nuevo distinto; sube el riskWindow de BTC hasta las 15:50:26 UTC (regla 1b) y confirma el veredicto WAIT, no cambia nada mas del plan.",
+        "en": "Shock between runs (live/shock.json, arrived after the pull --rebase push): BTC +1.21% in 15 minutes at 14:50:26 UTC. It matches the breakout already described above, not a separate new event; it extends BTC's riskWindow to 15:50:26 UTC (rule 1b) and confirms the WAIT verdict, nothing else in the plan changes."
       }
     ]
   },
@@ -49,10 +53,10 @@
   },
   "riskWindow": {
     "from": "2026-12-24T14:45:00Z",
-    "to": "2026-12-24T15:30:00Z",
+    "to": "2026-12-24T15:50:26Z",
     "why": {
-      "es": "Dallas Fed PCE a las 15:00 UTC (alto impacto, EE.UU.): regla dura, 15 minutos antes a 30 despues, nada de GO en las dos monedas en esa ventana. La ventana anterior (paquete de las 13:30 UTC) ya paso.",
-      "en": "Dallas Fed PCE at 15:00 UTC (high impact, US): hard rule, 15 minutes before to 30 after, no GO on either coin in that window. The earlier window (13:30 UTC package) has already passed."
+      "es": "Dallas Fed PCE a las 15:00 UTC (alto impacto, EE.UU.): 15 minutos antes a 30 despues, nada de GO en las dos monedas. Encima, un shock de precio en BTC (+1.21% en 15 minutos, visto a las 14:50:26 UTC, live/shock.json) extiende el veto de GO en BTC hasta 60 minutos despues, 15:50:26 UTC (regla de shock entre corridas, seccion 1b). La ventana de las 13:30 UTC ya paso.",
+      "en": "Dallas Fed PCE at 15:00 UTC (high impact, US): 15 minutes before to 30 after, no GO on either coin. On top of that, a BTC price shock (+1.21% in 15 minutes, seen at 14:50:26 UTC, live/shock.json) extends the no-GO veto on BTC until 60 minutes later, 15:50:26 UTC (shock-between-runs rule, section 1b). The 13:30 UTC window has already passed."
     }
   },
   "cryptoContext": {
@@ -345,8 +349,8 @@
       "verdict": {
         "signal": "WAIT",
         "reason": {
-          "es": "La venta A+ de la tabla (47,430-47,500) se rompio: BTC paso por encima de ella, de su zona dorada corta y del PDH de ayer sin el cierre de rechazo que pedia, ahora cotiza 2% arriba del borde de la zona. El movimiento de 24 horas giro completo a LONG (+3.87%) y el 4h/1h del checklist confirman al alza, pero el marco diario sigue corto (conflicto de marcos): baja la conviccion a baja, ya no hay zona A+ viva. La unica zona que queda (compra en el VAL 46,794.29) esta a 3.2% por debajo, fuera de alcance. WAIT, nada de GO entre las 14:45 y las 15:30 UTC por el Dallas Fed PCE; no perseguir la ruptura.",
-          "en": "The table's sell A+ (47,430-47,500) broke: BTC went through it, through the short golden zone and through yesterday's PDH without the rejection close it needed, now trading 2% above the zone's edge. The 24h move made a full turn to LONG (+3.87%) and the checklist's 4h/1h confirm higher, but the daily frame is still short (a frame conflict): conviction drops to low, there is no live A+ left. The only zone left (a buy at VAL 46,794.29) is 3.2% below, out of reach. WAIT, no GO between 14:45 and 15:30 UTC because of the Dallas Fed PCE; do not chase the breakout."
+          "es": "La venta A+ de la tabla (47,430-47,500) se rompio: BTC paso por encima de ella, de su zona dorada corta y del PDH de ayer sin el cierre de rechazo que pedia, ahora cotiza 2% arriba del borde de la zona. El movimiento de 24 horas giro completo a LONG (+3.87%) y el 4h/1h del checklist confirman al alza, pero el marco diario sigue corto (conflicto de marcos): baja la conviccion a baja, ya no hay zona A+ viva. La unica zona que queda (compra en el VAL 46,794.29) esta a 3.2% por debajo, fuera de alcance. WAIT, nada de GO entre las 14:45 y las 15:30 UTC por el Dallas Fed PCE; no perseguir la ruptura. Ademas hay un shock de precio activo en BTC (+1.21% en 15 minutos, 14:50:26 UTC): veto de GO en BTC hasta las 15:50:26 UTC.",
+          "en": "The table's sell A+ (47,430-47,500) broke: BTC went through it, through the short golden zone and through yesterday's PDH without the rejection close it needed, now trading 2% above the zone's edge. The 24h move made a full turn to LONG (+3.87%) and the checklist's 4h/1h confirm higher, but the daily frame is still short (a frame conflict): conviction drops to low, there is no live A+ left. The only zone left (a buy at VAL 46,794.29) is 3.2% below, out of reach. WAIT, no GO between 14:45 and 15:30 UTC because of the Dallas Fed PCE; do not chase the breakout. There is also an active BTC price shock (+1.21% in 15 minutes, 14:50:26 UTC): GO veto on BTC through 15:50:26 UTC."
         }
       },
       "counterCase": {
