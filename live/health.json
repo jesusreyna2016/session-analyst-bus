@@ -1,73 +1,74 @@
 {
- "checkedAt": "2026-12-24T15:33:19Z",
- "status": "ok",
+ "checkedAt": "2026-12-24T23:34:51Z",
+ "status": "warn",
  "snapshot": {
-  "builtAt": "2026-12-24T15:30:44.056Z",
-  "ageMin": 2,
+  "builtAt": "2026-12-24T23:30:41.689Z",
+  "ageMin": 4,
   "state": "OK"
  },
  "webhook": {
-  "lastSeenMin": 2,
-  "state": "ok"
+  "lastSeenMin": 289,
+  "state": "silencioso"
  },
  "news": {
-  "ageMin": 2,
+  "ageMin": 34,
   "count": 9,
   "state": "ok"
  },
  "sa": {
-  "lastRun": "2026-12-24T13:55:00Z",
-  "runType": "pre-ny",
-  "lateBy": 0
+  "lastRun": "2026-12-24T22:36:00Z",
+  "runType": "pre-asia",
+  "lateBy": 31
  },
  "sources": {
   "NQ": {
-   "orb": { "ageMin": 2, "state": "fresh" },
-   "feed": { "ageMin": 2, "state": "fresh" },
-   "regime": { "ageMin": 13, "state": "fresh" },
-   "trendcl": { "ageMin": 32, "state": "fresh" }
+   "orb": { "ageMin": 319, "state": "dead" },
+   "feed": { "ageMin": 319, "state": "dead" },
+   "regime": { "ageMin": 345, "state": "dead" },
+   "trendcl": { "ageMin": 324, "state": "dead" }
   },
   "ES": {
-   "orb": { "ageMin": 2, "state": "fresh" },
-   "feed": { "ageMin": 2, "state": "fresh" },
-   "regime": { "ageMin": 12, "state": "fresh" },
-   "trendcl": { "ageMin": 32, "state": "fresh" }
+   "orb": { "ageMin": 319, "state": "dead" },
+   "feed": { "ageMin": 319, "state": "dead" },
+   "regime": { "ageMin": 345, "state": "dead" },
+   "trendcl": { "ageMin": 335, "state": "dead" }
   },
   "GC": {
-   "orb": { "ageMin": 2, "state": "fresh" },
-   "feed": { "ageMin": 2, "state": "fresh" },
-   "regime": { "ageMin": 12, "state": "fresh" },
-   "trendcl": { "ageMin": 32, "state": "fresh" }
+   "orb": { "ageMin": 289, "state": "dead" },
+   "feed": { "ageMin": 289, "state": "dead" },
+   "regime": { "ageMin": 315, "state": "dead" },
+   "trendcl": { "ageMin": 335, "state": "dead" }
   },
   "YM": {
-   "orb": { "ageMin": 2, "state": "fresh" },
-   "feed": { "ageMin": 2, "state": "fresh" },
-   "regime": { "ageMin": 22, "state": "fresh" },
-   "trendcl": { "ageMin": 32, "state": "fresh" }
+   "orb": { "ageMin": 319, "state": "dead" },
+   "feed": { "ageMin": 319, "state": "dead" },
+   "regime": { "ageMin": 325, "state": "dead" },
+   "trendcl": { "ageMin": 335, "state": "dead" }
   },
   "CL": {
-   "orb": { "ageMin": 2, "state": "fresh" },
-   "feed": { "ageMin": 2, "state": "fresh" },
-   "regime": { "ageMin": 12, "state": "fresh" },
-   "trendcl": { "ageMin": 5, "state": "fresh" }
+   "orb": { "ageMin": 289, "state": "dead" },
+   "feed": { "ageMin": 289, "state": "dead" },
+   "regime": { "ageMin": 310, "state": "dead" },
+   "trendcl": { "ageMin": 310, "state": "dead" }
   }
  },
  "scalp": {
-  "ingestMin": 2,
-  "snapshotMin": 31,
+  "ingestMin": 8,
+  "snapshotMin": 34,
   "state": "ok"
  },
  "pushes": {
-  "counts": { "present": 10, "duplicated": 2, "pending": 1 },
+  "counts": { "present": 10, "duplicated": 1, "pending": 1 },
   "missing": [],
   "duplicated": [
-   "crypto-ny 2026-12-24 (2x)",
-   "watchdog 2026-12-23 09:30 (2x, re-check/catch-up)"
+   "crypto-ny 2026-12-24 (2x)"
   ]
  },
- "issues": [],
+ "issues": [
+  "feed/orb/regime/trendcl@GC,NQ,ES,YM,CL dead (289-345 min) y webhook silencioso (289 min) por cierre anticipado CME (Nochebuena) + feriado 25-dic, no fallo de pipeline"
+ ],
  "note": {
-  "es": "Todo fresco, 2 min. SA pre-ny salio a tiempo (13:55 UTC, 0 min tarde vs 07:55 CT; commit confirmado 14:17 UTC). check_pushes limpio: sin faltantes, 2 duplicados informativos (crypto-ny 24 dic, watchdog 09:30 CT del 23). Zonas de latest.json: 4 WAIT + 1 AVOID, ninguna marca de alcance inalcanzable. Journal sin cambios desde la ultima corrida (actualizado hace ~11h), dentro de umbral.",
-  "en": "All fresh, 2 min. SA pre-ny was on time (13:55 UTC, 0 min late vs 07:55 CT; commit confirmed 14:17 UTC). check_pushes clean: no missing pushes, 2 informational duplicates (crypto-ny Dec 24, watchdog 09:30 CT on the 23rd). latest.json zones: 4 WAIT + 1 AVOID, no unreachable-zone flag. Journal unchanged since the last run (updated ~11h ago), within threshold."
+  "es": "Snapshot fresco (4 min) y cripto (ETH/BTC) fresco (3 min). Los 5 futuros (GC/NQ/ES/YM/CL) y el webhook TradingView llevan sin datos nuevos desde ~18:00-18:46 UTC (289-345 min): es el cierre anticipado de CME por Nochebuena mas el feriado federal completo del 25-dic, ya anticipado por el propio SA en su nota de pre-asia ('CME cerro anticipado hoy... probable sin sesion real') y confirmado en plans/latest.json, donde los 5 simbolos salen WAIT/AVOID citando explicitamente 'mercado cerrado, sin ventana de sesion real'. PDH/PDL de orb y feed coinciden en los 5 simbolos, asi que no hay ningun indicador realmente frozen/parado, solo ausencia de velas nuevas por cierre de mercado. Por eso status=warn (no down) y sin notificacion: es la primera corrida que ve esto, no hay racha de 2+ checks, y el patron calza con un feriado conocido, no con una caida de pipeline. SA pre-asia salio a tiempo dentro de gracia (commit 22:36 UTC, 31 min tarde vs cron 16:05 CT), asi que no hizo falta catch-up. check_pushes limpio: sin faltantes, 1 duplicado informativo (crypto-ny 24 dic). Journal actualizado hace 18.9 h, dentro de umbral. Reachability OK: los 5 veredictos de latest.json son WAIT/AVOID con razon explicita de feriado, ninguna bandera de alcance inalcanzable.",
+  "en": "Snapshot fresh (4 min) and crypto (ETH/BTC) fresh (3 min). The 5 futures (GC/NQ/ES/YM/CL) and the TradingView webhook have had no new data since ~18:00-18:46 UTC (289-345 min): that's the CME early close for Christmas Eve plus tomorrow's full federal holiday, already flagged by the SA itself in its pre-asia note ('CME closed early today... likely no real session') and confirmed in plans/latest.json, where all 5 symbols come out WAIT/AVOID explicitly citing 'market closed, no real session window'. orb and feed PDH/PDL match on all 5 symbols, so nothing is actually frozen/stuck, it's just no new candles because the market is closed. Hence status=warn (not down) and no notification: this is the first run to see this, there's no 2+ check streak, and the pattern matches a known holiday, not a pipeline outage. SA pre-asia ran on time within grace (commit 22:36 UTC, 31 min late vs the 16:05 CT cron), so no catch-up was needed. check_pushes is clean: nothing missing, 1 informational duplicate (crypto-ny Dec 24). Journal was updated 18.9 h ago, within threshold. Reachability OK: all 5 latest.json verdicts are WAIT/AVOID with an explicit holiday reason, no unreachable-zone flag."
  }
 }
