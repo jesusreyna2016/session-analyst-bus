@@ -1,74 +1,72 @@
 {
- "checkedAt": "2026-12-25T15:33:00Z",
+ "checkedAt": "2026-12-25T23:32:00Z",
  "status": "warn",
  "snapshot": {
-  "builtAt": "2026-12-25T15:30:43.089Z",
+  "builtAt": "2026-12-25T23:30:41.344Z",
   "ageMin": 1,
   "state": "OK"
  },
  "webhook": {
-  "lastSeenMin": 1246,
+  "lastSeenMin": 1726,
   "state": "silencioso"
  },
  "news": {
-  "ageMin": 16,
+  "ageMin": 31,
   "count": 9,
   "state": "ok"
  },
  "sa": {
-  "lastRun": "2026-12-25T13:55:00Z",
-  "runType": "pre-ny",
-  "lateBy": 12
+  "lastRun": "2026-12-25T22:24:00Z",
+  "runType": "pre-asia",
+  "lateBy": 21
  },
  "sources": {
   "NQ": {
-   "orb": { "ageMin": 1276, "state": "dead" },
-   "feed": { "ageMin": 1276, "state": "dead" },
-   "regime": { "ageMin": 1302, "state": "dead" },
-   "trendcl": { "ageMin": 1281, "state": "dead" }
+   "orb": { "ageMin": 1756, "state": "dead" },
+   "feed": { "ageMin": 1756, "state": "dead" },
+   "regime": { "ageMin": 1782, "state": "dead" },
+   "trendcl": { "ageMin": 1761, "state": "dead" }
   },
   "ES": {
-   "orb": { "ageMin": 1276, "state": "dead" },
-   "feed": { "ageMin": 1276, "state": "dead" },
-   "regime": { "ageMin": 1302, "state": "dead" },
-   "trendcl": { "ageMin": 1292, "state": "dead" }
+   "orb": { "ageMin": 1756, "state": "dead" },
+   "feed": { "ageMin": 1756, "state": "dead" },
+   "regime": { "ageMin": 1782, "state": "dead" },
+   "trendcl": { "ageMin": 1772, "state": "dead" }
   },
   "GC": {
-   "orb": { "ageMin": 1246, "state": "dead" },
-   "feed": { "ageMin": 1246, "state": "dead" },
-   "regime": { "ageMin": 1272, "state": "dead" },
-   "trendcl": { "ageMin": 1292, "state": "dead" }
+   "orb": { "ageMin": 1726, "state": "dead" },
+   "feed": { "ageMin": 1726, "state": "dead" },
+   "regime": { "ageMin": 1752, "state": "dead" },
+   "trendcl": { "ageMin": 1772, "state": "dead" }
   },
   "YM": {
-   "orb": { "ageMin": 1276, "state": "dead" },
-   "feed": { "ageMin": 1276, "state": "dead" },
-   "regime": { "ageMin": 1282, "state": "dead" },
-   "trendcl": { "ageMin": 1292, "state": "dead" }
+   "orb": { "ageMin": 1756, "state": "dead" },
+   "feed": { "ageMin": 1756, "state": "dead" },
+   "regime": { "ageMin": 1762, "state": "dead" },
+   "trendcl": { "ageMin": 1772, "state": "dead" }
   },
   "CL": {
-   "orb": { "ageMin": 1246, "state": "dead" },
-   "feed": { "ageMin": 1246, "state": "dead" },
-   "regime": { "ageMin": 1267, "state": "dead" },
-   "trendcl": { "ageMin": 1267, "state": "dead" }
+   "orb": { "ageMin": 1726, "state": "dead" },
+   "feed": { "ageMin": 1726, "state": "dead" },
+   "regime": { "ageMin": 1747, "state": "dead" },
+   "trendcl": { "ageMin": 1747, "state": "dead" }
   }
  },
  "scalp": {
-  "ingestMin": 17,
+  "ingestMin": 8,
   "snapshotMin": 31,
   "state": "ok"
  },
  "pushes": {
-  "counts": { "present": 11, "duplicated": 1, "pending": 1 },
+  "counts": { "present": 11, "pending": 1 },
   "missing": [],
-  "duplicated": [
-   "crypto-ny 2026-12-24 (2x)"
-  ]
+  "duplicated": []
  },
  "issues": [
-  "feed/orb/regime/trendcl@GC,NQ,ES,YM,CL dead (1246-1302 min) y webhook silencioso (1246 min) por cierre de mercado en Navidad (feriado federal 25-dic + cierre anticipado 24-dic), no fallo de pipeline"
+  "feed/orb/regime/trendcl@GC,NQ,ES,YM,CL dead (1726-1782 min) y webhook silencioso (1726 min) por cierre de mercado en Navidad (feriado federal 25-dic + cierre anticipado 24-dic), no fallo de pipeline"
  ],
  "note": {
-  "es": "Snapshot fresco (1 min) y cripto fresca (scalp ingest 17 min, snapshot 31 min): Netlify sigue construyendo con normalidad. Los 5 futuros (GC/NQ/ES/YM/CL) y el webhook TradingView siguen sin datos nuevos desde ~18:16-18:46 UTC del 24-dic, ya mas de 20.7-21.7 h congelados: segundo dia seguido del mismo patron (cierre anticipado de Nochebuena + feriado federal completo de hoy 25-dic), sin novedad respecto a los checks anteriores de hoy. El SA ya cubrio esta franja sin necesidad de catch-up: pre-ny corrio a las 2026-12-25T13:55Z (12 min tarde segun check_pushes) y su propio heartbeat/plan confirma el feriado explicitamente (Globex sin reabrir +19h, los 5 simbolos en WAIT/AVOID). status=warn, no down, por la relajacion de finde/feriado (el snapshot sigue fresco, no lleva >24h). check_pushes limpio: 0 issues, 1 duplicado informativo (crypto-ny 24-dic), pre-ny de esta franja presente. Journal actualizado hace ~10.9 h, dentro de umbral (72h), sin huecos de jornada habil pendientes (ultimo dia cubierto 23-dic, luego Nochebuena/Navidad sin sesion real). Reachability OK: los 5 veredictos de plans/latest.json son WAIT/AVOID citando el feriado explicitamente, ninguna bandera de alcance inalcanzable. Sin notificacion: mismo patron de feriado ya visto y notificado si corresponde en checks previos, nada nuevo que Jesus deba atender.",
-  "en": "Snapshot fresh (1 min) and crypto fresh (scalp ingest 17 min, snapshot 31 min): Netlify keeps building normally. The 5 futures (GC/NQ/ES/YM/CL) and the TradingView webhook still have no new data since ~18:16-18:46 UTC on Dec 24, now frozen for over 20.7-21.7h: second straight day of the same pattern (Christmas Eve early close + today's full Dec 25 federal holiday), nothing new versus today's earlier checks. The SA already covered this window with no catch-up needed: pre-ny ran at 2026-12-25T13:55Z (12 min late per check_pushes) and its own heartbeat/plan explicitly confirms the holiday (Globex not reopened +19h, all 5 symbols WAIT/AVOID). status=warn, not down, due to the weekend/holiday relaxation (snapshot stays fresh, not >24h). check_pushes clean: 0 issues, 1 informational duplicate (crypto-ny Dec 24), this window's pre-ny present. Journal updated ~10.9h ago, within threshold (72h), no pending business-day gaps (last covered day Dec 23, then Christmas Eve/Christmas with no real session). Reachability OK: all 5 plans/latest.json verdicts are WAIT/AVOID explicitly citing the holiday, no unreachable-zone flag. No notification: same holiday pattern already seen (and notified if applicable) in earlier checks today, nothing new for Jesus to act on."
+  "es": "Snapshot fresco (1 min) y cripto fresca (scalp ingest 8 min, snapshot 31 min): Netlify sigue construyendo con normalidad, no aplica el patron de 'Netlify sin creditos' del 2026-12-07 (ese requiere builtAt y scalp tambien congelados, y aqui ambos estan frescos). Los 5 futuros (GC/NQ/ES/YM/CL) y el webhook TradingView siguen sin datos nuevos desde ~18:16-18:46 UTC del 24-dic, ya 28.8-29.7 h congelados: mismo patron ya visto en los 3 checks anteriores de hoy (feriado federal de Navidad fundido con el cierre de fin de semana), nada nuevo. El SA ya cubrio esta franja: pre-asia de esta vuelta corrio a las 2026-12-25T22:24Z (commit 'sa pre-asia 2026-12-26', 21 min tarde segun check_pushes), sin necesidad de catch-up, y su propio plan/heartbeat confirma el feriado explicitamente (GC WAIT citando 4 corridas seguidas sin vela nueva, reapertura esperada domingo 17:00 CT). status=warn, no down, por la relajacion de feriado (snapshot sigue fresco, no lleva >24h). check_pushes limpio: 0 issues, 0 duplicados, pre-asia de esta franja presente (y la de ayer tambien). Journal actualizado hace ~18.9 h, dentro de umbral (72h), ultimo dia cubierto 23-dic (Nochebuena/Navidad sin sesion real, sin hueco habil pendiente). Reachability OK: el foco (GC) trae verdict WAIT citando explicitamente el feriado, ninguna bandera de alcance inalcanzable. Sin notificacion: mismo patron de feriado ya visto y notificado si correspondia en checks previos, nada nuevo que Jesus deba atender.",
+  "en": "Snapshot fresh (1 min) and crypto fresh (scalp ingest 8 min, snapshot 31 min): Netlify keeps building normally, this does not match the 'Netlify out of credits' pattern from 2026-12-07 (that one needs builtAt and scalp frozen too, and both are fresh here). The 5 futures (GC/NQ/ES/YM/CL) and the TradingView webhook still have no new data since ~18:16-18:46 UTC on Dec 24, now 28.8-29.7h frozen: same pattern already seen in today's 3 earlier checks (Christmas federal holiday merged with the weekend close), nothing new. The SA already covered this window: this round's pre-asia ran at 2026-12-25T22:24Z (commit 'sa pre-asia 2026-12-26', 21 min late per check_pushes), no catch-up needed, and its own plan/heartbeat explicitly confirms the holiday (GC WAIT citing 4 straight runs with no new candle, reopen expected Sunday 17:00 CT). status=warn, not down, due to the holiday relaxation (snapshot stays fresh, not >24h). check_pushes clean: 0 issues, 0 duplicates, this window's pre-asia present (and yesterday's too). Journal updated ~18.9h ago, within threshold (72h), last covered day Dec 23 (Christmas Eve/Christmas with no real session, no pending business-day gap). Reachability OK: the focus symbol (GC) carries a WAIT verdict explicitly citing the holiday, no unreachable-zone flag. No notification: same holiday pattern already seen (and notified earlier if applicable), nothing new for Jesus to act on."
  }
 }
