@@ -1,14 +1,14 @@
 {
  "date": "2026-12-25",
- "session": "london",
- "runType": "pre-london",
- "generatedAt": "2026-12-25T01:26:00-06:00",
+ "session": "ny",
+ "runType": "pre-ny",
+ "generatedAt": "2026-12-25T07:55:00-06:00",
  "schema": "sa-plan-2",
  "cleanest": "GC",
  "focus": {
   "sym": "GC",
   "verdict": "WAIT",
-  "window": "01:30-07:15 CT",
+  "window": "08:30-15:00 CT",
   "setup": {
    "es": "techo VAH+maximo del dia+iFVG 15m 3671.4-3677.6, 13 toques hoy sin una sola mecha de reclamo (A+ del metodo, fade VAH)",
    "en": "VAH+today's-high+15m-iFVG ceiling 3671.4-3677.6, 13 touches today with not one reclaim wick (A+ of the method, fade VAH)"
@@ -22,8 +22,8 @@
    "en": "5m close above 3677.6"
   },
   "note": {
-   "es": "sigue siendo la zona mas limpia de las 5, pero Globex no reabrio en toda la Asia de esta noche (13h sin una vela nueva): la Navidad es feriado completo, no solo de apertura tardia; Londres entra con la misma referencia sin mercado real detras, no fuerces nada solo porque el nivel se ve perfecto",
-   "en": "still the cleanest zone of the five, but Globex never reopened through tonight's entire Asia window (13h with not one new candle): Christmas is a full holiday, not just a late open; London starts with the same reference and no real market behind it, don't force anything just because the level looks perfect"
+   "es": "sigue siendo la zona mas limpia de las 5, pero Globex no ha reabierto en toda la noche ni la manana (mas de 19h sin una vela nueva, 3 corridas seguidas confirmandolo): la Navidad es feriado completo, no solo de apertura tardia; NY entra con la misma referencia sin mercado real detras, no fuerces nada solo porque el nivel se ve perfecto",
+   "en": "still the cleanest zone of the five, but Globex still hasn't reopened through the whole night and morning (over 19h with not one new candle, 3 runs in a row confirming it): Christmas is a full holiday, not just a late open; NY starts with the same reference and no real market behind it, don't force anything just because the level looks perfect"
   }
  },
  "alarm": null,
@@ -33,8 +33,8 @@
   "stale": [],
   "missing": [],
   "notes": {
-   "es": "la antiguedad del snapshot sigue baja (el cron de Netlify sigue corriendo cada 15 min, builtAt 07:15Z), pero el feed por simbolo de los 5 instrumentos no trae una sola vela nueva desde ~18:16-18:46 UTC de ayer (~12:16-12:46 CT, el cierre anticipado de Navidad): son ya mas de 13h sin dato real, bien por encima del umbral de 90 min que normalmente marcaria fuente muerta. Se trata igual como feriado (umbrales relajados, seccion 2), no como fallo del cron: 25-dic es feriado federal completo y Globex historicamente no reabre ese dia (reapertura esperada domingo 17:00 CT). move24h.py devuelve exactamente los mismos numeros que en la pre-asia (acrossClosure=true): confirma que no hay vela nueva, no es un error del script. orb.ver sigue en v10 en los 5 simbolos, perfil del dia anterior bien marcado. lint: 1 aviso (NQ fade_vah marcado RR_SOSPECHOSO porque el 8f lo baja a B por muestra, aunque la regla dura 8e lo contaria como A+; no bloquea).",
-   "en": "snapshot age is still low (the Netlify cron keeps running every 15 min, builtAt 07:15Z), but the per-symbol feed for all 5 instruments hasn't carried a single new candle since ~18:16-18:46 UTC yesterday (~12:16-12:46 CT, Christmas Eve's early close): that's over 13h with no real data now, well past the 90-min threshold that would normally flag a dead source. It's still treated as a holiday (relaxed thresholds, section 2), not a cron failure: Dec 25 is a full US federal holiday and Globex historically does not reopen that day (next open expected Sunday 17:00 CT). move24h.py returns the exact same numbers as pre-asia (acrossClosure=true): confirms there's no new candle, not a script error. orb.ver is still v10 across all 5 symbols, prior-day profile correctly flagged. lint: 1 warning (NQ fade_vah flagged RR_SOSPECHOSO because 8f downgrades it to B on sample size, even though the hard 8e rule would still count it as A+; non-blocking)."
+   "es": "la antiguedad del snapshot sigue baja (el cron de Netlify sigue refrescando cada 15 min, builtAt 13:45Z), pero el feed por simbolo de los 5 instrumentos sigue sin traer una sola vela nueva desde ~18:16-18:46 UTC de ayer (~12:16-12:46 CT, el cierre anticipado de Navidad): ya son mas de 19h sin dato real, muy por encima del umbral de 90 min que normalmente marcaria fuente muerta. Tercera corrida seguida (pre-asia, pre-london, pre-ny) que lo confirma, asi que se trata igual como feriado (umbrales relajados, seccion 2), no como fallo del cron. move24h.py devuelve exactamente los mismos numeros que en pre-asia y pre-london (acrossClosure=true). orb.ver sigue en v10 en los 5 simbolos. lint: NQ vuelve de B a A+ en el re-score de NY (winRate simbolo/tipo sube de 39.4% a 42.8%, ya no baja de 40%), asi que el aviso RR_SOSPECHOSO de la corrida anterior ya no aplica.",
+   "en": "snapshot age is still low (the Netlify cron keeps refreshing every 15 min, builtAt 13:45Z), but the per-symbol feed for all 5 instruments still hasn't carried a single new candle since ~18:16-18:46 UTC yesterday (~12:16-12:46 CT, Christmas Eve's early close): that's now over 19h with no real data, well past the 90-min threshold that would normally flag a dead source. Third run in a row (pre-asia, pre-london, pre-ny) confirming it, so it's still treated as a holiday (relaxed thresholds, section 2), not a cron failure. move24h.py returns the exact same numbers as pre-asia and pre-london (acrossClosure=true). orb.ver is still v10 across all 5 symbols. lint: NQ goes back from B to A+ on NY's re-score (symbol/type win rate rises from 39.4% to 42.8%, no longer below 40%), so the prior run's RR_SOSPECHOSO warning no longer applies."
   }
  },
  "calendarContext": {
@@ -42,28 +42,43 @@
    "feriado-navidad"
   ],
   "note": {
-   "es": "25 de diciembre, feriado federal completo en EEUU: CME historicamente no opera ese dia. Sin FOMC/NFP/CPI. Fin de trimestre en 6 dias (31-dic).",
-   "en": "December 25, a full US federal holiday: CME historically does not trade that day. No FOMC/NFP/CPI. Quarter-end in 6 days (Dec 31)."
+   "es": "25 de diciembre, feriado federal completo en EEUU: CME historicamente no opera ese dia (reapertura esperada domingo 17:00 CT). Sin FOMC/NFP/CPI. Fin de trimestre en 6 dias (31-dic).",
+   "en": "December 25, a full US federal holiday: CME historically does not trade that day (next open expected Sunday 17:00 CT). No FOMC/NFP/CPI. Quarter-end in 6 days (Dec 31)."
   }
  },
  "newsRisk": {
   "level": "NINGUNA",
-  "session": "london",
+  "session": "ny",
   "events": [],
   "note": {
-   "es": "sin eventos de alto impacto USD reales dentro de la ventana de Londres de esta madrugada (01:30-07:15 CT); el calendario de ForexFactory sigue sin refrescar desde antes del feriado (ultimo evento real fechado 23-dic). El unico dato que el feed muestra para hoy (Jobless Claims 07:30 CT) cae ya en la ventana de NY, no en Londres, y sigue siendo casi seguro un error de fuente (BLS no publica en feriado federal)",
-   "en": "no real high-impact USD events inside tonight's London window (01:30-07:15 CT); the ForexFactory calendar still hasn't refreshed since before the holiday (last real event dated Dec 23). The only data point the feed shows for today (Jobless Claims 07:30 CT) already falls in the NY window, not London, and is still almost certainly a source error (the BLS doesn't publish on a federal holiday)"
+   "es": "sin eventos de alto impacto USD reales dentro de la ventana de NY de hoy (08:30-15:00 CT); el calendario de ForexFactory sigue sin refrescar desde antes del feriado (ultimo evento real fechado 23-dic). Nada que cite hoy 25-dic: el BLS/BEA no publica en feriado federal.",
+   "en": "no real high-impact USD events inside today's NY window (08:30-15:00 CT); the ForexFactory calendar still hasn't refreshed since before the holiday (last real event dated Dec 23). Nothing cites today, Dec 25: the BLS/BEA doesn't publish on a federal holiday."
   }
  },
  "macroContext": {
-  "risk": "BAJO",
-  "drivers": [],
+  "risk": "MEDIO",
+  "drivers": [
+   {
+    "theme": "trump",
+    "headline": "Nvidia stock: Trump backs tighter China chip export controls",
+    "source": "AD HOC NEWS",
+    "ageH": 0.6,
+    "affects": [
+     "NQ"
+    ],
+    "dir": "risk-off",
+    "note": {
+     "es": "titular fresco (39 min, 07:16 CT), aranceles/controles de exportacion de chips a China: pesa sobre semis y tech, afecta sobre todo al NQ; sube el riesgo macro a MEDIO por regla dura, pero sin mercado real hoy no hay como que mueva el precio",
+     "en": "fresh headline (39 min old, 07:16 CT), chip export controls to China: weighs on semis/tech, affects NQ most; bumps macro risk to MEDIUM by hard rule, but with no real market today there's no price for it to move"
+    }
+   }
+  ],
   "earnings": [],
   "crossAsset": {
    "tone": "risk-on",
    "notes": {
-    "es": "misma lectura congelada de ayer (equities/DXY/VIX sin vela nueva desde el cierre de Navidad): VIX -5.5% y -27% en 5 dias, curva en contango; SPY/RSP/IWM/SMH en verde al cierre. BTC es la unica fuente con dato real de esta madrugada (07:15 UTC): +1.13% ahora, sigue en tono risk-on. Tono de fondo favorable al riesgo, pero sin mercado de futuros real para aprovecharlo en Londres tampoco",
-    "en": "same frozen read as yesterday (equities/DXY/VIX with no new candle since the Christmas close): VIX -5.5% and -27% over 5 days, the curve in contango; SPY/RSP/IWM/SMH green at the close. BTC is the only source with real data this morning (07:15 UTC): +1.13% now, still risk-on. A risk-supportive backdrop, but with no real futures market to use it in London either"
+    "es": "misma lectura congelada de ayer (equities/DXY/VIX sin vela nueva desde el cierre de Navidad): VIX -5.5% y -27% en 5 dias, curva en contango; SPY/RSP/IWM/SMH en verde al cierre. BTC sigue siendo la unica fuente con dato real esta manana (13:45 UTC): +0.87% ahora, sigue en tono risk-on. Tono de fondo favorable al riesgo, pero sin mercado de futuros real para aprovecharlo en NY tampoco",
+    "en": "same frozen read as yesterday (equities/DXY/VIX with no new candle since the Christmas close): VIX -5.5% and -27% over 5 days, the curve in contango; SPY/RSP/IWM/SMH green at the close. BTC is still the only source with real data this morning (13:45 UTC): +0.87% now, still risk-on. A risk-supportive backdrop, but with no real futures market to use it in NY either"
    },
    "bySym": {
     "NQ": "with",
@@ -82,15 +97,15 @@
    "GC": "netPctOi 45.8%, percentil 21 de 3 anos"
   },
   "note": {
-   "es": "sin catalizador fresco (<6h) con efecto directo mas alla del feriado; lo unico con dato real de esta madrugada es BTC, y no mueve la aguja de los futuros de indices/metales/crudo esta noche",
-   "en": "no fresh (<6h) catalyst with a direct effect beyond the holiday; the only thing with real data this morning is BTC, and it doesn't move the needle for index/metals/crude futures tonight"
+   "es": "unico catalizador fresco (<6h) es el titular de Trump/Nvidia sobre chips (afecta NQ, risk-off); aparte de eso, lo unico con dato real de esta manana sigue siendo BTC y no mueve la aguja de los futuros de indices/metales/crudo hoy",
+   "en": "the only fresh (<6h) catalyst is the Trump/Nvidia chip headline (affects NQ, risk-off); beyond that, the only thing with real data this morning is still BTC, and it doesn't move the needle for index/metals/crude futures today"
   }
  },
  "personal": {
   "patternId": "overtrade-chop",
   "note": {
-   "es": "segunda corrida seguida con el mercado cerrado: la tentacion crece de forzar algo en Londres solo por 'tener un trade esta noche'. Es el mismo patron de sobre-operar en rango, aqui con rango cero. Sigue sin haber nada que forzar.",
-   "en": "second run in a row with the market closed: the temptation to force something in London just to 'have a trade tonight' grows. It's the same overtrade-in-range pattern, here with zero range. There's still nothing to force."
+   "es": "tercera corrida seguida con el mercado cerrado: la tentacion de forzar algo en NY solo por 'tener un trade hoy' sigue ahi, y el journal de la semana pasada mostro overtrade/revenge en 4 de 5 dias. Es el mismo patron de sobre-operar en rango, aqui con rango cero. Sigue sin haber nada que forzar.",
+   "en": "third run in a row with the market closed: the temptation to force something in NY just to 'have a trade today' is still there, and last week's journal showed overtrade/revenge on 4 of 5 days. It's the same overtrade-in-range pattern, here with zero range. There's still nothing to force."
   },
   "capLine": {
    "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
@@ -120,8 +135,8 @@
      "en": "long CONTINUATION"
     },
     "note": {
-     "es": "sigue siendo el ultimo dia de futuros cerrado: Globex no ha abierto una sola vela desde entonces, asi que este prior no ha podido ponerse a prueba",
-     "en": "still the last completed futures day: Globex hasn't opened a single new candle since, so this prior hasn't had a chance to be tested"
+     "es": "sigue siendo el ultimo dia de futuros cerrado: Globex no ha abierto una sola vela en toda la noche y la manana, asi que este prior sigue sin ponerse a prueba",
+     "en": "still the last completed futures day: Globex hasn't opened a single candle through the whole night and morning, so this prior still hasn't had a chance to be tested"
     }
    },
    "gap": {
@@ -155,8 +170,8 @@
    "whipsawRisk": {
     "score": 0.3,
     "note": {
-     "es": "regimen 5m congelado en CHOP con evento FAKE justo antes del cierre; sin mercado real en Asia ni, por ahora, en Londres, el riesgo es de tape vacio, no de un dia de rango",
-     "en": "5m regime still flagged CHOP with a FAKE event right before the close; with no real market in Asia and, so far, none in London, the risk is an empty tape, not a range day"
+     "es": "regimen 5m congelado en CHOP con evento FAKE justo antes del cierre; sin mercado real en Asia, Londres ni, por ahora, en NY, el riesgo es de tape vacio, no de un dia de rango",
+     "en": "5m regime still flagged CHOP with a FAKE event right before the close; with no real market in Asia, London or, so far, NY, the risk is an empty tape, not a range day"
     }
    },
    "thesisAlign": {
@@ -168,19 +183,19 @@
     }
    },
    "counterCase": {
-    "es": "alcista pese al fade corto tactico: el SMT NQ-ES sigue alcista, el dia 7 de tendencia cerro con maximo nuevo sin romper estructura, y 13 horas sin una sola vela nueva no han dejado ver ningun rechazo real en 28379-28389.50; lo mantengo pero degrado: conviccion baja, WAIT y no GO mientras no haya volumen real",
-    "en": "bullish despite the tactical short fade: the NQ-ES SMT is still bullish, day 7 of the trend closed at a fresh high with no structure break, and 13 hours without a single new candle haven't shown any real rejection at 28379-28389.50; I'll keep it but downgrade: low conviction, WAIT and no GO while there's no real volume"
+    "es": "alcista pese al fade corto tactico: el SMT NQ-ES sigue alcista, el dia 7 de tendencia cerro con maximo nuevo sin romper estructura, y mas de 19 horas sin una sola vela nueva (ya van 3 corridas seguidas confirmandolo) no han dejado ver ningun rechazo real en 28379-28389.50; lo mantengo pero degrado: conviccion baja, WAIT y no GO mientras no haya volumen real",
+    "en": "bullish despite the tactical short fade: the NQ-ES SMT is still bullish, day 7 of the trend closed at a fresh high with no structure break, and over 19 hours without a single new candle (3 runs in a row confirming it now) haven't shown any real rejection at 28379-28389.50; I'll keep it but downgrade: low conviction, WAIT and no GO while there's no real volume"
    },
    "verdict": {
     "signal": "WAIT",
     "reason": {
-     "es": "Globex sigue sin reabrir: 13h sin una vela nueva confirman que la Asia de esta noche no tuvo mercado real, y Londres entra igual, sin ventana de sesion para fiarse de ningun gatillo. Ademas la zona VAH+IBH 28379.25-28383.5 baja de A+ a B en el repunteo de Londres (fade_vah NQ 39% simbolo/tipo, winN 13): con R:R 6.85 en una zona que ya no es A+, el flag pasa a RR_SOSPECHOSO, stop barato en zona floja",
-     "en": "Globex still hasn't reopened: 13h with no new candle confirm tonight's Asia had no real market, and London starts the same way, with no session window to trust any trigger. On top of that, the VAH+IBH 28379.25-28383.5 zone drops from A+ to B on London's re-score (fade_vah NQ 39% symbol/type, winN 13): with a 6.85 R:R on a zone that's no longer A+, the flag becomes RR_SOSPECHOSO, a cheap stop in a weak zone"
+     "es": "Globex sigue sin reabrir: mas de 19h sin una vela nueva confirman que ni Asia ni Londres tuvieron mercado real, y NY entra igual, sin ventana de sesion para fiarse de ningun gatillo. La zona VAH+IBH 28379.25-28383.5 vuelve a A+ del metodo en el re-score de NY (fade_vah NQ 43% simbolo/tipo, winN 14, ya no por debajo del 40% que la bajo a B en Londres): R:R 6.85 en una A+ esta bien, flag OK, pero sigue sin trigger que confirmar",
+     "en": "Globex still hasn't reopened: over 19h with no new candle confirm neither Asia nor London had a real market, and NY starts the same way, with no session window to trust any trigger. The VAH+IBH 28379.25-28383.5 zone goes back to an A+ of the method on NY's re-score (fade_vah NQ 43% symbol/type, winN 14, no longer below the 40% that downgraded it to B in London): a 6.85 R:R on an A+ is fine, flag OK, but it still has no trigger to confirm"
     }
    },
    "context": {
-    "es": "ninguna vela nueva desde el cierre anticipado de ayer (~12:15 CT); el ultimo dia de futuros cerrado sigue siendo el mismo (maximo de ciclo 28389.50, cierre 28277.50 al 66% de su rango). Estructura ahora mismo: precio 28267.25 apenas 5.5pts bajo VWAP 28272.75 y 26pts bajo EMA20, dentro del IB de ayer (28185.25-28383.50) y por encima del day open: sin resolucion clara, por eso biasSession pasa a NEUTRAL (regla 8e: Londres deriva de estructura, no del fade mecanico de 24h). move24h sigue LONG 1.58% (mismo dato, acrossClosure). El techo VAH+IBH 28379-28389.50 sigue siendo la referencia de fade, pero su winRate cae de 40.5% (Asia, winN 15) a 39.4% (Londres, winN 13): pasa de A+ a B.",
-    "en": "not one new candle since yesterday's early close (~12:15 CT); the last completed futures day is still the same one (cycle high 28389.50, close at 28277.50, 66% of its range). Structure right now: price at 28267.25, just 5.5pts below VWAP 28272.75 and 26pts below EMA20, inside yesterday's IB (28185.25-28383.50) and above the day open: no clear resolution, which is why biasSession moves to NEUTRAL (rule 8e: London derives from structure, not Asia's mechanical 24h fade). move24h is still LONG 1.58% (same data, acrossClosure). The VAH+IBH 28379-28389.50 ceiling is still the fade reference, but its win rate falls from 40.5% (Asia, winN 15) to 39.4% (London, winN 13): it drops from A+ to B."
+    "es": "ninguna vela nueva desde el cierre anticipado de ayer (~12:15 CT); el ultimo dia de futuros cerrado sigue siendo el mismo (maximo de ciclo 28389.50, cierre 28277.50 al 66% de su rango). Estructura igual que en Londres: precio 28267.25 apenas 5.5pts bajo VWAP 28272.75 y 26pts bajo EMA20, dentro del IB de ayer y por encima del day open: biasSession sigue NEUTRAL por falta de resolucion. move24h sigue LONG 1.58% (mismo dato, acrossClosure). El techo VAH+IBH 28379-28389.50 vuelve de B a A+ en el re-score de NY: su winRate simbolo/tipo sube de 39.4% (Londres, winN 13) a 42.8% (NY, winN 14), por encima del 40% que marca la baja de grado.",
+    "en": "not one new candle since yesterday's early close (~12:15 CT); the last completed futures day is still the same one (cycle high 28389.50, close at 28277.50, 66% of its range). Structure same as in London: price at 28267.25, just 5.5pts below VWAP 28272.75 and 26pts below EMA20, inside yesterday's IB and above the day open: biasSession stays NEUTRAL for lack of resolution. move24h is still LONG 1.58% (same data, acrossClosure). The VAH+IBH 28379-28389.50 ceiling goes back from B to A+ on NY's re-score: its symbol/type win rate rises from 39.4% (London, winN 13) to 42.8% (NY, winN 14), above the 40% mark that triggers the downgrade."
    },
    "scenarioA": {
     "text": {
@@ -223,16 +238,16 @@
     {
      "id": "NQ-1",
      "kind": "range",
-     "resolveAt": "cierre Londres 07:15 CT",
+     "resolveAt": "cierre NY 15:00 CT",
      "text": {
-      "es": "rango de Londres entre 15 y 60 pts, muy por debajo de la base normal (294.8p) si el feriado sigue sin volumen",
-      "en": "London range between 15 and 60 pts, well below the normal base (294.8p) if the holiday stays volume-less"
+      "es": "rango de NY entre 60 y 150 pts, muy por debajo de la base normal (467p) si sigue sin volumen",
+      "en": "NY range between 60 and 150 pts, well below the normal base (467p) if it stays volume-less"
      }
     },
     {
      "id": "NQ-2",
      "kind": "direction",
-     "resolveAt": "cierre Londres",
+     "resolveAt": "cierre NY",
      "prob": 0.5,
      "text": {
       "es": "sin lectura de conviccion real esta madrugada: 50/50 entre el fade tactico y la continuacion si hay algo de volumen",
@@ -242,7 +257,7 @@
     {
      "id": "NQ-3",
      "kind": "level_first",
-     "resolveAt": "cierre Londres",
+     "resolveAt": "cierre NY",
      "text": {
       "es": "toca primero el cluster VAH/IBH 28379-28389.50 que el minimo overnight 28057.75",
       "en": "touches the VAH/IBH 28379-28389.50 cluster before the 28057.75 overnight low"
@@ -251,20 +266,20 @@
     {
      "id": "NQ-4",
      "kind": "conditional",
-     "resolveAt": "antes de 07:15 CT",
+     "resolveAt": "antes de 15:00 CT",
      "text": {
-      "es": "si Globex sigue sin reabrir o cotiza con menos de 15 pts de rango antes de las 07:15 CT, extiende a 2 de 2 corridas seguidas confirmando el feriado completo",
-      "en": "if Globex still doesn't reopen or trades under 15 pts of range before 07:15 CT, it extends to 2 of 2 runs in a row confirming the full holiday"
+      "es": "si Globex sigue sin reabrir o cotiza con menos de 25 pts de rango antes de las 15:00 CT, extiende a 3 de 3 corridas seguidas confirmando el feriado completo",
+      "en": "if Globex still doesn't reopen or trades under 25 pts of range before 15:00 CT, it extends to 3 of 3 runs in a row confirming the full holiday"
      }
     },
     {
      "id": "NQ-5",
      "kind": "scenario",
-     "resolveAt": "cierre Londres 07:15 CT",
+     "resolveAt": "cierre NY 15:00 CT",
      "prob": 0.78,
      "text": {
-      "es": "ninguno de los dos escenarios (A fade VAH+IBH / B ruptura alcista) llega a activarse con un cierre 5m real antes de las 07:15 CT: Globex sigue sin mercado",
-      "en": "neither scenario (A VAH+IBH fade / B bullish breakout) activates with a real 5m close before 07:15 CT: Globex still has no market"
+      "es": "ninguno de los dos escenarios (A fade VAH+IBH / B ruptura alcista) llega a activarse con un cierre 5m real antes de las 15:00 CT: Globex sigue sin mercado",
+      "en": "neither scenario (A VAH+IBH fade / B bullish breakout) activates with a real 5m close before 15:00 CT: Globex still has no market"
      }
     }
    ],
@@ -280,9 +295,9 @@
      "confluence": 5,
      "distPts": 112.0,
      "distTicks": 448,
-     "winRate": 0.3941,
+     "winRate": 0.4278,
      "winSource": "symType",
-     "winN": 13,
+     "winN": 14.0,
      "n": 3,
      "tcl": "contra",
      "role": "tactical",
@@ -295,11 +310,11 @@
       "tgtTk": 178,
       "tgtUsd": 890,
       "rr": 6.85,
-      "flag": "RR_SOSPECHOSO",
+      "flag": "OK",
       "maxContracts": 2
      },
      "play": {
-      "window": "01:30-07:15 CT",
+      "window": "08:30-15:00 CT",
       "trigger": {
        "es": "rechazo confirmado (cierre 5m de vuelta bajo 28379.25) al reintentar el cluster VAH 28379.25 + IBH 28383.50; exige volumen real, no una mecha sin cierre",
        "en": "confirmed rejection (5m close back below 28379.25) on a retest of the VAH 28379.25 + IBH 28383.50 cluster; needs real volume, not a wick with no close"
@@ -324,18 +339,18 @@
     27930.16
    ],
    "expectedMove": {
-    "low": 215.11,
-    "base": 294.78,
-    "high": 379.76,
-    "lowTk": 860,
-    "baseTk": 1179,
-    "highTk": 1519,
+    "low": 354.89,
+    "base": 467.16,
+    "high": 597.53,
+    "lowTk": 1420,
+    "baseTk": 1869,
+    "highTk": 2390,
     "dayBudget": 804.75,
     "dayUsed": 0,
     "dayUsedPct": 0,
     "dayRemaining": 804.75,
     "flag": "EXPANSION",
-    "mult": 1.11,
+    "mult": 1.29,
     "underCal": null
    },
    "keyLevels": [
@@ -430,7 +445,8 @@
      "distTicks": 489
     }
    ],
-   "news": []
+   "news": [],
+   "risk_fix": null
   },
   "ES": {
    "biasDay": "LONG",
@@ -454,8 +470,8 @@
      "en": "long CONTINUATION"
     },
     "note": {
-     "es": "sigue siendo el ultimo dia cerrado: sin vela nueva desde entonces, el prior no se ha probado",
-     "en": "still the last completed day: no new candle since, the prior hasn't been tested"
+     "es": "sigue siendo el ultimo dia cerrado: sin vela nueva en toda la noche y la manana, el prior sigue sin probarse",
+     "en": "still the last completed day: no new candle through the whole night and morning, the prior still hasn't been tested"
     }
    },
    "gap": {
@@ -489,8 +505,8 @@
    "whipsawRisk": {
     "score": 0.2,
     "note": {
-     "es": "regimen 5m congelado en BULL (no chop); el riesgo real de Londres sigue siendo de tape vacio, no de rango",
-     "en": "5m regime still flagged BULL (not chop); London's real risk is still an empty tape, not a range day"
+     "es": "regimen 5m congelado en BULL (no chop); el riesgo real de NY sigue siendo de tape vacio, no de rango",
+     "en": "5m regime still flagged BULL (not chop); NY's real risk is still an empty tape, not a range day"
     }
    },
    "thesisAlign": {
@@ -502,19 +518,19 @@
     }
    },
    "counterCase": {
-    "es": "bajista pese a la estructura larga: la zona fade hoy-alto+VAH+FVG4h 7499.75-7504.75 sube de B a A+ en el repunteo de Londres (winRate symType 42% n=25, antes 35% n=11 en Asia) y sigue siendo el unico setup con confluencia real a tiro; lo mantengo pero degrado: R:R 1.46 sigue bajo el piso de 1.5, asi que aunque suba de grado no hay base de GO",
-    "en": "bearish despite the long structure: the fade today's-high+VAH+4h-FVG 7499.75-7504.75 zone goes up from B to A+ on London's re-score (symType winRate 42% n=25, vs 35% n=11 in Asia) and is still the only setup with real confluence in reach; I'll keep it but downgrade: the 1.46 R:R is still under the 1.5 floor, so even upgraded there's no basis for GO"
+    "es": "bajista pese a la estructura larga: la zona fade hoy-alto+VAH+FVG4h 7499.75-7504.75 sigue A+ en el re-score de NY (winRate simbolo/tipo 45% n=23, similar al 42% de Londres) y sigue siendo el unico setup con confluencia real a tiro; lo mantengo pero degrado: R:R 1.46 sigue bajo el piso de 1.5, asi que aunque sea A+ no hay base de GO",
+    "en": "bearish despite the long structure: the fade today's-high+VAH+4h-FVG 7499.75-7504.75 zone is still A+ on NY's re-score (symbol/type win rate 45% n=23, similar to London's 42%) and is still the only setup with real confluence in reach; I'll keep it but downgrade: the 1.46 R:R is still under the 1.5 floor, so even as an A+ there's no basis for GO"
    },
    "verdict": {
     "signal": "WAIT",
     "reason": {
-     "es": "Globex sigue sin reabrir, 13h sin vela nueva: sin ventana de sesion real en Londres tampoco. Ademas aunque la zona fade 7499.75-7504.75 sube de B a A+ en el repunteo (winRate simbolo/tipo 42% n=25), el R:R sigue en 1.46, bajo el piso de 1.5 de la seccion 4: flag AJUSTADO, nunca GO",
-     "en": "Globex still hasn't reopened, 13h with no new candle: no real session window in London either. And even though the 7499.75-7504.75 fade zone goes from B to A+ on the re-score (symbol/type win rate 42% n=25), the R:R is still 1.46, under the section-4 1.5 floor: flag AJUSTADO, never GO"
+     "es": "Globex sigue sin reabrir, mas de 19h sin vela nueva: sin ventana de sesion real en NY tampoco. La zona fade 7499.75-7504.75 sigue A+ en el re-score (winRate simbolo/tipo 45% n=23), pero el R:R sigue en 1.46, bajo el piso de 1.5 de la seccion 4: flag AJUSTADO, nunca GO",
+     "en": "Globex still hasn't reopened, over 19h with no new candle: no real session window in NY either. The 7499.75-7504.75 fade zone is still A+ on the re-score (symbol/type win rate 45% n=23), but the R:R is still 1.46, under the section-4 1.5 floor: flag AJUSTADO, never GO"
     }
    },
    "context": {
-    "es": "sin vela nueva desde el cierre anticipado de ayer (7487.00, 79% de su rango, tras maximo 7499.75). Estructura ahora: precio 7493.5 apenas 0.75pts bajo IBH 7494.25, sobre VWAP 7483 y sobre ambas EMAs: biasSession pasa a LONG por estructura (regla 8e, Londres no usa el fade mecanico de 24h). La zona fade hoy-alto+VAH+FVG4h 7499.75-7504.75 (contra el sesgo de estructura, a favor del fade de 24h) sube de grado en el repunteo de Londres pero su R:R sigue apretado.",
-    "en": "no new candle since yesterday's early close (7487.00, 79% of its range, after a 7499.75 high). Structure now: price at 7493.5, just 0.75pts below IBH 7494.25, above VWAP 7483 and above both EMAs: biasSession moves to LONG by structure (rule 8e, London doesn't use Asia's mechanical 24h fade). The fade today's-high+VAH+4h-FVG 7499.75-7504.75 zone (against the structure bias, with the 24h fade) is upgraded on London's re-score but its R:R stays tight."
+    "es": "sin vela nueva desde el cierre anticipado de ayer (7487.00, 79% de su rango). Estructura igual que en Londres: precio 7493.5 apenas 0.75pts bajo IBH 7494.25, sobre VWAP y ambas EMAs: biasSession sigue LONG por estructura. La zona fade hoy-alto+VAH+FVG4h 7499.75-7504.75 (contra esa estructura, a favor del fade de 24h) se mantiene A+ en el re-score de NY (winRate 45% n=23 vs 42% en Londres), pero su R:R sigue apretado.",
+    "en": "no new candle since yesterday's early close (7487.00, 79% of its range). Structure same as in London: price at 7493.5, just 0.75pts below IBH 7494.25, above VWAP and both EMAs: biasSession stays LONG by structure. The fade today's-high+VAH+4h-FVG 7499.75-7504.75 zone (against that structure, with the 24h fade) stays A+ on NY's re-score (45% win rate n=23 vs 42% in London), but its R:R stays tight."
    },
    "scenarioA": {
     "text": {
@@ -557,16 +573,16 @@
     {
      "id": "ES-1",
      "kind": "range",
-     "resolveAt": "cierre Londres 07:15 CT",
+     "resolveAt": "cierre NY 15:00 CT",
      "text": {
-      "es": "rango de Londres entre 3 y 15 pts, muy por debajo de la base normal (59.6p) si sigue sin volumen",
-      "en": "London range between 3 and 15 pts, well below the normal base (59.6p) if it stays volume-less"
+      "es": "rango de NY entre 10 y 30 pts, muy por debajo de la base normal (99p) si sigue sin volumen",
+      "en": "NY range between 10 and 30 pts, well below the normal base (99p) if it stays volume-less"
      }
     },
     {
      "id": "ES-2",
      "kind": "direction",
-     "resolveAt": "cierre Londres",
+     "resolveAt": "cierre NY",
      "prob": 0.5,
      "text": {
       "es": "sin lectura de conviccion real: 50/50 entre el fade tactico y la continuacion larga si hay algo de volumen",
@@ -576,7 +592,7 @@
     {
      "id": "ES-3",
      "kind": "level_first",
-     "resolveAt": "cierre Londres",
+     "resolveAt": "cierre NY",
      "text": {
       "es": "toca primero el cluster 7499.75-7504.75 que el minimo overnight 7440.00",
       "en": "touches the 7499.75-7504.75 cluster before the 7440.00 overnight low"
@@ -585,20 +601,20 @@
     {
      "id": "ES-4",
      "kind": "conditional",
-     "resolveAt": "antes de 07:15 CT",
+     "resolveAt": "antes de 15:00 CT",
      "text": {
-      "es": "si Globex no reabre o cotiza con menos de 5 pts de rango antes de las 07:15 CT, extiende a 2 de 2 confirmando el feriado completo",
-      "en": "if Globex doesn't reopen or trades under 5 pts of range before 07:15 CT, it extends to 2 of 2 confirming the full holiday"
+      "es": "si Globex no reabre o cotiza con menos de 10 pts de rango antes de las 15:00 CT, extiende a 3 de 3 corridas confirmando el feriado completo",
+      "en": "if Globex doesn't reopen or trades under 10 pts of range before 15:00 CT, it extends to 3 of 3 runs confirming the full holiday"
      }
     },
     {
      "id": "ES-5",
      "kind": "scenario",
-     "resolveAt": "cierre Londres 07:15 CT",
+     "resolveAt": "cierre NY 15:00 CT",
      "prob": 0.78,
      "text": {
-      "es": "ninguno de los dos escenarios (A fade hoy-alto+VAH / B ruptura alcista) llega a activarse con un cierre 5m real antes de las 07:15 CT: Globex sigue sin mercado",
-      "en": "neither scenario (A today's-high+VAH fade / B bullish breakout) activates with a real 5m close before 07:15 CT: Globex still has no market"
+      "es": "ninguno de los dos escenarios (A fade hoy-alto+VAH / B ruptura alcista) llega a activarse con un cierre 5m real antes de las 15:00 CT: Globex sigue sin mercado",
+      "en": "neither scenario (A today's-high+VAH fade / B bullish breakout) activates with a real 5m close before 15:00 CT: Globex still has no market"
      }
     }
    ],
@@ -614,9 +630,9 @@
      "confluence": 4,
      "distPts": 6.25,
      "distTicks": 25,
-     "winRate": 0.4207,
+     "winRate": 0.4519,
      "winSource": "symType",
-     "winN": 25.0,
+     "winN": 23,
      "n": 2,
      "tcl": "contra",
      "role": "tactical",
@@ -647,7 +663,7 @@
       "maxContracts": 1
      },
      "play": {
-      "window": "01:30-07:15 CT",
+      "window": "08:30-15:00 CT",
       "trigger": {
        "es": "rechazo confirmado (cierre 5m de vuelta bajo 7499.75) al reintentar el cluster hoy-alto+VAH+FVG4h; exige volumen real",
        "en": "confirmed rejection (5m close back below 7499.75) on a retest of the today's-high+VAH+4h-FVG cluster; needs real volume"
@@ -672,18 +688,18 @@
     7426.12
    ],
    "expectedMove": {
-    "low": 38.0,
-    "base": 59.64,
-    "high": 83.69,
-    "lowTk": 152,
-    "baseTk": 239,
-    "highTk": 335,
+    "low": 62.96,
+    "base": 99.04,
+    "high": 134.45,
+    "lowTk": 252,
+    "baseTk": 396,
+    "highTk": 538,
     "dayBudget": 145.75,
     "dayUsed": 0,
     "dayUsedPct": 0,
     "dayRemaining": 145.75,
     "flag": "EXPANSION",
-    "mult": 1.24,
+    "mult": 1.51,
     "underCal": null
    },
    "keyLevels": [
@@ -793,8 +809,8 @@
      "en": "NEUTRAL / balance, favors fading the extremes"
     },
     "note": {
-     "es": "mismo dia cerrado que en la pre-asia, sin vela nueva que lo ponga a prueba",
-     "en": "same closed day as in pre-asia, no new candle to test it"
+     "es": "mismo dia cerrado que en pre-asia y pre-london, sin vela nueva que lo ponga a prueba",
+     "en": "same closed day as in pre-asia and pre-london, no new candle to test it"
     }
    },
    "gap": {
@@ -828,8 +844,8 @@
    "whipsawRisk": {
     "score": 0.3,
     "note": {
-     "es": "regimen 5m congelado en CHOP; el riesgo real de Londres sigue siendo de tape vacio, no de rango",
-     "en": "5m regime still flagged CHOP; London's real risk is still an empty tape, not a range day"
+     "es": "regimen 5m congelado en CHOP; el riesgo real de NY sigue siendo de tape vacio, no de rango",
+     "en": "5m regime still flagged CHOP; NY's real risk is still an empty tape, not a range day"
     }
    },
    "thesisAlign": {
@@ -841,19 +857,19 @@
     }
    },
    "counterCase": {
-    "es": "alcista por el primer rebote limpio sin round-trip violento de la racha: si eso se repite y gana tamano cuando vuelva el volumen, el corto de 10 dias podria estar agotandose; lo mantengo: un solo rebote de gestion limpio no es reversion, y el techo 3671.4-3677.6 sigue sin un solo cierre de vuelta arriba en 13 toques",
-    "en": "bullish on the run's first clean bounce with no violent round-trip: if that repeats and gains size once volume returns, the 10-day short could be running out of steam; I'll keep it: one clean management bounce isn't a reversal, and the 3671.4-3677.6 ceiling still hasn't had a single close back above it in 13 touches"
+    "es": "alcista por el primer rebote limpio sin round-trip violento de la racha: si eso se repite y gana tamano cuando vuelva el volumen, el corto de 10 dias podria estar agotandose; lo mantengo: un solo rebote de gestion limpio no es reversion, y el techo 3671.4-3677.6 sigue sin un solo cierre de vuelta arriba en 13 toques, ahora confirmado en 3 corridas seguidas",
+    "en": "bullish on the run's first clean bounce with no violent round-trip: if that repeats and gains size once volume returns, the 10-day short could be running out of steam; I'll keep it: one clean management bounce isn't a reversal, and the 3671.4-3677.6 ceiling still hasn't had a single close back above it in 13 touches, now confirmed across 3 runs in a row"
    },
    "verdict": {
     "signal": "WAIT",
     "reason": {
-     "es": "Globex sigue sin reabrir, 13h sin vela nueva: sin ventana de sesion real en Londres. El techo 3671.4-3677.6 (VAH+maximo+iFVG 15m) sigue siendo la zona mas limpia de las 5 -- A+ del metodo, fade VAH, 59% de acierto historico en Londres (mismo numero pooled que Asia, winN 20), nunca una sola mecha de reclamo en 13 toques -- pero sin volumen real no hay gatillo que fiarse",
-     "en": "Globex still hasn't reopened, 13h with no new candle: no real session window in London. The 3671.4-3677.6 ceiling (VAH+high+15m iFVG) is still the cleanest zone of the five -- an A+ of the method, fade VAH, 59% win rate in London (same pooled number as Asia, winN 20), not a single reclaim wick in 13 touches -- but with no real volume there's no trigger to trust"
+     "es": "Globex sigue sin reabrir, mas de 19h sin vela nueva: sin ventana de sesion real en NY. El techo 3671.4-3677.6 (VAH+maximo+iFVG 15m) sigue siendo la zona mas limpia de las 5 -- A+ del metodo, fade VAH, 59% de acierto historico pooled (mismo numero en las 3 sesiones, winN 20), nunca una sola mecha de reclamo en 13 toques -- pero sin volumen real no hay gatillo que fiarse",
+     "en": "Globex still hasn't reopened, over 19h with no new candle: no real session window in NY. The 3671.4-3677.6 ceiling (VAH+high+15m iFVG) is still the cleanest zone of the five -- an A+ of the method, fade VAH, 59% pooled win rate (same number across all 3 sessions, winN 20), not a single reclaim wick in 13 touches -- but with no real volume there's no trigger to trust"
     }
    },
    "context": {
-    "es": "sin vela nueva desde el cierre anticipado de ayer (3648.4, 48% de su rango, entre 3677.6 y 3621.4). Estructura ahora: precio 3646.1 apenas 0.8pts sobre IBL 3645.3 y 0.9pts sobre VAL 3645.2, bajo VWAP 3653.9 y bajo ambas EMAs: sin resolucion clara, biasSession pasa a NEUTRAL por estructura. El techo 3671.4-3677.6 sigue siendo la referencia mas limpia de los cinco (winRate simbolo/tipo 59% identico en Asia y Londres, porque ambas cuelgan del mismo pool simbolo/tipo sin suficiente dato de sesion propia), pero sigue siendo solo referencia sin volumen.",
-    "en": "no new candle since yesterday's early close (3648.4, 48% of its range, between 3677.6 and 3621.4). Structure now: price at 3646.1, just 0.8pts above IBL 3645.3 and 0.9pts above VAL 3645.2, below VWAP 3653.9 and below both EMAs: no clear resolution, biasSession moves to NEUTRAL by structure. The 3671.4-3677.6 ceiling is still the cleanest reference of the five (symbol/type win rate 59%, identical in Asia and London because both hang off the same symbol/type pool for lack of session-specific data), but it's still just a reference without volume."
+    "es": "sin vela nueva desde el cierre anticipado de ayer (3648.4, 48% de su rango). Estructura igual que en Londres: precio 3646.1 pegado a IBL/VAL, bajo VWAP y ambas EMAs: biasSession sigue NEUTRAL. El techo 3671.4-3677.6 sigue siendo la referencia mas limpia de los cinco (winRate simbolo/tipo 59% identico en las 3 sesiones, porque las tres cuelgan del mismo pool sin suficiente dato de sesion propia), pero sigue siendo solo referencia sin volumen.",
+    "en": "no new candle since yesterday's early close (3648.4, 48% of its range). Structure same as in London: price at 3646.1, pinned to IBL/VAL, below VWAP and both EMAs: biasSession stays NEUTRAL. The 3671.4-3677.6 ceiling is still the cleanest reference of the five (symbol/type win rate 59%, identical across all 3 sessions, since all three hang off the same pool for lack of session-specific data), but it's still just a reference without volume."
    },
    "scenarioA": {
     "text": {
@@ -896,16 +912,16 @@
     {
      "id": "GC-1",
      "kind": "range",
-     "resolveAt": "cierre Londres 07:15 CT",
+     "resolveAt": "cierre NY 15:00 CT",
      "text": {
-      "es": "rango de Londres entre 2 y 15 pts, muy por debajo de la base normal (42.1p) si sigue sin volumen",
-      "en": "London range between 2 and 15 pts, well below the normal base (42.1p) if it stays volume-less"
+      "es": "rango de NY entre 5 y 25 pts, muy por debajo de la base normal (46.6p) si sigue sin volumen",
+      "en": "NY range between 5 and 25 pts, well below the normal base (46.6p) if it stays volume-less"
      }
     },
     {
      "id": "GC-2",
      "kind": "direction",
-     "resolveAt": "cierre Londres",
+     "resolveAt": "cierre NY",
      "prob": 0.5,
      "text": {
       "es": "sin lectura de conviccion real: si hay algo de volumen, ligero sesgo a fade corto del techo 3671-3677.6 por ser la zona mas limpia, sin convicción fuerte",
@@ -915,7 +931,7 @@
     {
      "id": "GC-3",
      "kind": "level_first",
-     "resolveAt": "cierre Londres",
+     "resolveAt": "cierre NY",
      "text": {
       "es": "toca primero el techo 3671.4-3677.6 que el minimo overnight 3621.4",
       "en": "touches the 3671.4-3677.6 ceiling before the 3621.4 overnight low"
@@ -924,20 +940,20 @@
     {
      "id": "GC-4",
      "kind": "conditional",
-     "resolveAt": "antes de 07:15 CT",
+     "resolveAt": "antes de 15:00 CT",
      "text": {
-      "es": "si cierra 5m sobre 3677.6 antes de las 07:15 CT, el rebote de gestion gana autoridad real y pasa a vigilar si amenaza el corto de fondo",
-      "en": "if it closes 5m above 3677.6 before 07:15 CT, the management bounce gains real authority and becomes a watch for a threat to the base short"
+      "es": "si cierra 5m sobre 3677.6 antes de las 15:00 CT, el rebote de gestion gana autoridad real y pasa a vigilar si amenaza el corto de fondo",
+      "en": "if it closes 5m above 3677.6 before 15:00 CT, the management bounce gains real authority and becomes a watch for a threat to the base short"
      }
     },
     {
      "id": "GC-5",
      "kind": "scenario",
-     "resolveAt": "cierre Londres 07:15 CT",
+     "resolveAt": "cierre NY 15:00 CT",
      "prob": 0.78,
      "text": {
-      "es": "ninguno de los dos escenarios (A fade del techo / B ruptura sobre 3677.6) llega a activarse con un cierre 5m real antes de las 07:15 CT: Globex sigue sin mercado",
-      "en": "neither scenario (A ceiling fade / B breakout above 3677.6) activates with a real 5m close before 07:15 CT: Globex still has no market"
+      "es": "ninguno de los dos escenarios (A fade del techo / B ruptura sobre 3677.6) llega a activarse con un cierre 5m real antes de las 15:00 CT: Globex sigue sin mercado",
+      "en": "neither scenario (A ceiling fade / B breakout above 3677.6) activates with a real 5m close before 15:00 CT: Globex still has no market"
      }
     }
    ],
@@ -986,7 +1002,7 @@
       "maxContracts": 2
      },
      "play": {
-      "window": "01:30-07:15 CT",
+      "window": "08:30-15:00 CT",
       "trigger": {
        "es": "rechazo confirmado (cierre 5m de vuelta bajo 3671.4) al reintentar el techo, nivel respetado 13x hoy con 0 ticks de mecha; exige volumen real",
        "en": "confirmed rejection (5m close back below 3671.4) on a retest of the ceiling, a level respected 13x today with 0 ticks of wick-through; needs real volume"
@@ -1011,18 +1027,18 @@
     3619.17
    ],
    "expectedMove": {
-    "low": 34.82,
-    "base": 42.12,
-    "high": 60.69,
-    "lowTk": 348,
-    "baseTk": 421,
-    "highTk": 607,
+    "low": 36.63,
+    "base": 46.58,
+    "high": 68.74,
+    "lowTk": 366,
+    "baseTk": 466,
+    "highTk": 687,
     "dayBudget": 100.5,
     "dayUsed": 0,
     "dayUsedPct": 0,
     "dayRemaining": 100.5,
     "flag": "EXPANSION",
-    "mult": 1.27,
+    "mult": 1.03,
     "underCal": null
    },
    "keyLevels": [
@@ -1132,8 +1148,8 @@
      "en": "long CONTINUATION"
     },
     "note": {
-     "es": "mismo dia cerrado que en la pre-asia, sin vela nueva que lo ponga a prueba",
-     "en": "same closed day as in pre-asia, no new candle to test it"
+     "es": "mismo dia cerrado que en pre-asia y pre-london, sin vela nueva que lo ponga a prueba",
+     "en": "same closed day as in pre-asia and pre-london, no new candle to test it"
     }
    },
    "gap": {
@@ -1167,8 +1183,8 @@
    "whipsawRisk": {
     "score": 0.2,
     "note": {
-     "es": "regimen 5m congelado en BULL (no chop); el riesgo real de Londres sigue siendo de tape vacio, no de rango",
-     "en": "5m regime still flagged BULL (not chop); London's real risk is still an empty tape, not a range day"
+     "es": "regimen 5m congelado en BULL (no chop); el riesgo real de NY sigue siendo de tape vacio, no de rango",
+     "en": "5m regime still flagged BULL (not chop); NY's real risk is still an empty tape, not a range day"
     }
    },
    "thesisAlign": {
@@ -1180,19 +1196,19 @@
     }
    },
    "counterCase": {
-    "es": "bajista pese a la estructura larga: 13h sin vela nueva no han dejado ver si el maximo nuevo 50921 aguanta un retest real, y el fade tactico VAH+maximo 50918-50921 sigue siendo A+ del metodo; lo mantengo pero degrado: conviccion baja, WAIT y no GO sin volumen real",
-    "en": "bearish despite the long structure: 13h with no new candle haven't shown whether the 50921 fresh high holds a real retest, and the tactical VAH+high fade 50918-50921 is still an A+ of the method; I'll keep it but downgrade: low conviction, WAIT and no GO without real volume"
+    "es": "bajista pese a la estructura larga: mas de 19h sin vela nueva no han dejado ver si el maximo nuevo 50921 aguanta un retest real, y el fade tactico VAH+maximo 50918-50921 sigue A+ del metodo; lo mantengo pero degrado: conviccion baja, WAIT y no GO sin volumen real",
+    "en": "bearish despite the long structure: over 19h with no new candle haven't shown whether the 50921 fresh high holds a real retest, and the tactical VAH+high fade 50918-50921 is still an A+ of the method; I'll keep it but downgrade: low conviction, WAIT and no GO without real volume"
    },
    "verdict": {
     "signal": "WAIT",
     "reason": {
-     "es": "Globex sigue sin reabrir, 13h sin vela nueva: sin ventana de sesion real en Londres. La zona VAH+maximo del dia 50918-50921 sigue siendo A+ del metodo (fade VAH, 55% de acierto en Londres, winN 11, frente a 51% en Asia), fadeando el alza de 24h, pero sin volumen no hay gatillo que fiarse",
-     "en": "Globex still hasn't reopened, 13h with no new candle: no real session window in London. The VAH+today's-high 50918-50921 zone is still an A+ of the method (fade VAH, 55% win rate in London, winN 11, vs 51% in Asia), fading the 24h rally, but with no volume there's no trigger to trust"
+     "es": "Globex sigue sin reabrir, mas de 19h sin vela nueva: sin ventana de sesion real en NY. La zona VAH+maximo del dia 50918-50921 sigue siendo A+ del metodo (fade VAH, 51% de acierto pooled en NY, winN 12, similar al 55% de Londres), fadeando el alza de 24h, pero sin volumen no hay gatillo que fiarse",
+     "en": "Globex still hasn't reopened, over 19h with no new candle: no real session window in NY. The VAH+today's-high 50918-50921 zone is still an A+ of the method (fade VAH, 51% pooled win rate in NY, winN 12, similar to London's 55%), fading the 24h rally, but with no volume there's no trigger to trust"
     }
    },
    "context": {
-    "es": "sin vela nueva desde el cierre anticipado de ayer (50854, 83% de su rango, tras maximo 50921). Estructura ahora: precio 50874 ya por ENCIMA del IBH 50859, sobre VWAP 50761.5 y sobre ambas EMAs: biasSession pasa a LONG por estructura, la lectura mas direccional de los 5 instrumentos esta madrugada aunque sin volumen para confirmarla. El fade VAH+maximo 50918-50921 (contra esa estructura, a favor del fade de 24h) se mantiene A+ con winRate levemente mas alto en Londres (55% vs 51%).",
-    "en": "no new candle since yesterday's early close (50854, 83% of its range, after a 50921 high). Structure now: price at 50874, already ABOVE IBH 50859, above VWAP 50761.5 and above both EMAs: biasSession moves to LONG by structure, the most directional read of the 5 instruments this morning even without volume to confirm it. The VAH+high fade 50918-50921 (against that structure, with the 24h fade) stays A+ with a slightly higher win rate in London (55% vs 51%)."
+    "es": "sin vela nueva desde el cierre anticipado de ayer (50854, 83% de su rango). Estructura igual que en Londres: precio 50874 por encima del IBH 50859, sobre VWAP y ambas EMAs: biasSession sigue LONG por estructura. El fade VAH+maximo 50918-50921 (contra esa estructura, a favor del fade de 24h) se mantiene A+ con winRate similar en NY (51% vs 55% en Londres).",
+    "en": "no new candle since yesterday's early close (50854, 83% of its range). Structure same as in London: price at 50874, above IBH 50859, above VWAP and both EMAs: biasSession stays LONG by structure. The VAH+high fade 50918-50921 (against that structure, with the 24h fade) stays A+ with a similar win rate in NY (51% vs 55% in London)."
    },
    "scenarioA": {
     "text": {
@@ -1235,16 +1251,16 @@
     {
      "id": "YM-1",
      "kind": "range",
-     "resolveAt": "cierre Londres 07:15 CT",
+     "resolveAt": "cierre NY 15:00 CT",
      "text": {
-      "es": "rango de Londres entre 10 y 50 pts, muy por debajo de la base normal (325.2p) si sigue sin volumen",
-      "en": "London range between 10 and 50 pts, well below the normal base (325.2p) if it stays volume-less"
+      "es": "rango de NY entre 40 y 120 pts, muy por debajo de la base normal (575p) si sigue sin volumen",
+      "en": "NY range between 40 and 120 pts, well below the normal base (575p) if it stays volume-less"
      }
     },
     {
      "id": "YM-2",
      "kind": "direction",
-     "resolveAt": "cierre Londres",
+     "resolveAt": "cierre NY",
      "prob": 0.5,
      "text": {
       "es": "sin lectura de conviccion real: 50/50 entre el fade tactico y la continuacion larga si hay algo de volumen",
@@ -1254,7 +1270,7 @@
     {
      "id": "YM-3",
      "kind": "level_first",
-     "resolveAt": "cierre Londres",
+     "resolveAt": "cierre NY",
      "text": {
       "es": "toca primero el cluster 50918-50921 que el VWAP 50761.5",
       "en": "touches the 50918-50921 cluster before the 50761.5 VWAP"
@@ -1263,20 +1279,20 @@
     {
      "id": "YM-4",
      "kind": "conditional",
-     "resolveAt": "antes de 07:15 CT",
+     "resolveAt": "antes de 15:00 CT",
      "text": {
-      "es": "si Globex no reabre o cotiza con menos de 10 pts de rango antes de las 07:15 CT, extiende a 2 de 2 confirmando el feriado completo",
-      "en": "if Globex doesn't reopen or trades under 10 pts of range before 07:15 CT, it extends to 2 of 2 confirming the full holiday"
+      "es": "si Globex no reabre o cotiza con menos de 25 pts de rango antes de las 15:00 CT, extiende a 3 de 3 corridas confirmando el feriado completo",
+      "en": "if Globex doesn't reopen or trades under 25 pts of range before 15:00 CT, it extends to 3 of 3 runs confirming the full holiday"
      }
     },
     {
      "id": "YM-5",
      "kind": "scenario",
-     "resolveAt": "cierre Londres 07:15 CT",
+     "resolveAt": "cierre NY 15:00 CT",
      "prob": 0.78,
      "text": {
-      "es": "ninguno de los dos escenarios (A fade VAH+maximo / B ruptura alcista) llega a activarse con un cierre 5m real antes de las 07:15 CT: Globex sigue sin mercado",
-      "en": "neither scenario (A VAH+high fade / B bullish breakout) activates with a real 5m close before 07:15 CT: Globex still has no market"
+      "es": "ninguno de los dos escenarios (A fade VAH+maximo / B ruptura alcista) llega a activarse con un cierre 5m real antes de las 15:00 CT: Globex sigue sin mercado",
+      "en": "neither scenario (A VAH+high fade / B bullish breakout) activates with a real 5m close before 15:00 CT: Globex still has no market"
      }
     }
    ],
@@ -1292,9 +1308,9 @@
      "confluence": 5,
      "distPts": 44.0,
      "distTicks": 44,
-     "winRate": 0.5467,
+     "winRate": 0.5125,
      "winSource": "symType",
-     "winN": 11,
+     "winN": 12.0,
      "n": 2,
      "tcl": "contra",
      "role": "tactical",
@@ -1311,7 +1327,7 @@
       "maxContracts": 3
      },
      "play": {
-      "window": "01:30-07:15 CT",
+      "window": "08:30-15:00 CT",
       "trigger": {
        "es": "rechazo confirmado (cierre 5m de vuelta bajo 50918) al reintentar el cluster VAH+maximo del dia; exige volumen real",
        "en": "confirmed rejection (5m close back below 50918) on a retest of the VAH+today's-high cluster; needs real volume"
@@ -1336,18 +1352,18 @@
     50421.45
    ],
    "expectedMove": {
-    "low": 245.24,
-    "base": 325.15,
-    "high": 440.88,
-    "lowTk": 245,
-    "baseTk": 325,
-    "highTk": 441,
+    "low": 379.51,
+    "base": 574.9,
+    "high": 849.19,
+    "lowTk": 380,
+    "baseTk": 575,
+    "highTk": 849,
     "dayBudget": 835.0,
     "dayUsed": 0,
     "dayUsedPct": 0,
     "dayRemaining": 835.0,
     "flag": "EXPANSION",
-    "mult": 1.18,
+    "mult": 1.53,
     "underCal": null
    },
    "keyLevels": [
@@ -1457,8 +1473,8 @@
      "en": "short CONTINUATION (day 2 of the flip)"
     },
     "note": {
-     "es": "mismo dia cerrado que en la pre-asia, sin vela nueva que lo ponga a prueba",
-     "en": "same closed day as in pre-asia, no new candle to test it"
+     "es": "mismo dia cerrado que en pre-asia y pre-london, sin vela nueva que lo ponga a prueba",
+     "en": "same closed day as in pre-asia and pre-london, no new candle to test it"
     }
    },
    "gap": {
@@ -1492,32 +1508,32 @@
    "whipsawRisk": {
     "score": 0.4,
     "note": {
-     "es": "el corto nace de un giro reciente y el ultimo dato real ya mostro una barrida+reclaim alcista en los minimos: dos lecturas en pugna, mas incertidumbre que un dia normal, encima de 13h sin mercado",
-     "en": "the short comes from a recent flip and the last real data already showed a bullish sweep+reclaim at the lows: two readings fighting each other, more uncertainty than a normal day, on top of 13h with no market"
+     "es": "el corto nace de un giro reciente y el ultimo dato real ya mostro una barrida+reclaim alcista en los minimos: dos lecturas en pugna, mas incertidumbre que un dia normal, encima de mas de 19h sin mercado",
+     "en": "the short comes from a recent flip and the last real data already showed a bullish sweep+reclaim at the lows: two readings fighting each other, more uncertainty than a normal day, on top of over 19h with no market"
     }
    },
    "thesisAlign": {
     "state": "ALIGN",
     "daysHeld": 1,
     "note": {
-     "es": "estructura NEUTRAL (precio pegado a VAL/EMA50/IBL, sin volumen para resolver); el corto de dia 1 sigue vivo porque no se ha recuperado 81.83, y sin sesion real esta madrugada tampoco se ha puesto a prueba",
-     "en": "NEUTRAL structure (price pinned to VAL/EMA50/IBL, no volume to resolve it); the day-1 short is still alive because 81.83 hasn't been recovered, and with no real session this morning it hasn't been tested either"
+     "es": "estructura NEUTRAL (precio pegado a VAL/EMA50/IBL, sin volumen para resolver); el corto de dia 1 sigue vivo porque no se ha recuperado 81.83, y sin sesion real tampoco en NY se ha puesto a prueba",
+     "en": "NEUTRAL structure (price pinned to VAL/EMA50/IBL, no volume to resolve it); the day-1 short is still alive because 81.83 hasn't been recovered, and with no real session in NY either it hasn't been tested"
     }
    },
    "counterCase": {
-    "es": "bajista pese al rebote de ayer: COT crowded-short extremo (percentil 1 de 3 anos) es combustible de corto cubriendose, no de un cambio real de tesis, y el precio sigue sin recuperar 81.83 (EMA50 1h, la invalidacion); GIRA seria exagerar un reclaim de un dia en una cuenta donde el edge es ir CON el sesgo de mayor peso -- lo mantengo: el corto de fondo sigue vivo, el reclaim de ayer fue tactico y 13h sin mercado no lo han puesto a prueba",
-    "en": "bearish despite yesterday's bounce: extreme crowded-short COT (1st percentile of 3 years) is short-covering fuel, not a real thesis change, and price still hasn't recovered 81.83 (1h EMA50, the invalidation); flipping would overread a one-day reclaim on an account where the edge is going WITH the heavier bias -- I'll keep it: the base short is still alive, yesterday's reclaim was tactical and 13h with no market haven't tested it"
+    "es": "bajista pese al rebote de ayer: COT crowded-short extremo (percentil 1 de 3 anos) es combustible de corto cubriendose, no de un cambio real de tesis, y el precio sigue sin recuperar 81.83 (EMA50 1h, la invalidacion); lo mantengo: el corto de fondo sigue vivo, el reclaim de ayer fue tactico y mas de 19h sin mercado no lo han puesto a prueba",
+    "en": "bearish despite yesterday's bounce: extreme crowded-short COT (1st percentile of 3 years) is short-covering fuel, not a real thesis change, and price still hasn't recovered 81.83 (1h EMA50, the invalidation); I'll keep it: the base short is still alive, yesterday's reclaim was tactical and over 19h with no market haven't tested it"
    },
    "verdict": {
     "signal": "AVOID",
     "reason": {
-     "es": "el unico setup a tiro (rebote largo en 80.24-80.45, IBL/ONL+FVG5m) sigue yendo CONTRA el sesgo de mayor peso (corto de dia 1 confirmado el 23-dic, con COT crowded-short de combustible, no de cambio de tesis); sumale 13h sin una sola vela nueva y sin ventana de sesion real en Londres: no es ni el corto ni el rebote, sigue siendo AVOID",
-     "en": "the only setup in reach (a long bounce at 80.24-80.45, IBL/ONL+5m FVG) still runs AGAINST the heavier bias (the day-1 short confirmed on Dec 23, with crowded-short COT as fuel, not a thesis change); add 13h with not one new candle and no real session window in London: it's neither the short nor the bounce, still AVOID"
+     "es": "el unico setup a tiro (rebote largo en 80.24-80.45, IBL/ONL+FVG5m) sigue yendo CONTRA el sesgo de mayor peso (corto de dia 1 confirmado el 23-dic, con COT crowded-short de combustible, no de cambio de tesis); es ademas un sweep/reclaim, tope B por regla dura mientras zoneEdge no muestre avgR>0 con n>=15 (ahora winRate 36% symType winN 8, aun mas debil); sumale mas de 19h sin una sola vela nueva y sin ventana de sesion real en NY: no es ni el corto ni el rebote, sigue siendo AVOID",
+     "en": "the only setup in reach (a long bounce at 80.24-80.45, IBL/ONL+5m FVG) still runs AGAINST the heavier bias (the day-1 short confirmed on Dec 23, with crowded-short COT as fuel, not a thesis change); it's also a sweep/reclaim, capped at B by hard rule until zoneEdge shows avgR>0 with n>=15 (now 36% winRate symType winN 8, even weaker); add over 19h with not one new candle and no real session window in NY: it's neither the short nor the bounce, still AVOID"
     }
    },
    "context": {
-    "es": "sin vela nueva desde el cierre anticipado de ayer (80.89, 55% de su rango 80.24-81.43). Estructura ahora: precio 80.58 bajo VAL 80.55... no, apenas por encima, pegado a EMA20/POC/EMA50/IBL/VWAP en un rango de 0.03-0.24pts, sin resolucion clara: biasSession pasa a NEUTRAL. El unico setup con estructura real (el reclaim tactico 80.24-80.45) sigue CONTRA el corto de dia 1 ya confirmado: misma tension que en Asia, sin que el feriado haya dejado resolverla.",
-    "en": "no new candle since yesterday's early close (80.89, 55% of its 80.24-81.43 range). Structure now: price at 80.58, pinned to EMA20/POC/EMA50/IBL/VWAP within a 0.03-0.24pt band, with no clear resolution: biasSession moves to NEUTRAL. The only setup with real structure (the tactical 80.24-80.45 reclaim) still runs AGAINST the already-confirmed day-1 short: same tension as in Asia, with the holiday leaving it unresolved."
+    "es": "sin vela nueva desde el cierre anticipado de ayer (80.89, 55% de su rango). Estructura igual que en Londres: precio 80.58 pegado a EMA20/POC/EMA50/IBL/VWAP, sin resolucion clara: biasSession sigue NEUTRAL. El unico setup con estructura real (el reclaim tactico 80.24-80.45) sigue CONTRA el corto de dia 1 ya confirmado, y su winRate symType en NY baja a 36% (winN 8): misma tension que en Asia y Londres, sin que el feriado haya dejado resolverla.",
+    "en": "no new candle since yesterday's early close (80.89, 55% of its range). Structure same as in London: price at 80.58, pinned to EMA20/POC/EMA50/IBL/VWAP, with no clear resolution: biasSession stays NEUTRAL. The only setup with real structure (the tactical 80.24-80.45 reclaim) still runs AGAINST the already-confirmed day-1 short, and its symType win rate in NY drops to 36% (winN 8): same tension as in Asia and London, with the holiday leaving it unresolved."
    },
    "scenarioA": {
     "text": {
@@ -1560,16 +1576,16 @@
     {
      "id": "CL-1",
      "kind": "range",
-     "resolveAt": "cierre Londres 07:15 CT",
+     "resolveAt": "cierre NY 15:00 CT",
      "text": {
-      "es": "rango de Londres entre 0.05 y 0.30 pts, muy por debajo de la base normal (1.71p) si sigue sin volumen",
-      "en": "London range between 0.05 and 0.30 pts, well below the normal base (1.71p) if it stays volume-less"
+      "es": "rango de NY entre 0.10 y 0.40 pts, muy por debajo de la base normal (1.4p) si sigue sin volumen",
+      "en": "NY range between 0.10 and 0.40 pts, well below the normal base (1.4p) if it stays volume-less"
      }
     },
     {
      "id": "CL-2",
      "kind": "direction",
-     "resolveAt": "cierre Londres",
+     "resolveAt": "cierre NY",
      "prob": 0.45,
      "text": {
       "es": "sin lectura de conviccion real: si hay volumen, ligera ventaja al rebote largo tactico sobre el corto, pero el corto sigue siendo el sesgo de mayor peso",
@@ -1579,7 +1595,7 @@
     {
      "id": "CL-3",
      "kind": "level_first",
-     "resolveAt": "cierre Londres",
+     "resolveAt": "cierre NY",
      "text": {
       "es": "toca primero el POC 80.78 que el minimo de ayer 80.24",
       "en": "touches the 80.78 POC before yesterday's 80.24 low"
@@ -1597,11 +1613,11 @@
     {
      "id": "CL-5",
      "kind": "scenario",
-     "resolveAt": "cierre Londres 07:15 CT",
+     "resolveAt": "cierre NY 15:00 CT",
      "prob": 0.78,
      "text": {
-      "es": "ninguno de los dos escenarios (A rebote tactico / B perdida de 80.24) llega a activarse con un cierre real antes de las 07:15 CT: Globex sigue sin mercado",
-      "en": "neither scenario (A tactical bounce / B losing 80.24) activates with a real close before 07:15 CT: Globex still has no market"
+      "es": "ninguno de los dos escenarios (A rebote tactico / B perdida de 80.24) llega a activarse con un cierre real antes de las 15:00 CT: Globex sigue sin mercado",
+      "en": "neither scenario (A tactical bounce / B losing 80.24) activates with a real close before 15:00 CT: Globex still has no market"
      }
     }
    ],
@@ -1617,9 +1633,9 @@
      "confluence": 5,
      "distPts": 0.34,
      "distTicks": 34,
-     "winRate": 0.4107,
-     "winSource": "type",
-     "winN": 26.0,
+     "winRate": 0.36,
+     "winSource": "symType",
+     "winN": 8.0,
      "n": 4,
      "tcl": "contra",
      "role": "watch",
@@ -1650,7 +1666,7 @@
       "maxContracts": 2
      },
      "play": {
-      "window": "01:30-07:15 CT",
+      "window": "08:30-15:00 CT",
       "trigger": {
        "es": "reclaim ya en marcha de 80.24 (IBL/ONL) con cierre 5m sobre 80.45; contra el sesgo de mayor peso, por eso AVOID y no un GO largo",
        "en": "reclaim already underway from 80.24 (IBL/ONL) with a 5m close above 80.45; against the heavier bias, which is why this is AVOID and not a long GO"
@@ -1675,18 +1691,18 @@
     81.89
    ],
    "expectedMove": {
-    "low": 1.2,
-    "base": 1.71,
-    "high": 1.94,
-    "lowTk": 120,
-    "baseTk": 171,
-    "highTk": 194,
+    "low": 1.22,
+    "base": 1.4,
+    "high": 1.87,
+    "lowTk": 122,
+    "baseTk": 140,
+    "highTk": 187,
     "dayBudget": 3.22,
     "dayUsed": 0,
     "dayUsedPct": 0,
     "dayRemaining": 3.22,
     "flag": "EXPANSION",
-    "mult": 1.77,
+    "mult": 0.87,
     "underCal": null
    },
    "keyLevels": [
@@ -1786,24 +1802,24 @@
  },
  "dayThesis": {
   "NQ": {
-   "es": "Dia 7 del largo, sin una sola vela nueva en 13h: Globex no reabrio en toda la Asia de esta noche, confirma el feriado completo. Londres entra igual: techo VAH+IBH 28379-28389.50 referencia de fade, pero baja de A+ a B en el repunteo, WAIT por falta de ventana real.",
-   "en": "Day 7 of the long, not a single new candle in 13h: Globex never reopened through tonight's Asia window, confirming the full holiday. London starts the same way: VAH+IBH 28379-28389.50 ceiling stays the fade reference, but drops from A+ to B on the re-score, WAIT for lack of a real window."
+   "es": "Dia 7 del largo, sin una sola vela nueva en mas de 19h: Globex no reabrio ni en Asia ni en Londres, confirma el feriado completo (3/3). NY entra igual: techo VAH+IBH 28379-28389.50 vuelve de B a A+ en el re-score (winRate 43%), pero WAIT por falta de ventana real.",
+   "en": "Day 7 of the long, not a single new candle in over 19h: Globex never reopened through Asia or London, confirming the full holiday (3/3). NY starts the same way: VAH+IBH 28379-28389.50 ceiling goes back from B to A+ on the re-score (43% win rate), but WAIT for lack of a real window."
   },
   "ES": {
-   "es": "Dia 5 del largo, mismo 13h sin vela nueva. Londres: estructura ahora LONG (precio sobre IBH/VWAP/EMAs), la zona fade hoy-alto+VAH+FVG4h 7499.75-7504.75 sube de B a A+ en el repunteo pero el R:R sigue en 1.46, bajo el piso de 1.5. WAIT.",
-   "en": "Day 5 of the long, same 13h with no new candle. London: structure now LONG (price above IBH/VWAP/EMAs), the fade today's-high+VAH+4h-FVG zone 7499.75-7504.75 goes from B to A+ on the re-score but the R:R stays at 1.46, under the 1.5 floor. WAIT."
+   "es": "Dia 5 del largo, mismo feriado completo confirmado (3/3). NY entra con la zona fade hoy-alto+VAH+FVG4h 7499.75-7504.75 todavia A+ pero R:R 1.46 bajo el piso: WAIT, sin gatillo que confirmar.",
+   "en": "Day 5 of the long, same full holiday confirmed (3/3). NY enters with the today's-high+VAH+4h-FVG fade zone 7499.75-7504.75 still A+ but a 1.46 R:R under the floor: WAIT, no trigger to confirm."
   },
   "GC": {
-   "es": "Dia 10 del corto de fondo, mismo 13h sin vela nueva. El techo 3671.4-3677.6 (VAH+maximo+iFVG 15m, 13 toques sin mecha) sigue siendo la zona mas limpia de los cinco, A+ del metodo, estructura ahora NEUTRAL. WAIT por falta de ventana real.",
-   "en": "Day 10 of the base short, same 13h with no new candle. The 3671.4-3677.6 ceiling (VAH+high+15m iFVG, 13 touches without a wick) is still the cleanest zone of the five, an A+ of the method, structure now NEUTRAL. WAIT for lack of a real window."
+   "es": "Dia 10 del corto, feriado completo confirmado (3/3). NY entra con el techo VAH+maximo+iFVG 3671.4-3677.6 como la zona mas limpia de los 5 (A+, 13 toques sin mecha), pero sin volumen real: WAIT.",
+   "en": "Day 10 of the short, full holiday confirmed (3/3). NY enters with the VAH+high+iFVG ceiling 3671.4-3677.6 as the cleanest zone of the five (A+, 13 touches no wick), but with no real volume: WAIT."
   },
   "YM": {
-   "es": "Dia 2 de la tesis reescrita, mismo 13h sin vela nueva. Estructura ahora LONG, ya sobre el IBH: la lectura mas direccional de los 5 esta madrugada. Fade A+ VAH+maximo 50918-50921 sigue en pie si vuelve el volumen. WAIT por falta de ventana real.",
-   "en": "Day 2 of the rewritten thesis, same 13h with no new candle. Structure now LONG, already above the IBH: the most directional read of the 5 tonight. The A+ VAH+high fade 50918-50921 still stands if volume returns. WAIT for lack of a real window."
+   "es": "Dia 2 de la tesis reescrita, feriado completo confirmado (3/3). NY entra con el fade A+ VAH+maximo 50918-50921 intacto, estructura LONG la mas direccional de los 5, pero sin gatillo: WAIT.",
+   "en": "Day 2 of the rewritten thesis, full holiday confirmed (3/3). NY enters with the A+ VAH+high fade 50918-50921 intact, LONG structure the most directional of the five, but no trigger: WAIT."
   },
   "CL": {
-   "es": "Dia 2 del corto nuevo, mismo 13h sin vela nueva. Estructura NEUTRAL, pegada a VAL/EMA50/IBL. El unico setup a tiro (rebote largo) sigue CONTRA el corto ya confirmado: AVOID, sin resolver por el feriado.",
-   "en": "Day 2 of the new short, same 13h with no new candle. NEUTRAL structure, pinned to VAL/EMA50/IBL. The only setup in reach (a long bounce) still runs AGAINST the already-confirmed short: AVOID, left unresolved by the holiday."
+   "es": "Dia 2 del corto nuevo, feriado completo confirmado (3/3). NY entra con el unico setup a tiro (rebote 80.24-80.45) todavia CONTRA el sesgo de mayor peso y su winRate symType cae a 36% (winN 8): sigue AVOID.",
+   "en": "Day 2 of the new short, full holiday confirmed (3/3). NY enters with the only setup in reach (the 80.24-80.45 bounce) still AGAINST the heavier bias and its symType win rate dropping to 36% (winN 8): still AVOID."
   }
  },
  "alertLevels": [
@@ -1820,6 +1836,21 @@
    "label": {
     "es": "A+ fade techo VAH/maximo · corto a favor (feriado continuo: solo referencia)",
     "en": "A+ VAH/high ceiling fade · short with bias (holiday continues: reference only)"
+   }
+  },
+  {
+   "sym": "NQ",
+   "price": 28381.4,
+   "band": [
+    28379.25,
+    28383.5
+   ],
+   "dir": "SHORT",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "A+ fade VAH+IBH (vuelve de B) · corto a favor, feriado continuo",
+    "en": "A+ VAH+IBH fade (back from B) · short with bias, holiday continues"
    }
   },
   {
@@ -1848,23 +1879,8 @@
    "kind": "zoneA",
    "verdict": "WAIT",
    "label": {
-    "es": "A+ fade hoy-alto+VAH+FVG4h (sube de B) · R:R 1.46, bajo el piso",
-    "en": "A+ today's-high+VAH+4h-FVG fade (upgraded from B) · 1.46 R:R, under the floor"
-   }
-  },
-  {
-   "sym": "NQ",
-   "price": 28381.4,
-   "band": [
-    28379.25,
-    28383.5
-   ],
-   "dir": "SHORT",
-   "kind": "zoneA",
-   "verdict": "WAIT",
-   "label": {
-    "es": "B fade VAH+IBH (baja de A+) · corto a favor, feriado continuo",
-    "en": "B VAH+IBH fade (downgraded from A+) · short with bias, holiday continues"
+    "es": "A+ fade hoy-alto+VAH+FVG4h · R:R 1.46, bajo el piso",
+    "en": "A+ today's-high+VAH+4h-FVG fade · 1.46 R:R, under the floor"
    }
   },
   {
@@ -1941,23 +1957,25 @@
  "reviewYesterday": "2026-12-24",
  "summary": {
   "es": [
-   "feriado de Navidad confirmado: Globex no reabrio en 13h, ni una vela nueva desde el cierre anticipado de ayer; Londres entra sin mercado real tampoco",
-   "NQ: WAIT, techo VAH+IBH 28379-28383.5 baja de A+ a B en Londres (winRate 39%), estructura NEUTRAL",
-   "ES: WAIT, zona hoy-alto+VAH+FVG4h 7499.75-7504.75 sube de B a A+ pero R:R 1.46 sigue bajo el piso; estructura LONG",
+   "feriado de Navidad confirmado 3/3: Globex no reabrio en mas de 19h, ni una vela nueva desde el cierre anticipado de ayer; NY entra sin mercado real tampoco",
+   "NQ: WAIT, techo VAH+IBH 28379-28383.5 vuelve de B a A+ en NY (winRate 43%), estructura NEUTRAL",
+   "ES: WAIT, zona hoy-alto+VAH+FVG4h 7499.75-7504.75 sigue A+ pero R:R 1.46 bajo el piso; estructura LONG",
    "GC: WAIT, techo VAH+maximo+iFVG 3671.4-3677.6 (A+, 13 toques sin mecha) sigue el mas limpio; estructura NEUTRAL",
    "YM: WAIT, fade A+ VAH+maximo 50918-50921; estructura LONG, la mas direccional de los 5",
    "CL: AVOID, el unico setup (rebote largo) sigue contra el corto de dia 1 ya confirmado; estructura NEUTRAL",
    "mas limpio: GC",
+   "titular fresco Trump/chips a China (39 min, afecta NQ, risk-off): sube el riesgo macro a MEDIO, sin efecto real hoy sin mercado",
    "limite $1000 por cuenta (extremo bajo): maxContracts ya viene calculado por zona, ES sale en 1 por el R:R apretado"
   ],
   "en": [
-   "Christmas holiday confirmed: Globex didn't reopen in 13h, not one new candle since yesterday's early close; London starts with no real market either",
-   "NQ: WAIT, the VAH+IBH ceiling 28379-28383.5 drops from A+ to B in London (39% win rate), structure NEUTRAL",
-   "ES: WAIT, the today's-high+VAH+4h-FVG zone 7499.75-7504.75 goes from B to A+ but the 1.46 R:R stays under the floor; structure LONG",
+   "Christmas holiday confirmed 3/3: Globex didn't reopen in over 19h, not one new candle since yesterday's early close; NY starts with no real market either",
+   "NQ: WAIT, the VAH+IBH ceiling 28379-28383.5 goes back from B to A+ in NY (43% win rate), structure NEUTRAL",
+   "ES: WAIT, the today's-high+VAH+4h-FVG zone 7499.75-7504.75 is still A+ but the 1.46 R:R stays under the floor; structure LONG",
    "GC: WAIT, the VAH+high+15m-iFVG ceiling 3671.4-3677.6 (A+, 13 touches no wick) is still the cleanest; structure NEUTRAL",
    "YM: WAIT, A+ VAH+high fade 50918-50921; structure LONG, the most directional of the 5",
    "CL: AVOID, the only setup (a long bounce) still runs against the already-confirmed day-1 short; structure NEUTRAL",
    "cleanest: GC",
+   "fresh Trump/China-chips headline (39 min old, affects NQ, risk-off): bumps macro risk to MEDIUM, no real effect today with no market",
    "$1000 per-account limit (low end): maxContracts is already computed per zone, ES comes out at 1 on the tight R:R"
   ]
  }
