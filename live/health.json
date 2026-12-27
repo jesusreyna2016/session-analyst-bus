@@ -1,72 +1,70 @@
 {
- "checkedAt": "2026-12-27T15:33:29Z",
- "status": "warn",
+ "checkedAt": "2026-12-27T23:31:45Z",
+ "status": "ok",
  "snapshot": {
-  "builtAt": "2026-12-27T15:30:41.476Z",
-  "ageMin": 3,
+  "builtAt": "2026-12-27T23:30:40.358Z",
+  "ageMin": 1,
   "state": "OK"
  },
  "webhook": {
-  "lastSeenMin": 4127,
-  "state": "silencioso"
+  "lastSeenMin": 2,
+  "state": "ok"
  },
  "news": {
-  "ageMin": 33,
+  "ageMin": 1,
   "count": 4,
   "state": "ok"
  },
  "sa": {
-  "lastRun": "2026-12-26T16:16:00Z",
-  "runType": "weekly",
-  "lateBy": 16
+  "lastRun": "2026-12-27T22:16:35Z",
+  "runType": "pre-asia",
+  "lateBy": 12
  },
  "sources": {
   "NQ": {
-   "orb": { "ageMin": 4157, "state": "dead" },
-   "feed": { "ageMin": 4157, "state": "dead" },
-   "regime": { "ageMin": 4183, "state": "dead" },
-   "trendcl": { "ageMin": 4162, "state": "dead" }
+   "orb": { "ageMin": 2, "state": "fresh" },
+   "feed": { "ageMin": 2, "state": "fresh" },
+   "regime": { "ageMin": 27, "state": "fresh" },
+   "trendcl": { "ageMin": 32, "state": "fresh" }
   },
   "ES": {
-   "orb": { "ageMin": 4157, "state": "dead" },
-   "feed": { "ageMin": 4157, "state": "dead" },
-   "regime": { "ageMin": 4183, "state": "dead" },
-   "trendcl": { "ageMin": 4173, "state": "dead" }
+   "orb": { "ageMin": 2, "state": "fresh" },
+   "feed": { "ageMin": 2, "state": "fresh" },
+   "regime": { "ageMin": 27, "state": "fresh" },
+   "trendcl": { "ageMin": 27, "state": "fresh" }
   },
   "YM": {
-   "orb": { "ageMin": 4157, "state": "dead" },
-   "feed": { "ageMin": 4157, "state": "dead" },
-   "regime": { "ageMin": 4163, "state": "dead" },
-   "trendcl": { "ageMin": 4173, "state": "dead" }
+   "orb": { "ageMin": 2, "state": "fresh" },
+   "feed": { "ageMin": 2, "state": "fresh" },
+   "regime": { "ageMin": 6, "state": "fresh" },
+   "trendcl": { "ageMin": 32, "state": "fresh" }
   },
   "GC": {
-   "orb": { "ageMin": 4127, "state": "dead" },
-   "feed": { "ageMin": 4127, "state": "dead" },
-   "regime": { "ageMin": 4153, "state": "dead" },
-   "trendcl": { "ageMin": 4173, "state": "dead" }
+   "orb": { "ageMin": 2, "state": "fresh" },
+   "feed": { "ageMin": 2, "state": "fresh" },
+   "regime": { "ageMin": 27, "state": "fresh" },
+   "trendcl": { "ageMin": 31, "state": "fresh" }
   },
   "CL": {
-   "orb": { "ageMin": 4127, "state": "dead" },
-   "feed": { "ageMin": 4127, "state": "dead" },
-   "regime": { "ageMin": 4148, "state": "dead" },
-   "trendcl": { "ageMin": 4148, "state": "dead" }
+   "orb": { "ageMin": 2, "state": "fresh" },
+   "feed": { "ageMin": 2, "state": "fresh" },
+   "regime": { "ageMin": 27, "state": "fresh" },
+   "trendcl": { "ageMin": 19, "state": "fresh" }
   }
  },
  "scalp": {
-  "ingestMin": 3,
-  "snapshotMin": 32,
+  "ingestMin": 2,
+  "snapshotMin": 31,
   "state": "ok"
  },
  "pushes": {
-  "counts": { "present": 9, "pending": 1 },
+  "counts": { "present": 8, "pending": 1 },
   "missing": [],
   "duplicated": []
  },
- "issues": [
-  "feed/orb/regime/trendcl@GC,CL,NQ,ES,YM dead (4127-4183 min) y webhook silencioso (4127 min) por feriado de Navidad fundido con cierre de fin de semana, no fallo de pipeline"
- ],
+ "issues": [],
  "note": {
-  "es": "Ronda 09:30 CT de domingo (esta franja vigila pre-ny, pero solo lun-vie: hoy domingo no le tocaba nada, sin auto-reparacion). Snapshot fresco (3 min), cripto fresca (scalp ingest 3 min, snapshot 32 min) y news fresca (33 min, 4 eventos): Netlify sigue construyendo con normalidad, descartando la causa conocida de creditos Netlify agotados (2026-12-07) porque ahi snapshot/cripto tambien se habrian detenido. Los 5 futuros (GC/NQ/ES/YM/CL) y el webhook TradingView siguen sin datos nuevos desde ~17:50-18:46 UTC del 24-dic, ya 68.8-69.7 h congelados: mismo patron de feriado de Navidad fundido con cierre de fin de semana visto en todas las rondas anteriores, toda la franja cae junta, nada nuevo que exija revisar un indicador puntual en TradingView. PDH/PDL de los 5 simbolos coinciden feed vs orb en los 5: no esta 'frozen' en el sentido de indicador trabado, solo sin velas nuevas por mercado cerrado. status=warn, no down, por la relajacion de finde (snapshot no lleva >24h). check_pushes limpio: 0 issues, 0 duplicados, 9 presentes y solo este watchdog pendiente (el propio); ninguna rutina de plan ni weekly/zonas/crypto-ny/crypto-close falto su push en las ultimas 26h. SA mas reciente sigue siendo weekly de 2026-12-26T16:16Z (16 min tarde), nada nuevo que rehacer hoy. Journal actualizado hace 10.9 h, dentro de umbral. Reachability OK: el foco (GC) trae verdict WAIT citando explicitamente que Globex sigue sin reabrir (4a corrida confirmandolo), zona mas limpia del complejo pero sin volumen real para gatillo. Sin notificacion: mismo patron de cierre ya visto y cubierto en rondas previas, nada nuevo que Jesus deba atender; reapertura esperada hoy domingo 17:00 CT (en unas 7-8 h), la ronda de 17:30 CT ya vigilara pre-asia (dom-vie).",
-  "en": "Sunday 09:30 CT round (this slot watches pre-ny, but weekdays only: nothing was due today, no auto-repair). Snapshot fresh (3 min), crypto fresh (scalp ingest 3 min, snapshot 32 min) and news fresh (33 min, 4 events): Netlify keeps building normally, ruling out the known Netlify-credits-exhausted cause (2026-12-07) since snapshot/crypto would have frozen too in that case. The 5 futures (GC/NQ/ES/YM/CL) and the TradingView webhook still have no new data since ~17:50-18:46 UTC on Dec 24, now 68.8-69.7h frozen: same Christmas-holiday-merged-with-weekend-closure pattern seen in every prior round, the whole slate drops together, nothing new warranting a TradingView indicator review. PDH/PDL match feed vs orb across all 5 symbols: not 'frozen' in the stuck-indicator sense, just no new candles because the market is closed. status=warn, not down, due to weekend relaxation (snapshot stays under 24h). check_pushes clean: 0 issues, 0 duplicates, 9 present and only this watchdog pending (itself); no plan routine, weekly, zones or crypto-ny/crypto-close missed its push in the last 26h. Latest SA run is still weekly from 2026-12-26T16:16Z (16 min late), nothing new to redo today. Journal updated 10.9h ago, within threshold. Reachability OK: focus symbol (GC) carries a WAIT verdict explicitly citing that Globex still hasn't reopened (4th run confirming it), cleanest zone of the complex but no real volume for a trigger. No notification: same closure pattern already seen and covered in prior rounds, nothing new for Jesus to act on; reopen expected today Sunday 17:00 CT (in roughly 7-8h), the 17:30 CT round will already be watching pre-asia (Sun-Fri)."
+  "es": "Todo fresco, snapshot 1 min. La tuberia se recupero por completo del congelamiento de feriado de Navidad + finde que arrastraban las ultimas 4 rondas: los 5 simbolos (NQ/ES/YM/GC/CL) vuelven con orb/feed a 2 min, regime 6-27 min y trendcl 19-32 min, todos frescos; webhook TradingView ok (2 min); PDH/PDL feed vs orb coinciden en los 5, nada frozen. Esta ronda de 17:30 CT vigilaba pre-asia (dom-vie): la corrida ya salio sola (commit 'sa pre-asia 2026-12-28' a las 22:28 UTC, heartbeat ok:true, ~12 min tarde vs cron 16:05 CT), sin necesidad de catch-up. check_pushes limpio: 0 issues, 0 duplicados, 8 presentes y solo este watchdog pendiente (el propio). Journal actualizado hace 18.9 h, dentro de umbral. Reachability OK: ningun zones[0] con ratio>0.9 inalcanzable entre los 5 instrumentos del plan de pre-asia. Scalp CC ok (ingest 2 min, snapshot 31 min). Sin notificacion: todo normal, nada que Jesus deba atender.",
+  "en": "All fresh, snapshot 1 min. The pipeline fully recovered from the Christmas-holiday+weekend freeze seen in the last 4 rounds: all 5 symbols (NQ/ES/YM/GC/CL) are back with orb/feed at 2 min, regime 6-27 min and trendcl 19-32 min, all fresh; TradingView webhook ok (2 min); feed vs orb PDH/PDL match across all 5, nothing frozen. This 17:30 CT round was watching pre-asia (Sun-Fri): the run already went out on its own (commit 'sa pre-asia 2026-12-28' at 22:28 UTC, heartbeat ok:true, ~12 min late vs the 16:05 CT cron), no catch-up needed. check_pushes clean: 0 issues, 0 duplicates, 8 present and only this watchdog pending (itself). Journal updated 18.9h ago, within threshold. Reachability OK: no zones[0] with ratio>0.9 unreachable among the 5 instruments in the pre-asia plan. Scalp CC ok (ingest 2 min, snapshot 31 min). No notification: everything normal, nothing for Jesus to act on."
  }
 }
