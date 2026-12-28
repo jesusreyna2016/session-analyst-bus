@@ -1,39 +1,7 @@
 {
  "schema": "crypto-state-1",
- "updatedAt": "2026-12-27T01:45:00Z",
+ "updatedAt": "2026-12-28T01:30:00Z",
  "runs": [
-  {
-   "plan": "2026-12-04-close",
-   "graded": {
-    "predictions": {
-     "hit": 3,
-     "miss": 1,
-     "unresolved": 0
-    },
-    "zones": {
-     "worked": 1,
-     "failed": 0,
-     "untouched": 3,
-     "unresolved": 0
-    }
-   }
-  },
-  {
-   "plan": "2026-12-06-close",
-   "graded": {
-    "predictions": {
-     "hit": 2,
-     "miss": 2,
-     "unresolved": 0
-    },
-    "zones": {
-     "worked": 0,
-     "failed": 2,
-     "untouched": 2,
-     "unresolved": 0
-    }
-   }
-  },
   {
    "plan": "2026-12-06-ny",
    "graded": {
@@ -641,16 +609,48 @@
      "unresolved": 0
     }
    }
+  },
+  {
+   "plan": "2026-12-27-close",
+   "graded": {
+    "predictions": {
+     "hit": 2,
+     "miss": 2,
+     "unresolved": 0
+    },
+    "zones": {
+     "worked": 1,
+     "failed": 0,
+     "untouched": 2,
+     "unresolved": 0
+    }
+   }
+  },
+  {
+   "plan": "2026-12-27-ny",
+   "graded": {
+    "predictions": {
+     "hit": 2,
+     "miss": 2,
+     "unresolved": 0
+    },
+    "zones": {
+     "worked": 0,
+     "failed": 1,
+     "untouched": 1,
+     "unresolved": 1
+    }
+   }
   }
  ],
  "scorecard": {
   "predictions": {
-   "n": 356,
-   "hit": 114
+   "n": 364,
+   "hit": 118
   },
   "zones": {
-   "n": 361,
-   "worked": 86
+   "n": 363,
+   "worked": 87
   },
   "byTcl": {
    "favor": {
@@ -658,17 +658,17 @@
     "worked": 27
    },
    "contra": {
-    "n": 100,
-    "worked": 18
+    "n": 101,
+    "worked": 19
    }
   },
   "bySym": {
    "ETHUSDT": {
-    "n": 188,
-    "worked": 42
+    "n": 189,
+    "worked": 43
    },
    "BTCUSDT": {
-    "n": 173,
+    "n": 174,
     "worked": 44
    }
   },
@@ -678,16 +678,16 @@
     "worked": 0
    },
    "funding=shorts-crowded": {
-    "n": 147,
-    "worked": 32
+    "n": 148,
+    "worked": 33
    },
    "funding=neutral": {
-    "n": 214,
+    "n": 215,
     "worked": 54
    },
    "fg=fear": {
-    "n": 355,
-    "worked": 86
+    "n": 357,
+    "worked": 87
    },
    "fg=neutral": {
     "n": 2,
@@ -698,12 +698,12 @@
     "worked": 0
    },
    "dvol=up": {
-    "n": 146,
+    "n": 147,
     "worked": 30
    },
    "dvol=down": {
-    "n": 129,
-    "worked": 33
+    "n": 130,
+    "worked": 34
    },
    "gap=above": {
     "n": 46,
@@ -714,12 +714,12 @@
     "worked": 9
    },
    "gap=none": {
-    "n": 265,
-    "worked": 67
+    "n": 267,
+    "worked": 68
    },
    "headline=hack": {
-    "n": 199,
-    "worked": 53
+    "n": 201,
+    "worked": 54
    },
    "headline=etf": {
     "n": 55,
@@ -734,15 +734,15 @@
     "worked": 12
    },
    "liq=longs": {
-    "n": 23,
-    "worked": 8
+    "n": 24,
+    "worked": 9
    },
    "liq=shorts": {
     "n": 12,
     "worked": 2
    },
    "liq=mixed": {
-    "n": 28,
+    "n": 29,
     "worked": 9
    },
    "cbp=buy": {
@@ -750,16 +750,16 @@
     "worked": 0
    },
    "cbp=sell": {
-    "n": 54,
-    "worked": 14
+    "n": 56,
+    "worked": 15
    },
    "cbp=flat": {
     "n": 10,
     "worked": 5
    },
    "etf=in": {
-    "n": 25,
-    "worked": 6
+    "n": 27,
+    "worked": 7
    },
    "etf=out": {
     "n": 35,
@@ -774,12 +774,13 @@
     "worked": 2
    },
    "expiry=none": {
-    "n": 60,
-    "worked": 17
+    "n": 62,
+    "worked": 18
    }
   }
  },
  "notes": [
+  "2026-12-28: califique 2026-12-27 (grade_plans.py --crypto 2026-12-27, close y ny). Lunes UTC (domingo por la noche CT) que extendio la ruptura alcista del close anterior: el sesgo automatico corto fallo en las dos monedas las dos corridas (ETH -15.91 y +20.48 puntos movidos en contra, BTC -627.40 y +734.30). Las cuatro predicciones de texto (mismas en close y ny porque la ny no re-deriva) fueron 2/4 en cada corrida (4/8 en total): los dos pisos citados (PDL de antier, 1,552.07 ETH y 48,688.00 BTC) aguantaron toda la ventana en cierres de 15 minutos, pero los dos techos (PDH de antier, 1,594.13 ETH y 50,143.45 BTC) se rompieron con fuerza. Zonas del close: la venta B de ETH (sweep_onh, cluster IBH/ONH) funciono al segundo toque (rNeto 0.345); su compra B (bounce_val, cluster VAL/golden zone) quedo sin tocar. La venta A+ de BTC (fade_vah, cluster VAH/IBH/ONH) se rompio sin reclamar, descartada del marcador; su compra B quedo sin tocar. En la ny, la misma venta B de ETH se rompio sin reclamar esta vez (descartada); su compra B se toco y quedo abierta sin resolver en la ventana. La venta A+ de BTC (la misma del close) se toco y perdio (rNeto -1.176); su compra B quedo sin tocar. Marcador del dia: 1 de 2 zonas resueltas (no rotas, no abiertas) gano, 4 de 8 predicciones acertaron. Contexto de esas zonas: fondeo cargado de cortos en ETH en el close que volvio a neutral en la ny, BTC paso de neutral a cargado de cortos; miedo extremo sin cambio (16/100); volatilidad implicita bajando en el close y subiendo en la ny; sin hueco de CME; titular de hackeo en las dos corridas (Coinbase, Binance/WSJ); priores que aplicaban ese dia siguen muy por debajo de 40%: fondeo cargado de cortos ahora 148/33=22.3%, fondeo neutral 215/54=25.1%, miedo extremo 357/87=24.4%, volatilidad subiendo 147/30=20.4%, volatilidad bajando 130/34=26.2%, titular de hackeo 201/54=26.9%, ETH 189/43=22.8%, BTC 174/44=25.3% (el punto ciego de contexto se mantiene intacto con n grande en casi todas las claves). Hoy (lunes UTC, abre la semana cripto) el movimiento de 24 horas quedo casi plano (ETH FLAT +0.04%, BTC LONG debil +0.13%) y el checklist de tendencia perdio el veredicto en las dos monedas (v=0): ninguna zona puede ser A+ hoy (ETH por el movimiento FLAT, BTC porque su unica zona a favor es una barrida, excluida de A+ siempre). WAIT en las dos, conviccion baja, sin titular de hackeo fresco (los del fin de semana ya vencieron): riesgo de fondo BAJO. Minuta de la Fed el miercoles 30 de diciembre, va en la revision semanal de hoy.",
   "2026-12-27: califique 2026-12-26 (grade_plans.py --crypto 2026-12-26, close y ny). Viernes UTC (Boxing Day, jueves por la noche CT) que revirtio el impulso alcista del dia anterior: el sesgo automatico largo fallo en las dos monedas las dos corridas (ETH -15.05 y -0.16 puntos, BTC -629.43 y -26.91 puntos). Las cuatro predicciones de texto (mismas en close y ny porque la ny no re-deriva) fallaron las dos veces (0/4 en cada corrida, 0/8 en total): los dos pisos citados (PDL de ayer, 1,555.47 ETH y 49,100.00 BTC) se rompieron en cierres de 15 minutos dentro de la ventana del close (minimo de cierre 1,554.49 ETH, 48,795.61 BTC), asi que los techos tambien quedaron fuera de alcance. Zonas del close: la compra A+ de ETH (bounce_val, cluster VAL/zona dorada) se toco y perdio (rNeto -1.14); su venta B (fade_vah) quedo sin tocar. La compra A+ de BTC (retest_break, IBH roto/EMA200/FVG) tambien se toco y perdio (rNeto -1.13); su venta B quedo sin tocar. En la ny, la misma compra A+ de ETH (las zonas no se re-derivan) esta vez si funciono al reclamar el VAL (rNeto 0.79, unica ganadora del dia); la compra A+ de BTC se rompio sin reclamar (zona descartada del marcador) y las dos ventas B quedaron sin tocar. Marcador del dia: 1 de 3 zonas resueltas gano, 0 de 8 predicciones acerto. Contexto de esas zonas: fondeo neutral en las dos monedas en el close que paso a cargado de cortos en ETH en la ny (-0.0019%, BTC neutral); miedo extremo sin cambio (15/100 las dos corridas); volatilidad implicita bajando en las dos (67.27 y 66.65); sin hueco de CME (ultimo cierre no fue viernes); titular de hackeo en las dos corridas (Coinbase, Lido/Launchnodes); liquidaciones mixtas en las dos monedas; priores que aplicaban ese dia siguen muy por debajo de 40%: fondeo neutral ahora 214/54=25.2% (antes 212/54=25.5%), fondeo cargado de cortos 147/32=21.8% (antes 146/31=21.2%), miedo extremo 355/86=24.2%, volatilidad bajando 129/33=25.6%, sin hueco de CME 265/67=25.3%, titular de hackeo 199/53=26.6%, ETH 188/42=22.3%, BTC 173/44=25.4% (el punto ciego de contexto se mantiene intacto con n grande en casi todas las claves). Hoy (domingo 27 de diciembre UTC, sabado por la noche CT) ETH y BTC revierten el impulso: el movimiento de 24 horas se dio vuelta a ETH -0.68% y BTC -1.41%, las dos SHORT. ETH entra en conflicto: la venta que sigue al movimiento de 24 horas va en contra del checklist de tendencia (v=2 largo), y la compra que sigue al checklist va en contra del movimiento; ninguna puede ser A+ del metodo, las dos se quedan en B. BTC logra una zona de reversion A+ del metodo (regla 1c, confluencia 7, cluster VAH/IBH/maximo de la noche, dentro del 0.6% del precio, checklist sin veredicto v=0) pero la conviccion se queda baja por el mismo punto ciego de contexto: WAIT, no GO pese al A+. Dos titulares de hackeo nuevos dentro de 24 horas (Coinbase confirma 86M USD perdidos; reporte separado de 6,300M USD robados a Binance), ninguno propio de la red de ETH esta vez: riesgo de fondo ALTO en las dos monedas por igual, sin el peso extra de ayer hacia ETH. Sin evento de calendario de EE.UU. en la ventana de este plan; vencimiento de opciones de hoy chico en las dos monedas, no activa riskWindow.",
   "2026-12-26: califique 2026-12-25 (grade_plans.py --crypto 2026-12-25, close y ny). Jueves UTC de Navidad (miercoles por la noche CT) que extendio el impulso alcista del dia anterior en vez de corregirlo: el sesgo automatico largo acerto en las dos monedas las dos corridas (ETH +19.11 y +11.38 puntos, BTC +223.60 y +458.86 puntos). Las cuatro predicciones de texto (mismas en close y ny porque la ny no re-deriva) fueron 2/4 en cada corrida: los dos pisos citados (PDL de ayer, 1,521.53 ETH y 46,889.68 BTC) aguantaron toda la ventana en cierres de 15 minutos, pero los dos techos (PDH de ayer, 1,603.64 ETH y 49,964.84 BTC) se rompieron con fuerza, sin esperar al vencimiento de opciones de las 08:00 UTC ni al cierre de los mercados tradicionales. Zonas del close: la compra A+ de ETH (retest_break, cluster EMA200/EMA50/VWAP) funciono (r neto 0.57); su venta B (fade_vah) perdio sola (r neto -1.10). La compra A+ de BTC (pullback_cont) tambien funciono (r neto 1.30); su venta B (ib_fade) se rompio sin reclamar, zona descartada del marcador. En la ny, la compra A+ de ETH ya habia quedado atras sin tocar, pero su venta B (fade_vah, la misma del close) esta vez si funciono (r neto 0.52, unica ganadora de ETH ahi); la compra A+ de BTC volvio a funcionar (r neto 1.31) y su venta B perdio sola (r neto -1.10). Marcador del dia: 4 de 6 zonas resueltas ganaron, 4 de 8 predicciones acertaron. Contexto de esas zonas: fondeo neutral en el close (ETH 0.0024%, BTC 0.0029%) que paso a shorts-crowded de ETH en la ny (-0.001%, los cortos pagan) mientras BTC se quedo neutral; miedo extremo sin cambio (15/100 las dos corridas); volatilidad implicita subiendo en el close (71.45, +0.93%) y bajando en la ny (68.78, -1.07%); sin hueco de CME (el ultimo cierre no fue un viernes); titular de hackeo en las dos corridas (Butter Network en el close, protocolo chico; Coinbase en la ny, exchange grande, activo la regla dura de riesgo ALTO); liquidaciones mayoria largas en ETH en el close (74%) que se invirtieron a mayoria cortas en la ny (31% largos) con el tramo alcista; priores que aplicaban ese dia siguen muy por debajo de 40%: fondeo neutral ahora 212/54=25.5% (antes 209/52=24.9%), fondeo cargado de cortos 146/31=21.2% (antes 143/29=20.3%), miedo extremo 352/85=24.1%, volatilidad subiendo 146/30=20.5%, volatilidad bajando 126/32=25.4%, sin hueco de CME 262/66=25.2%, titular de hackeo 196/52=26.5%, ETH 186/41=22.0%, BTC 172/44=25.6% (el punto ciego de contexto se mantiene intacto con n grande en casi todas las claves). Hoy (viernes 26 de diciembre, Boxing Day, liquidez todavia mas fina de lo normal) ETH y BTC consolidan en rango tras la ruptura (las dos en regimen CHOP, dentro de su propia zona de no operar de hoy) con un movimiento de 24 horas mas moderado (ETH +1.43%, BTC +0.91%, las dos LONG). Las dos logran una zona de continuacion A+ del metodo (regla 1c) mas abajo, a 1.2% (ETH) y 0.3% (BTC) del precio, pero el precio todavia no llega: conviccion baja en las dos por el mismo punto ciego de contexto medido, WAIT, vigilando el retroceso con reclamo confirmado. Dos titulares de hackeo dentro de las ultimas 24 horas (Coinbase, exchange grande, hace 11.7 horas; Lido/Launchnodes, operador de staking de ETH, hace 3.4 horas) activan la regla dura de la seccion 1b: riesgo de fondo sube a ALTO, y el escenario bajista de ETH pesa mas que el de BTC por ser el segundo un protocolo propio de la red. Sin vencimiento grande de opciones hoy (el de las 08:00 UTC es chico, 29M ETH y 124M BTC) ni evento de calendario de EE.UU. en la ventana: sin riskWindow propio.",
   "2026-12-25: califique 2026-12-24 (grade_plans.py --crypto 2026-12-24, close y ny). Jueves UTC (miercoles por la noche CT, vispera de Navidad) que paso de un giro bajista sin calendario en el close a una ruptura alcista fuerte en las dos monedas tras el paquete de datos de EE.UU. de las 13:30 UTC (que salio caliente pero no freno un mercado de riesgo entero al alza: tregua comercial, petroleo mas barato, tecnologicas de IA) mas un short squeeze (79-85% de liquidaciones del lado corto): el sesgo automatico solo fue calificable en BTC en el close (corto, fallo, el precio ya giraba) y en los dos en la ny (ETH largo fallo por poco, BTC largo acerto con fuerza). Las cuatro predicciones de texto (mismas en close y ny porque la ny no re-deriva) fueron 2/4 en cada corrida: los dos pisos citados (PDL de ayer, 1,483.44 ETH y 46,132.61 BTC) aguantaron toda la ventana en cierres de 15 minutos, pero los dos techos (PDH de ayer, 1,549.80 ETH y 48,146.68 BTC) se rompieron con fuerza entre las 07:30 y las 09:30 UTC, antes incluso del dato de las 13:30. Zonas del close: la venta B de ETH (barrida del PDH 1,549-1,552) funciono (rNeto 0.66); su compra B (VAL) quedo sin tocar. La venta A+ de BTC (VAH de ayer, 47,430-47,500) se toco y perdio (rNeto -1.11); su compra B quedo sin tocar. En la ny las cuatro zonas ya estaban rotas por la ruptura o fuera de alcance (0 ganadoras de las que se podian tocar). Marcador del dia: 1 de 3 zonas resueltas gano, 4 de 8 predicciones acertaron. Contexto de esas zonas: fondeo neutral en las dos monedas en las dos corridas (sin cargar de ningun lado), miedo extremo (13 en el close, 13 en la ny), volatilidad implicita bajando frente al dia anterior en las dos corridas (sin dato de chg24h guardado para ese momento, estimado por nivel: 70.74 y 71.41, los dos por debajo del cierre del dia anterior), sin hueco de CME (gap=none, el ultimo cierre no fue un viernes), titular de regulacion (SEC/CFTC) en el close y ningun titular de hack/etf/regulacion que contara en la ny; priores que aplicaban ese dia siguen muy por debajo de 40%: fondeo neutral ahora 52/209=24.9% (antes 51/206=24.8%), miedo extremo 81/346=23.4%, volatilidad bajando 30/123=24.4%, sin hueco de CME 62/256=24.2%, titular de regulacion 13/50=26%, ETH 39/183=21.3%, BTC 42/169=24.9% (el punto ciego de contexto se mantiene intacto con n grande en casi todas las claves). Hoy (25 de diciembre, Navidad) ETH y BTC siguen el impulso alcista (BTC +4.70% y ETH +2.23% en 24 horas) y logran una zona A+ de continuacion del metodo cada uno (regla 1c, cluster de medias ya barrido y reclamado hace 40 minutos) pero el precio ya se alejo de ahi y el mismo punto ciego de contexto hunde la conviccion a baja: WAIT, vigilando el retroceso, no GO. Vencimiento grande de opciones a las 08:00 UTC: riskWindow 07:00-09:00 UTC. Titular de hackeo chico (Butter Network, ~3M USD, no es exchange grande ni protocolo de ETH): riesgo de fondo se queda en MEDIO.",
@@ -788,7 +789,6 @@
   "2026-12-22: califique 2026-12-21 (grade_plans.py --crypto 2026-12-21, close y ny). Lunes UTC (lunes por la noche CT) que profundizo la caida con un latigazo bajista claro: el sesgo automatico corto acerto en las dos monedas en la ventana del close (ETH -45.44 puntos, BTC -1270.46 puntos, movePts negativo con la llamada SHORT) pero fallo en las dos en la ventana de la ny (el precio ya habia rebotado un poco cuando corrio esa ventana, ETH +12.36 puntos y BTC +163.34 puntos). Las ocho predicciones de texto fallaron (0/8, 0/4 en cada corrida): los dos pisos citados (PDL de ayer, 1,458.39 ETH y 45,738.00 BTC) se rompieron en cierres de 15 minutos dentro de la ventana del close (minimo de cierre 15m 1,471.08 ETH y 44,651.83 BTC), muy por debajo del umbral. Zonas: en el close, las dos ventas A+ de continuacion (pullback_cont, confluencia 6-7, a favor de las 24 horas) quedaron sin tocar porque el precio nunca rebotó hasta ese cluster; las dos zonas B de barrida/reclamo (sweep_pdl ETH, ib_fade BTC) se tocaron pero el precio las rompio de largo sin confirmar el reclamo (broken, 0 de 2 ganadoras de las tocadas). En la ny, las cuatro zonas (las mismas del close, la ny no re-deriva) quedaron sin tocar, ya lejos del precio tras la caida. Contexto de esas zonas: fondeo neutral en las dos monedas en las dos corridas, miedo extremo (14 en el close, aun peor hoy en 12), volatilidad implicita subiendo en las dos corridas (74.49 close, 75.70 ny), sin hueco de CME en el close (1.45%, bajo el umbral de iman) pero si en la ny (-1.87%, por debajo del precio), titular de hackeo del puente de DOGE como antecedente de fondo en las dos (sin ser exchange grande ni protocolo de ETH, nunca subio el riesgo a ALTO); priores que aplicaban ese dia siguen todos muy por debajo de 40%: fondeo neutral ahora 48/192=25%, miedo extremo 77/329=23%, volatilidad subiendo 26/137=19%, sin hueco de CME 58/239=24%, hueco por debajo 9/50=18%, titular de hackeo 45/176=26%, ETH 37/174=21%, BTC 40/161=25% (el punto ciego de contexto se mantiene intacto con n grande en casi todas las claves). Hoy (martes UTC) las dos monedas profundizan el movimiento de 24 horas (ETH -2.5%, BTC -2.33%, las dos SHORT) y las dos cotizan dentro de su propia zona de no operar (dia de balance en las dos, precio entre VAL y VAH/POC de ayer). Logran de nuevo una zona A+ del metodo (regla 1c, confluencia 6-7, dentro del 1% del precio) pero el mismo punto ciego de contexto (fondeo neutral, miedo extremo, volatilidad subiendo, titular de hackeo, ambos simbolos por debajo de 40%) hunde la conviccion a baja: WAIT, vigilando el rebote, no GO. Ademas hay un shock de titular (Amazon/Instinct, geopolitica, sym ALL) visto hace 45 minutos: la regla dura lo tapa en WAIT como maximo durante la hora siguiente, aunque no es un titular propio de cripto. Sin evento de calendario USD de alto impacto en la ventana de este plan (hasta las 14:45 UTC); el miercoles trae PCE subyacente y PIB final de EE.UU., los dos a las 13:30 UTC.",
   "2026-12-21: califique 2026-12-20 (grade_plans.py --crypto 2026-12-20): nada que calificar, las dos corridas de ese dia (close y ny) salieron sin feed cripto por el apagon que ya llevaba mas de 19 horas. El apagon termino ayer a media tarde UTC (14:35-15:00 UTC, feed, regimen y checklist de tendencia de ETH y BTC volvieron) pero demasiado tarde para que la ny del 20 armara zonas (la seccion 7 no re-deriva desde cero). El marcador acumulado no cambia esta vez porque no hubo nada resuelto que sumarle. Con velas de 5 minutos de respaldo, el dia 20 de diciembre cerro ETH -1.64% (abrio 1,562.88, cerro 1,537.30) y BTC -1.42% (abrio 47,041.60, cerro 46,374.60); el movimiento de 24 horas a esta hora (move24h.py) ya profundiza mas, ETH -3.02% y BTC -2.40%, las dos SHORT. Esta corrida (00:15 UTC del lunes 21, abre la semana cripto) arma el primer plan operable desde el 17 de diciembre: feed, regimen y checklist de tendencia frescos o recien viejos (30-55 minutos), orb sigue muerto en las dos monedas sin bloquear nada. Las dos monedas logran una zona de continuacion de venta (pullback_cont) dentro del 2% del precio con confluencia 6 (ETH) y 7 (BTC), a favor de las 24 horas y sin ir en contra del checklist de tendencia: A+ del metodo en las dos. Pero el punto ciego de contexto sigue intacto con n grande en casi todas las claves que aplican hoy: fondeo neutral ahora 48/184=26%, miedo extremo 77/321=24%, volatilidad subiendo 26/129=20%, sin hueco de CME (gap=none) 58/235=25%, titular de hackeo 45/168=27%, ETH 37/170=22%, BTC 40/157=25%. Conviccion baja en las dos: WAIT, vigilando el rebote hacia la zona de venta, no GO. Contexto de fondo: fondeo neutral en las dos (sin cargar de ningun lado), interes abierto cayendo en las dos (cierre de posiciones, no apalancamiento nuevo), liquidaciones mayoria largas en BTC (76% en 11 horas) y parejas en ETH (58%), miedo extremo en 14/100, volatilidad implicita 74.49 (+1.66% en 24 horas), prima de Coinbase en venta en las dos monedas, racha de entradas de ETF de ETH en 2 dias. Sin hackeo de un exchange grande o de un protocolo de ETH (el unico hecho del dia es un puente de DOGE), sin shock de precio activo: riesgo de fondo en MEDIO. Sin evento de calendario USD de alto impacto en la ventana de este plan; el miercoles trae PCE subyacente y PIB final de EE.UU., los dos a las 13:30 UTC (semana que entra, va tambien en la revision semanal de hoy).",
   "2026-12-20: califique 2026-12-19 (grade_plans.py --crypto 2026-12-19): nada que calificar, las dos corridas de ese dia salieron sin feed cripto. El close de ese dia (2026-12-19) ni siquiera se subio al bus (push perdido, confirmado en live/health.json: pushes.missing incluye \"crypto-close 2026-12-18\" por la fecha CT de esa corrida); solo existe la ny (construida como close completo por la regla de la seccion 7, tambien con instruments vacios). El snapshot de live/market.json sigue congelado desde las 2026-12-19T06:00:41Z (unas 1160 minutos, 19.3 horas, antes de esta corrida): feed, orb, regimen y checklist de tendencia de ETH y BTC muertos (1161-1186 minutos). live/health.json marca status \"down\", el webhook de ind-ingest lleva mas de 1500 minutos (25+ horas) en silencio y el bus de scalp esta atascado; ademas de este close, faltaron el watchdog de las 17:30 y 20:30 CT del 18-dic, el de las 02:30 CT del 19-dic y la corrida de zones-agent del 18-dic. Las velas de 5 minutos (bars/) si siguen llegando con normalidad (ultima actualizacion 2026-12-20T01:07 UTC): con ellas de respaldo, el dia 19 de diciembre en ETH abrio ~1,514.27, maximo ~1,588.00, minimo ~1,513.57 y cerro ~1,562.75 (+3.2%); en BTC abrio ~45,696.65, maximo ~47,419.67, minimo ~45,667.02 y cerro ~47,146.65 (+3.2%), las dos con un apreton de cortos fuerte en la madrugada (90% de las liquidaciones de ETH y 79% de BTC en las 8-10 horas previas al ultimo corte) que luego se enfrio. Movimiento de 24 horas a esta hora (move24h.py): ETH +1.15%, BTC +1.45%, las dos LONG pero ya digeridas. Esta es la cuarta corrida cripto seguida sin plan operable (close 18-dic, ny 18-dic, ny 19-dic, close 20-dic): el marcador acumulado (predictions/zones/byTcl/bySym/byContext) no cambia esta vez porque no hubo nada resuelto que sumarle.",
-  "2026-12-18: califique 2026-12-17 (grade_plans.py --crypto 2026-12-17, close y ny). Corrida de recuperacion (la programada fallo por el limite de uso de la cuenta). Jueves UTC de subida fuerte en las dos monedas (ETH maximo ~1,503.73, BTC ~46,438.81 en velas de 5 minutos), con un shock al alza a las 15:00 UTC: predicciones de texto 2/4 en el close, los dos pisos (PDL de ayer) aguantaron pero los dos techos (PDH de ayer, 1,414.79 ETH y 45,239.99 BTC) se rompieron en cierres de 15 minutos a las 10:15-10:30 UTC. Zonas: la venta A+ de ETH (fade_vah, a 0.23% del precio, con las 24 h) se toco y toco su stop (r neto -1.13, su control tambien perdio); la compra A+ de BTC (pullback_cont) nunca se toco; la venta B de BTC (golden_zone) se rompio y la compra B de ETH quedo sin tocar (0 de 2 resueltas). La ny del 17 salio con instruments vacios (feed muerto) y no suma nada. Contexto de esas zonas: fondeo neutral, miedo extremo, volatilidad subiendo, sin hueco de CME, titular de hackeo (Initia), liquidaciones de cortos, prima de Coinbase en venta, salidas de ETF; priores siguen bajo 40%: fondeo neutral 48/184, miedo extremo 77/321, volatilidad subiendo 26/129, titular de hackeo 45/168, liquidaciones de cortos 0/7. Hoy (viernes UTC) el snapshot de mercado sigue congelado desde las 15:00 UTC del 17 (619 minutos, la funcion programada de Netlify que lo sube dejo de correr; las velas de 5 minutos si llegan): plan con instruments vacios ('sin feed cripto', regla dura de la seccion 1), sin zonas ni sesgo nuevo. Movimiento de 24 horas por velas: ETH +5.25%, BTC +1.53%. Banco de Japon 03:30 UTC y peticiones de desempleo de EE.UU. 13:30 UTC (riskWindow).",
-  "2026-12-17: califique 2026-12-16 (grade_plans.py --crypto 2026-12-16, close y ny). Miercoles UTC (martes por la noche CT) que extendio la caida del dia anterior en vez de sostener el rebote de cortos: las ocho predicciones de texto fallaron otra vez (0/8, 0/4 en cada corrida), los dos pisos citados (PDL de ayer, 1,351.20 ETH y 43,675.00 BTC) se rompieron en cierres de 15 minutos dentro de la propia ventana del close. Zonas: en el close, la compra B de BTC (golden_zone) fue la unica ganadora (r neto 0.04); la venta A+ de BTC se rompio sin reclamar, y en ETH la venta A+ se rompio sin disparar de verdad (el precio la atraveso de largo) mientras su compra B se rompio tambien (1 de 4 ganadoras). En la ny las cuatro zonas que seguian vivas quedaron sin tocar, ya lejos del precio tras la caida (0 de 4 resueltas). El fondeo se mantuvo neutral en las dos monedas las dos corridas (ya no cargado de cortos); el miedo extremo paso de 5 a 6 y la volatilidad implicita siguio subiendo (+1.2% a 74.65); sin hueco de CME (ultimo cierre no fue un viernes); el driver de fondo del dia fue regulatorio (la SEC deja via libre a WisdomTree para tokenizar acciones de ETF) mas la cola de salida de staking de ETH (2,000 millones de dolares esperando retiro), sin hecho de hackeo que contara. Las liquidaciones de BTC ya eran mayoria de largos (69% en el close) y las de ETH quedaron parejas (mixed); la prima de Coinbase siguio negativa en las dos (venta de EEUU o desvio del USDT). Priores que aplican hoy siguen todos muy por debajo de 40%: fondeo neutral ahora 48/182=26%, miedo extremo 77/319=24%, volatilidad subiendo 26/127=20%, sin hueco de CME (gap=none) 58/233=25%, titular de regulacion 12/48=25%, ETH 37/169=22%, BTC 40/156=26% (el punto ciego de contexto se mantiene intacto con n grande en casi todas las claves). Hoy (jueves UTC) cripto profundiza la debilidad por tercer dia seguido pero el movimiento neto de 24 horas quedo casi plano en las dos monedas (ETH -0.66%, BTC +0.47%), lejos del umbral de la regla 1c para que una zona sea A+ del metodo; las ventas minoristas de EE.UU. a las 13:30 UTC caen dentro de la ventana de este plan: riskWindow propio."
+  "2026-12-18: califique 2026-12-17 (grade_plans.py --crypto 2026-12-17, close y ny). Corrida de recuperacion (la programada fallo por el limite de uso de la cuenta). Jueves UTC de subida fuerte en las dos monedas (ETH maximo ~1,503.73, BTC ~46,438.81 en velas de 5 minutos), con un shock al alza a las 15:00 UTC: predicciones de texto 2/4 en el close, los dos pisos (PDL de ayer) aguantaron pero los dos techos (PDH de ayer, 1,414.79 ETH y 45,239.99 BTC) se rompieron en cierres de 15 minutos a las 10:15-10:30 UTC. Zonas: la venta A+ de ETH (fade_vah, a 0.23% del precio, con las 24 h) se toco y toco su stop (r neto -1.13, su control tambien perdio); la compra A+ de BTC (pullback_cont) nunca se toco; la venta B de BTC (golden_zone) se rompio y la compra B de ETH quedo sin tocar (0 de 2 resueltas). La ny del 17 salio con instruments vacios (feed muerto) y no suma nada. Contexto de esas zonas: fondeo neutral, miedo extremo, volatilidad subiendo, sin hueco de CME, titular de hackeo (Initia), liquidaciones de cortos, prima de Coinbase en venta, salidas de ETF; priores siguen bajo 40%: fondeo neutral 48/184, miedo extremo 77/321, volatilidad subiendo 26/129, titular de hackeo 45/168, liquidaciones de cortos 0/7. Hoy (viernes UTC) el snapshot de mercado sigue congelado desde las 15:00 UTC del 17 (619 minutos, la funcion programada de Netlify que lo sube dejo de correr; las velas de 5 minutos si llegan): plan con instruments vacios ('sin feed cripto', regla dura de la seccion 1), sin zonas ni sesgo nuevo. Movimiento de 24 horas por velas: ETH +5.25%, BTC +1.53%. Banco de Japon 03:30 UTC y peticiones de desempleo de EE.UU. 13:30 UTC (riskWindow)."
  ]
 }

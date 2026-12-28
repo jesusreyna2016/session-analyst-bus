@@ -1,71 +1,65 @@
-# Revision semanal cripto · semana del 14 al 20 de diciembre (cierra domingo 20, CT)
+# Revisión semanal cripto · domingo 2026-12-27 (CT)
+
+Semana cripto lunes 2026-12-21 00:00 UTC a lunes 2026-12-28 00:00 UTC (14 corridas).
 
 ## Ventaja
 
-Todo el historico (`method/crypto_edge.py`, 354 zonas plan vs 354 control): **plan menos control
--0.13R ± 0.23, sin diferencia (ruido)**. El plan entero sigue sin ventaja medida contra un control
-al azar.
-
-La regla del 2026-12-12 (A+ solo a favor de las 24 h, sin Trend Checklist en contra, a <= 2 % del
-precio) ya tiene muestra para mirarla sola: zonas que **cumplen** la regla, 90 (34 resueltas,
-79 % de acierto, **+0.13R ± 0.29**); zonas que **no cumplen**, 264 (86 resueltas, 60 % de acierto,
--0.24R ± 0.17). La diferencia dentro del plan es grande, pero **no hay una comparacion directa
-de "cumple" contra su propio control al azar con n >= 20** en este reporte: con el control general
-en -0.01R ± 0.17, la brecha (0.13 frente a -0.01) es menor que el margen de error de la zona
-"cumple" (± 0.29). Dicho sin adornos: la regla mejora el plan por dentro, pero todavia no esta
-probado que le gane al control. Seguir midiendo antes de tocar el umbral.
+Histórico completo (`method/crypto_edge.py --out reviews/crypto/edge-latest.md`):
+**Plan menos control: -0.10R ± 0.22 · sin diferencia (ruido).** La regla A+ de la 1c (vigente
+desde el 12-dic: a favor de las 24 h, checklist no en contra, ≤ 2 % del precio) sigue sin superar
+al control de forma clara: zonas que cumplen la regla 72 % acierto, +0.05R ± 0.28 (n=43 resueltas)
+contra el control al azar 68 % acierto, -0.04R ± 0.16 (n=105). Nominalmente mejor, pero el margen
+(+0.09R) cae dentro de 1 error típico combinado: ruido, no evidencia suficiente todavía. El plan
+entero sigue sin ventaja medida frente al control (plan 64 % acierto -0.15R n=140 vs control
+68 % -0.04R n=105).
 
 ## Marcador de la semana
 
-Zonas worked/n por simbolo (resueltas, worked = llego al primer objetivo antes que al stop):
-**ETHUSDT 2/5 (40 %)**, **BTCUSDT 4/5 (80 %)**. Predicciones de texto de la semana: **2/28 (7 %)**,
-la peor racha del mes (0/8 lunes 14, 0/8 martes 15, 0/8 miercoles 16, 2/4 jueves 17, sin
-predicciones resolubles el resto por el apagon de datos).
-
-Close contra ny: **close 5/14 (36 %)**, **ny 1/4 (25 %)**; muestra chica en los dos lados, no
-alcanza para decir si el update de la manana mejora o empeora el plan del cierre esta semana.
+Predicciones de texto: **18/56 (32 %)**. Zonas resueltas (no rotas, no abiertas): **10/29 (34 %)**.
+Por símbolo (acumulado histórico, no solo la semana): ETH 43/189 (23 %), BTC 44/174 (25 %), sin
+diferencia real entre monedas.
+**Close contra ny (solo esta semana):** close 5/16 (31 %), ny 5/13 (38 %) — muestra corta (n<20
+cada uno), no se puede concluir que la ny mejore el plan del close. En el histórico completo la
+ny sí resuelve mejor que el close (69 % n=201 vs 60 % n=209, -0.01R vs -0.22R): vigilar si se
+sostiene con más semanas.
 
 ## Fin de semana contra entre semana
 
-Entre semana (lunes a viernes, con datos solo lunes a jueves): **6/18 zonas resueltas, 33 %**.
-Fin de semana (sabado y domingo): **0 zonas resueltas**, las dos corridas de ese tramo (sabado ny,
-domingo close y ny) salieron sin feed cripto por el apagon de mas de 19 horas que empezo el
-viernes por la tarde. Sin comparacion posible esta semana por el apagon, no por falta de setups.
+Esta semana: entre semana (lun-vie) 8/24 (33 %) de zonas resueltas ganaron; fin de semana (sáb-dom)
+2/5 (40 %). Diferencia dentro del ruido, ambas muestras muy cortas (n<20): sin conclusión.
 
-## Donde fallo
+## Dónde fallo
 
-Las claves de contexto (`byContext`, historico completo) con peor acierto y n >= 8: **titular de
-etf 8/55 (15 %)**, **volatilidad implicita subiendo 26/129 (20 %)**, **hueco del CME por debajo
-del precio 9/46 (20 %)**, **fondeo cargado de cortos 29/143 (20 %)**. Las 2 mejores con n >= 8:
-**liquidaciones mayoria largas 5/10 (50 %)** y **prima de Coinbase plana 5/10 (50 %)**, aunque las
-dos con muestra chica (n=10, apenas sobre el minimo). Por familia de zona (historico completo): la
-**reversion** es la peor (55 % de acierto, n=53, -0.23R neto); **barrida** (76 %, n=37, -0.08R) y
-**continuacion** (74 %, n=27, -0.07R) acertaron mas pero siguen en rojo neto de comisiones.
+Peores contextos medidos (histórico completo, n ≥ 20): titular de ETF 15 % (n=55, el peor con
+muestra grande) y hueco de CME por debajo del precio 18 % (n=50). Mejores: racha de salidas de
+ETF 34 % (n=35) y liquidaciones mayoría largas 38 % (n=24). Ningún contexto medido pasa de 40 %
+de acierto con n grande: el punto ciego de contexto sigue intacto, igual que las semanas
+anteriores. Por tipo de zona (familia): sweep 77 % acierto pero -0.05R (n=39, gana en tasa, pierde
+en R neto por el stop barato típico de barridas); reversión 52 % acierto y -0.26R (n=63, la peor
+familia en R); continuación 69 % acierto -0.08R (n=35).
 
-## Contexto fuera del grafico
+## Contexto fuera del gráfico
 
-La semana completa sin un hackeo de un exchange grande o de un protocolo de ETH que calificara
-para subir el riesgo a ALTO (los titulares de hackeo fueron menores o de otras monedas: CertiK,
-Etherscan/Microsoft, el puente de DOGE). El fondeo roto entre neutral y cargado de cortos varias
-veces sin quedarse en un lado; miedo extremo todos los dias (5 a 14 sobre 100); volatilidad
-implicita subiendo la mayor parte de la semana. El driver de fondo fue mas regulatorio que de
-precio (SEC y WisdomTree tokenizando ETF, confirmacion de comisionados de la SEC/CFTC) y la cola
-de salida de staking de ETH, que siguio creciendo toda la semana. El mayor evento real de la
-semana no fue de mercado sino de datos: un apagon del feed cripto de mas de 19 horas (viernes
-tarde a sabado noche UTC) que dejo 4 corridas seguidas sin plan operable.
+La semana tuvo varios titulares de hackeo (Coinbase, Binance/WSJ, Lido/Launchnodes, Butter
+Network) que activaron la regla dura de riesgo ALTO repetidas veces sin que el precio reaccionara
+de forma consistente a la baja: ninguno fue de la red de ETH directamente. Miedo extremo se
+mantuvo entre 10 y 16/100 toda la semana mientras el precio subía con fuerza varios días (25-dic,
+26-dic antes del giro, 27-dic): el miedo extremo no explicó nada esta semana, otro dato a favor
+de dejarlo fuera del sesgo. Los datos de flujo de ETF siguieron casi todos con la misma cifra de
+Nochebuena (DefiLlama sin publicar fin de semana ni, esta vez, tampoco el lunes a esta hora):
+poco informativos toda la semana.
 
 ## Semana que entra
 
-Banco de Japon (gobernador Ueda) el miercoles 24 a la 01:05 UTC. **PCE subyacente y PIB final de
-EE.UU., los dos de alto impacto, el miercoles 23 a las 13:30 UTC**: no cargar tamano de swing esa
-noche. Confianza del consumidor CB el lunes 22 a las 15:00 UTC (impacto medio). Semana corta por
-Navidad (jueves 24-viernes 25): liquidez mas fina de lo normal incluso entre semana.
+Minuta de la Fed (FOMC Meeting Minutes) miércoles 30 de diciembre a las 19:00 UTC, alto impacto
+USD. Inventarios de crudo el mismo día (poco relevante para cripto directo, sí para el contexto
+macro general). Boletín semanal de la API martes 29-dic y almacenamiento de gas natural
+31-dic (sin relevancia directa cripto). Fin de año/trimestre el 31-dic: posibles flujos de
+rebalanceo, fía menos de rupturas limpias esos días.
 
-## Propuestas de metodo
+## Propuestas de método
 
-Sin propuestas firmes todavia. La regla de la 1c sigue mejorando por dentro del plan (cumple
-+0.13R n=34 frente a no cumple -0.24R n=86, los dos ya sobre el minimo de 20) pero el plan entero
-contra control sigue en ruido (-0.13R ± 0.23) y no hay una comparacion de "cumple" contra su propio
-control con n >= 20: no tocar el umbral del 2 % ni los otros cortes de la 1c esta semana, seguir
-acumulando muestra. El apagon de datos de mas de 19 horas (viernes a sabado) es un problema de
-infraestructura, no de metodo: fuera del alcance de esta revision.
+Sin propuestas: la regla A+ de la 1c sigue sin superar al control de forma clara (+0.05R n=43
+vs -0.04R n=105 del control, diferencia dentro de 1 error típico combinado). Mantenerla como
+está hasta que la muestra crezca. Ningún contexto de `byContext` cruza el umbral de 40 % de
+acierto con n ≥ 20 en ninguna dirección que justifique un cambio de regla esta semana.

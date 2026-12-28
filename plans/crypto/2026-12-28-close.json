@@ -1,0 +1,398 @@
+{
+  "schema": "crypto-plan-1",
+  "runType": "crypto-close",
+  "builtAt": "2026-12-28T01:00:44Z",
+  "date": "2026-12-28",
+  "slot": "close",
+  "validUntil": "2026-12-28T14:45:00Z",
+  "dataHealth": {
+    "snapshotAgeMin": 27,
+    "stale": [
+      "feed@ETHUSDT 27min",
+      "feed@BTCUSDT 27min",
+      "regime@ETHUSDT 52min",
+      "regime@BTCUSDT 52min"
+    ],
+    "missing": [],
+    "notes": [
+      {
+        "es": "Feed y checklist de tendencia de ETH y BTC en el limite fresca/vieja (27 minutos, el umbral es 25); regimen un poco mas viejo (52 minutos, dentro del rango 45-120 vieja). orb, pdh/pdl y vah/poc/val de orb y de feed.raw coinciden en las dos monedas, sin señal de congelamiento. El ultimo cierre diario de CME (macro.crypto.cmeGap) sigue fechado jueves 24 de diciembre (no viernes): la regla del hueco del CME no aplica hoy. etfFlows (BTC y ETH) sigue mostrando el mismo dato del 24 de diciembre (DefiLlama sin publicar en 4 dias); news.eventsAhead tambien parece congelado en fechas ya pasadas (17-24 de diciembre): no se uso para la semana que entra, se uso news.events en su lugar.",
+        "en": "ETH and BTC feed and trend checklist sit right at the fresh/stale edge (27 minutes, the cutoff is 25); regime is a bit older (52 minutes, inside the 45-120 stale range). orb, pdh/pdl and vah/poc/val from orb and feed.raw match on both coins, no sign of freezing. The last CME daily close (macro.crypto.cmeGap) is still dated Thursday Dec 24 (not a Friday): the CME gap rule does not apply today. etfFlows (BTC and ETH) still shows the same Dec 24 figure (DefiLlama hasn't published in 4 days); news.eventsAhead also looks frozen on already-past dates (Dec 17-24): it was not used for the week ahead, news.events was used instead."
+      },
+      {
+        "es": "Calificacion de hoy (grade_plans.py --crypto 2026-12-27, close y ny): el sesgo automatico corto fallo en las dos monedas en las dos corridas (ETH -15.91 y +20.48 puntos movidos en contra del call, BTC -627.40 y +734.30; el mercado subio en vez de seguir el movimiento de 24 horas previo). Predicciones de texto 2/4 en cada corrida (mismas en las dos porque la ny no re-deriva, 4/8 en total): los dos pisos citados (PDL de antier) aguantaron toda la ventana en cierres de 15 minutos, pero los dos techos (PDH de antier, 1,594.13 ETH y 50,143.45 BTC) se rompieron con fuerza. Zonas del close: la venta B de ETH (sweep_onh, cluster IBH/ONH) funciono al segundo toque (rNeto 0.345); su compra B (bounce_val, cluster VAL/golden zone) quedo sin tocar. La venta A+ de BTC (fade_vah, cluster VAH/IBH/ONH) se rompio sin reclamar, descartada del marcador; su compra B (bounce_val, PDL/VAL) quedo sin tocar. En la ny, la misma venta B de ETH (las zonas no se re-derivan) esta vez se rompio sin reclamar (descartada); su compra B (bounce_val) se toco y quedo abierta sin resolver en la ventana (unresolved). La venta A+ de BTC (la misma del close) esta vez si se toco y perdio (rNeto -1.176); su compra B quedo sin tocar. Marcador del dia: 1 de 3 zonas resueltas (no rotas) gano en el close, 0 de 2 gano en la ny (1 perdio, 1 sin resolver): en total 1 ganadora de 2 zonas resueltas, 4 de 8 predicciones acertaron. Contexto de esas zonas: fondeo cargado de cortos en ETH en el close que volvio a neutral en la ny (0.0005%, BTC paso de neutral a cargado de cortos, -0.0023%); miedo extremo sin cambio (16/100 las dos corridas); volatilidad implicita bajando en el close (66.96) y subiendo en la ny (69.1); sin hueco de CME; titular de hackeo en las dos corridas (Coinbase, Binance/WSJ); liquidaciones mixtas o mayoria larga segun el momento; priores que aplicaban ese dia siguen muy por debajo de 40%: fondeo cargado de cortos ahora 148/33=22.3% (antes 147/32=21.8%), fondeo neutral 215/54=25.1% (antes 214/54=25.2%), miedo extremo 357/87=24.4%, volatilidad subiendo 147/30=20.4%, volatilidad bajando 130/34=26.2%, titular de hackeo 201/54=26.9%, ETH 189/43=22.8%, BTC 174/44=25.3% (el punto ciego de contexto se mantiene intacto con n grande en casi todas las claves). Detalle completo en state/crypto-state.json.",
+        "en": "Today's grading (grade_plans.py --crypto 2026-12-27, close and ny): the automatic short call missed on both coins in both runs (ETH -15.91 and +20.48 points moved against the call, BTC -627.40 and +734.30; the market rallied instead of extending the prior 24h move). Text predictions went 2/4 in each run (same in both since the ny does not re-derive, 4/8 overall): both floors cited (the prior day's PDL) held through the whole window on 15-minute closes, but both ceilings (the prior day's PDH, 1,594.13 ETH and 50,143.45 BTC) broke hard. Zones in the close: ETH's B sell (sweep_onh, IBH/ONH cluster) worked on the second touch (net R 0.345); its B buy (bounce_val, VAL/golden-zone cluster) stayed untouched. BTC's A+ sell (fade_vah, VAH/IBH/ONH cluster) broke without reclaiming, dropped from the scoreboard; its B buy (bounce_val, PDL/VAL) stayed untouched. In the ny, that same ETH B sell (zones are not re-derived) broke without reclaiming this time (dropped); its B buy (bounce_val) got touched and stayed open, unresolved by window's end. BTC's A+ sell (the same one from the close) got touched and lost this time (net R -1.176); its B buy stayed untouched. Day's scoreboard: 1 of 3 resolved (non-broken) zones won in the close, 0 of 2 in the ny (1 lost, 1 unresolved): 1 winner out of 2 resolved zones overall, 4 of 8 predictions hit. Context of those zones: ETH funding shorts-crowded in the close, back to neutral in the ny (0.0005%, BTC flipped from neutral to shorts-crowded, -0.0023%); extreme fear unchanged (16/100 both runs); implied volatility easing in the close (66.96) and rising in the ny (69.1); no CME gap; a hack headline in both runs (Coinbase, Binance/WSJ); liquidations mixed or mostly-long depending on the moment; priors that applied that day still sit well under 40%: shorts-crowded funding now 148/33=22.3% (was 147/32=21.8%), neutral funding 215/54=25.1% (was 214/54=25.2%), extreme fear 357/87=24.4%, volatility rising 147/30=20.4%, volatility easing 130/34=26.2%, hack headline 201/54=26.9%, ETH 189/43=22.8%, BTC 174/44=25.3% (the measured context blind spot still holds with a large sample on nearly every applicable key). Full detail in state/crypto-state.json."
+      },
+      {
+        "es": "Hoy (lunes 28 de diciembre UTC, domingo por la noche CT, abre la semana cripto) el movimiento de 24 horas quedo casi plano: ETH FLAT (+0.04%, bajo el umbral de 0.10%) y BTC LONG debil (+0.13%, justo sobre el umbral). Sin checklist de tendencia con veredicto en ninguna moneda (v=0 las dos, antes ETH v=2 largo y BTC v=1 largo reducido en la ny de ayer): el impulso alcista de ayer se diluyo sin confirmar nada nuevo. El precio de las dos monedas quedo sentado justo en un cluster de niveles (VAL/EMA20/VWAP en ETH, VAL/EMA20 en BTC), sin zona a tiro ahi mismo; las zonas candidatas (resistencia en el cluster POC/VAH/IBH, soporte en PDL/ONL) estan a 0.3-1.9% del precio en las dos monedas. Con el movimiento de 24 horas FLAT en ETH ninguna zona puede ser A+ (exige vs24h=with); en BTC el movimiento LONG debil solo favorece a la zona de compra, pero esa zona es de barrida (sweep_pdl), tipo que la regla 1c excluye de A+ siempre. Conviccion baja en las dos, WAIT.",
+        "en": "Today (Monday Dec 28 UTC, Sunday night CT, opens the crypto week) the 24h move came in nearly flat: ETH FLAT (+0.04%, under the 0.10% threshold) and BTC weak LONG (+0.13%, just above it). No trend-checklist verdict on either coin (v=0 on both, versus ETH v=2 long and BTC v=1 reduced long in yesterday's ny): yesterday's rally faded without confirming anything new. Both coins' price sits right on a cluster of levels (VAL/EMA20/VWAP on ETH, VAL/EMA20 on BTC), with nothing in reach there; the candidate zones (resistance at the POC/VAH/IBH cluster, support at PDL/ONL) sit 0.3-1.9% from price on both coins. With ETH's 24h move FLAT, no zone there can be A+ (it needs vs24h=with); on BTC the weak LONG move only favors the buy zone, but that zone is a sweep type (sweep_pdl), which rule 1c always excludes from A+. Conviction low on both, WAIT."
+      }
+    ]
+  },
+  "summary": {
+    "es": "ETH y BTC abren la semana cripto casi sin movimiento neto en 24 horas (ETH FLAT +0.04%, BTC LONG debil +0.13%) y sin veredicto del checklist de tendencia en ninguna moneda (v=0 las dos): el impulso alcista de ayer se diluyo de noche sin confirmar nada. El precio de las dos quedo sentado justo en un cluster de niveles (VAL, EMA20 y VWAP en ETH; VAL y EMA20 en BTC), sin zona a tiro ahi mismo. Hay zonas de referencia a 0.3-1.9% del precio (resistencia en el cluster POC/VAH/IBH, soporte en PDL/ONL de ayer) pero ninguna puede ser A+ hoy: en ETH el movimiento de 24 horas FLAT descarta cualquier A+ (exige vs24h=with); en BTC el movimiento LONG debil favorece la compra, pero esa zona es una barrida (sweep_pdl), tipo que la regla 1c excluye de A+ siempre. WAIT en las dos, conviccion baja. Riesgo de fondo BAJO: sin titular de hackeo fresco (los dos del fin de semana ya vencieron, pasaron las 24 horas), sin shock de precio activo, miedo extremo sin cambio fuerte (13/100). Semana que entra: minuta de la Fed (FOMC Meeting Minutes) el miercoles 30 de diciembre a las 19:00 UTC, alto impacto USD; inventarios de crudo el mismo dia. Sin hueco de CME (ultimo cierre no fue viernes); sin vencimiento de opciones grande hoy.",
+    "en": "ETH and BTC open the crypto week with almost no net 24h move (ETH FLAT +0.04%, BTC weak LONG +0.13%) and no trend-checklist verdict on either coin (v=0 on both): yesterday's rally faded overnight without confirming anything. Both coins' price sits right on a cluster of levels (VAL, EMA20 and VWAP on ETH; VAL and EMA20 on BTC), with nothing in reach right there. There are reference zones 0.3-1.9% from price (resistance at the POC/VAH/IBH cluster, support at yesterday's PDL/ONL) but none can be A+ today: on ETH the FLAT 24h move rules out any A+ (it needs vs24h=with); on BTC the weak LONG move favors the buy, but that zone is a sweep (sweep_pdl), a type rule 1c always excludes from A+. WAIT on both, low conviction. Background risk LOW: no fresh hack headline (the weekend's two already expired past 24h), no active price shock, extreme fear unchanged (13/100). Week ahead: FOMC Meeting Minutes Wednesday Dec 30 at 19:00 UTC, high-impact USD; crude oil inventories the same day. No CME gap (last close wasn't a Friday); no big options expiry today."
+  },
+  "focus": {
+    "sym": "ETHUSDT",
+    "setup": {
+      "es": "Foco por defecto, ETH. En 1,576.51, sentado justo en el cluster VAL/EMA20/VWAP de ayer (1,576.10-1,576.80), sin zona a tiro ahi mismo. Movimiento de 24 horas FLAT (+0.04%) y checklist de tendencia sin veredicto (v=0): sin base para ninguna zona A+ hoy. Zonas de referencia: venta B en el cluster POC/VAH/IBH (1,596.32-1,603.05, 1.3-1.7% arriba) y compra B en el cluster PDL/ONL de ayer (1,566.92-1,572.29, 0.3-0.6% abajo). WAIT, vigilar cual de las dos se toca primero con gatillo confirmado antes de comprometerse.",
+      "en": "Default focus, ETH. At 1,576.51, sitting right on yesterday's VAL/EMA20/VWAP cluster (1,576.10-1,576.80), with nothing in reach right there. 24h move FLAT (+0.04%) and no trend-checklist verdict (v=0): no basis for any A+ zone today. Reference zones: a B sell at the POC/VAH/IBH cluster (1,596.32-1,603.05, 1.3-1.7% up) and a B buy at yesterday's PDL/ONL cluster (1,566.92-1,572.29, 0.3-0.6% down). WAIT, watch which one gets tagged first with a confirmed trigger before committing."
+    }
+  },
+  "riskWindow": null,
+  "cryptoContext": {
+    "risk": "BAJO",
+    "deriv": {
+      "es": "Fondeo neutral en las dos monedas (ETH 0% cada 8 horas, BTC 0.0024%, ninguno cargado). Interes abierto de ETH subiendo despacio (+0.54% en 24 horas) y el de BTC bajando levemente (-0.13%): sin apalancamiento nuevo fuerte en ningun lado. Liquidaciones de las ultimas 18 horas en ETH mayoria largas (68%, ya se limpiaron largos, ese lado puede estar corto de combustible para una caida mas); en BTC parejas (62% largas, zona mixta, ultimas 16.6 horas).",
+      "en": "Funding neutral on both coins (ETH 0% per 8h, BTC 0.0024%, neither crowded). ETH open interest rising slowly (+0.54% over 24h) and BTC's easing slightly (-0.13%): no strong fresh leverage on either side. Liquidations over the last 18 hours on ETH mostly long (68%, longs already got swept, that side may be short on fuel for a further drop); on BTC even (62% long, mixed zone, last 16.6 hours)."
+    },
+    "dvol": 68.19,
+    "fearGreed": 13,
+    "cmeGap": null,
+    "ethBtc24hPct": 0.12,
+    "flowCtx": {
+      "ETHUSDT": {
+        "liq": "longs",
+        "cbp": "sell"
+      },
+      "BTCUSDT": {
+        "liq": "mixed",
+        "cbp": "sell"
+      },
+      "etf": "in",
+      "expiry": "none"
+    },
+    "drivers": [],
+    "note": {
+      "es": "Sin drivers de titulares cripto frescos: los dos titulares de hackeo del fin de semana (Coinbase, Binance/WSJ) ya pasaron las 24 horas de vigencia de la regla dura, y el dato de entradas de ETF (282M BTC, Nochebuena) ya supera las 12 horas de antiguedad del titular, deja de contar como driver fresco aunque flowCtx.etf lo siga marcando 'in'. Miedo extremo sin cambio fuerte (13/100, 16 ayer, caida de 3 puntos, por debajo del umbral de panico de 15 puntos). Volatilidad implicita subiendo un poco (68.19, +1.01% en 24 horas). ETH y BTC casi parejos en el ultimo dia (ETH/BTC +0.12%, dentro del umbral de ±1% que no mueve la conviccion). Prima de Coinbase en venta en las dos monedas con magnitud parecida (ETH -0.084%, BTC -0.074% promedio 24h): podria ser desvio del USDT y no flujo real, no se cuenta como driver fuerte por si sola.",
+      "en": "No fresh crypto-headline drivers: the weekend's two hack headlines (Coinbase, Binance/WSJ) are now past the hard rule's 24h window, and the ETF-inflow figure (BTC $282M, Christmas Eve) is now past the 12h freshness window for a headline driver, so it no longer counts as fresh even though flowCtx.etf still reads 'in'. Extreme fear without a sharp change (13/100, was 16, a 3-point drop, below the 15-point panic threshold). Implied volatility edging up (68.19, +1.01% over 24h). ETH and BTC nearly even over the last day (ETH/BTC +0.12%, inside the ±1% threshold that would move conviction). Coinbase premium in sell territory on both coins at a similar magnitude (ETH -0.084%, BTC -0.074% 24h avg): could be USDT skew rather than real flow, not counted as a strong driver on its own."
+    }
+  },
+  "personal": {
+    "patternId": "homerun-exit",
+    "note": {
+      "es": "Ayer (26 dic, dato de Mi Mesa) el journal mostro disciplina real: sin revancha ni sobre-operar, mejor que toda la semana pasada. Pero de 3 posiciones, 2 cerraron en stop completo sin haber cobrado nada: sigue sin bajar el fullStopRate. Si algo dispara hoy, cobra la mitad en TP1 antes de pensar en el runner; solo ~5.3% de las entradas llega a TP2 (dato del 22 nov).",
+      "en": "Yesterday (Dec 26, Closed Desk data) the journal showed real discipline: no revenge, no overtrading, better than all of last week. But of 3 positions, 2 closed on a full stop without banking anything: the full-stop rate still hasn't come down. If anything triggers today, bank half at TP1 before thinking about the runner; only ~5.3% of entries reach TP2 (Nov 22 data)."
+    },
+    "capLine": {
+      "es": "Stop puesto en el libro al entrar · tamano definido por el riesgo antes de entrar · no anadir a una posicion perdedora",
+      "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+    }
+  },
+  "instruments": {
+    "ETHUSDT": {
+      "price": 1576.51,
+      "biasDay": "NEUTRAL",
+      "biasSession": "NEUTRAL",
+      "conviction": "baja",
+      "move24h": {
+        "dir": "FLAT",
+        "pct": 0.04
+      },
+      "regime": "CHOP",
+      "tcl": {
+        "v": 0,
+        "flip": 1589.36
+      },
+      "context": {
+        "es": "Precio en 1,576.51, justo en el cluster del VAL de ayer (1,576.77), el EMA20 (1,576.80) y el VWAP (1,576.10): sin zona a tiro en el precio actual. El movimiento de 24 horas quedo FLAT (+0.04%, bajo el umbral de 0.10%) y el checklist de tendencia paso de largo normal (v=2) ayer a sin veredicto (v=0): el impulso alcista de la noche se diluyo. Regimen BEAR con puntaje bajo (2 de 3 necesarios, sin evento de ruptura), chopIdx 58.8 cerca del umbral de rango (61.8): dia de transicion, no de tendencia clara. Dia nuevo muy temprano (80 minutos desde las 00:00 UTC), rango de hoy apenas 9.4 puntos. Zona de venta de referencia en el cluster POC/VAH/IBH (1,596.32-1,603.05, 1.3-1.7% arriba) y zona de compra de referencia en el cluster PDL/ONL de ayer (1,566.92-1,572.29, 0.3-0.6% abajo); ninguna puede ser A+ hoy por el movimiento FLAT. Liquidaciones de las ultimas 18 horas 68% largas (ya se limpiaron largos).",
+        "en": "Price at 1,576.51, right on yesterday's VAL cluster (1,576.77), the EMA20 (1,576.80) and the VWAP (1,576.10): nothing in reach at the current price. The 24h move came in FLAT (+0.04%, under the 0.10% threshold) and the trend checklist went from a normal-size long (v=2) yesterday to no verdict (v=0): the overnight rally faded. Regime BEAR with a low score (2 of 3 needed, no breakout event), chopIdx 58.8 close to the range threshold (61.8): a transition day, not a clear trend. Very early in the new day (80 minutes since 00:00 UTC), today's range only 9.4 points so far. Reference sell zone at the POC/VAH/IBH cluster (1,596.32-1,603.05, 1.3-1.7% up) and reference buy zone at yesterday's PDL/ONL cluster (1,566.92-1,572.29, 0.3-0.6% down); neither can be A+ today given the FLAT move. Liquidations over the last 18 hours 68% long (longs already swept)."
+      },
+      "levels": {
+        "vah": 1600.97,
+        "poc": 1596.32,
+        "val": 1576.77,
+        "pdh": 1617.99,
+        "pdl": 1566.92,
+        "dayOpen": 1578.97,
+        "vwap": 1576.1,
+        "pwh": 1625.73,
+        "pwl": 1446.31
+      },
+      "zones": [
+        {
+          "range": [
+            1596.32,
+            1603.05
+          ],
+          "dir": "SHORT",
+          "type": "fade_vah",
+          "confluence": 6,
+          "grade": "B",
+          "tcl": null,
+          "vs24h": "flat",
+          "why": {
+            "es": "Junta el VAH de ayer (1,600.97) con el POC de ayer (1,596.32) y el maximo del Initial Balance de hoy (IBH 1,603.05), dentro de la zona dorada corta de hoy (1,598.48-1,607.06), reforzado por un iFVG bajista de 15 minutos que cubre parte del cluster (1,599.60-1,602.69, peso 2 por ser del TF de sesion o mayor). Encaja con un dia de rango en Asia (fade del extremo alto). Movimiento de 24 horas FLAT: no puede ser A+ (regla 1c exige vs24h=with), tope B.",
+            "en": "Stacks yesterday's VAH (1,600.97) with yesterday's POC (1,596.32) and today's Initial Balance high (IBH 1,603.05), inside today's short golden zone (1,598.48-1,607.06), reinforced by a bearish 15-minute iFVG covering part of the cluster (1,599.60-1,602.69, weight 2 for being the session TF or higher). Fits an Asia range day (fading the high extreme). 24h move FLAT: cannot be A+ (rule 1c needs vs24h=with), capped at B."
+          },
+          "play": {
+            "trigger": {
+              "es": "Retest de 1,596.32-1,603.05 con cierre de 5 minutos de rechazo bajo 1,598.00 (segunda prueba del cluster POC/VAH/IBH); una ruptura sostenida sobre 1,603.05 invalida. Sin ese cierre, no vender la mecha sola.",
+              "en": "A retest of 1,596.32-1,603.05 with a 5-minute rejection close under 1,598.00 (a second test of the POC/VAH/IBH cluster); a sustained break above 1,603.05 invalidates it. Without that close, do not sell the wick alone."
+            },
+            "stop": 1604.0,
+            "tp1": 1588.55,
+            "tp2": 1576.77,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "Para arriesgar $50: unos 8.3 ETH (distancia al stop $6.00 desde la entrada en 1,598.00).",
+              "en": "To risk $50: about 8.3 ETH (stop distance $6.00 from the 1,598.00 entry)."
+            }
+          },
+          "fvg": [
+            {
+              "tf": "15m",
+              "dir": "bear",
+              "range": [
+                1599.6,
+                1602.69
+              ],
+              "weight": 2,
+              "role": {
+                "es": "confluencia",
+                "en": "confluence"
+              }
+            }
+          ]
+        },
+        {
+          "range": [
+            1566.92,
+            1572.29
+          ],
+          "dir": "LONG",
+          "type": "sweep_pdl",
+          "confluence": 6,
+          "grade": "B",
+          "tcl": null,
+          "vs24h": "flat",
+          "why": {
+            "es": "Junta el PDL de ayer (1,566.92, igual al minimo overnight ONL 1,567.49) con el ultimo swing bajo de 5 minutos (sl5 1,572.29), reforzado por un iFVG alcista de 15 minutos que cubre el borde inferior (1,565.90-1,567.91, peso 2 por ser del TF de sesion o mayor). El precio ya esta por debajo del borde de descuento de hoy (disc25 1,579.69): zona aun mas barata. Movimiento de 24 horas FLAT: no puede ser A+ (regla 1c exige vs24h=with); ademas es tipo barrida (sweep_pdl), excluido de A+ siempre. Tope B.",
+            "en": "Stacks yesterday's PDL (1,566.92, the same as the overnight low ONL 1,567.49) with the last 5-minute swing low (sl5 1,572.29), reinforced by a bullish 15-minute iFVG covering the lower edge (1,565.90-1,567.91, weight 2 for being the session TF or higher). Price already sits below today's discount edge (disc25 1,579.69): an even cheaper zone. 24h move FLAT: cannot be A+ (rule 1c needs vs24h=with); also a sweep type (sweep_pdl), always excluded from A+. Capped at B."
+          },
+          "play": {
+            "trigger": {
+              "es": "Barrida bajo 1,566.92 (PDL de ayer) con cierre de 5 minutos de reclamo de vuelta arriba; o retroceso a 1,566.92-1,572.29 con cierre de reclamo sobre 1,567.49 (ONL). Sin ese cierre, no comprar la mecha sola.",
+              "en": "A sweep under 1,566.92 (yesterday's PDL) with a 5-minute reclaim close back up; or a pullback into 1,566.92-1,572.29 with a reclaim close above 1,567.49 (ONL). Without that close, do not buy the wick alone."
+            },
+            "stop": 1562.0,
+            "tp1": 1576.77,
+            "tp2": 1588.55,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "Para arriesgar $50: unos 9.1 ETH (distancia al stop $5.50 desde la entrada en 1,567.50).",
+              "en": "To risk $50: about 9.1 ETH (stop distance $5.50 from the 1,567.50 entry)."
+            }
+          },
+          "fvg": [
+            {
+              "tf": "15m",
+              "dir": "bull",
+              "range": [
+                1565.9,
+                1567.91
+              ],
+              "weight": 2,
+              "role": {
+                "es": "confluencia",
+                "en": "confluence"
+              }
+            }
+          ]
+        }
+      ],
+      "verdict": {
+        "signal": "WAIT",
+        "reason": {
+          "es": "Precio sentado en el cluster VAL/EMA20/VWAP (1,576.10-1,576.80), sin zona a tiro ahi mismo. Movimiento de 24 horas FLAT (+0.04%) descarta cualquier A+ hoy (regla 1c exige vs24h=with) y el checklist de tendencia no tiene veredicto (v=0). Las dos zonas de referencia (venta POC/VAH/IBH 1,596.32-1,603.05; compra PDL/ONL 1,566.92-1,572.29) quedan en B, a 0.3-1.7% del precio. Conviccion baja. WAIT, vigilar cual se toca primero con gatillo confirmado.",
+          "en": "Price sits on the VAL/EMA20/VWAP cluster (1,576.10-1,576.80), nothing in reach right there. The FLAT 24h move (+0.04%) rules out any A+ today (rule 1c needs vs24h=with) and the trend checklist has no verdict (v=0). Both reference zones (POC/VAH/IBH sell 1,596.32-1,603.05; PDL/ONL buy 1,566.92-1,572.29) stay at B, 0.3-1.7% from price. Conviction low. WAIT, watch which one gets tagged first with a confirmed trigger."
+        }
+      },
+      "counterCase": {
+        "es": "Si el precio rompe con cierre de 5 minutos sobre 1,603.05 (IBH) antes de que el checklist de tendencia de un veredicto, el escenario cambia a buscar continuacion hacia el PDH de ayer (1,617.99): las liquidaciones de largos ya limpiadas (68% en 18 horas) podrian significar que la presion vendedora forzada ya paso y no que falte combustible alcista. Lo mantengo como empate, sin perseguir ningun lado hasta que uno confirme con gatillo.",
+        "en": "If price breaks with a 5-minute close above 1,603.05 (IBH) before the trend checklist gives a verdict, the scenario shifts to looking for continuation toward yesterday's PDH (1,617.99): the longs already swept (68% over 18 hours) could mean the forced selling pressure already passed rather than that bullish fuel is missing. I keep this as a tie, not chasing either side until one confirms with a trigger."
+      },
+      "predictions": [
+        {
+          "id": "ETH-1",
+          "kind": "level",
+          "text": {
+            "es": "ETH no cierra ninguna vela de 15 minutos por debajo de 1,566.92 (PDL de ayer) antes de las 14:45 UTC de hoy.",
+            "en": "ETH does not close any 15-minute candle below 1,566.92 (yesterday's PDL) before 14:45 UTC today."
+          },
+          "resolveAt": "2026-12-28T14:45:00Z"
+        },
+        {
+          "id": "ETH-2",
+          "kind": "range",
+          "text": {
+            "es": "ETH se mantiene entre 1,571.79 (minimo de hoy hasta ahora) y 1,617.99 (PDH de ayer) en cierres de 15 minutos hasta las 14:45 UTC.",
+            "en": "ETH stays between 1,571.79 (today's low so far) and 1,617.99 (yesterday's PDH) on 15-minute closes until 14:45 UTC."
+          },
+          "resolveAt": "2026-12-28T14:45:00Z"
+        }
+      ]
+    },
+    "BTCUSDT": {
+      "price": 49212.7,
+      "biasDay": "LONG",
+      "biasSession": "LONG",
+      "conviction": "baja",
+      "move24h": {
+        "dir": "LONG",
+        "pct": 0.13
+      },
+      "regime": "CHOP",
+      "tcl": {
+        "v": 0,
+        "flip": 49655.44
+      },
+      "context": {
+        "es": "Precio en 49,212.70, justo en el cluster del VAL de ayer (49,253.83) y el EMA20 (49,212.58): sin zona a tiro en el precio actual. El movimiento de 24 horas quedo LONG pero debil (+0.13%, apenas sobre el umbral de 0.10%) y el checklist de tendencia paso de largo reducido (v=1) ayer a sin veredicto (v=0). Regimen BEAR con puntaje bajo (1 de 3 necesarios), chopIdx 58.4 cerca del umbral de rango: dia de transicion. Dia nuevo muy temprano, rango de hoy apenas 268.9 puntos. Zona de venta de referencia en el cluster POC/VAH/IBH (49,829.09-50,145.00, 1.3-1.9% arriba) y zona de compra de referencia en el cluster PDL/ONL de ayer (48,915.44-49,029.14, 0.4-0.6% abajo); la de venta no puede ser A+ (va contra el movimiento de 24 horas, aunque debil) y la de compra tampoco (es tipo barrida, excluido de A+ siempre aunque vaya a favor). Liquidaciones de las ultimas 16.6 horas parejas (62% largas, zona mixta).",
+        "en": "Price at 49,212.70, right on yesterday's VAL cluster (49,253.83) and the EMA20 (49,212.58): nothing in reach at the current price. The 24h move came in LONG but weak (+0.13%, barely over the 0.10% threshold) and the trend checklist went from a reduced-size long (v=1) yesterday to no verdict (v=0). Regime BEAR with a low score (1 of 3 needed), chopIdx 58.4 close to the range threshold: a transition day. Very early in the new day, today's range only 268.9 points so far. Reference sell zone at the POC/VAH/IBH cluster (49,829.09-50,145.00, 1.3-1.9% up) and reference buy zone at yesterday's PDL/ONL cluster (48,915.44-49,029.14, 0.4-0.6% down); the sell can't be A+ (it runs against the 24h move, weak as it is) and neither can the buy (it's a sweep type, always excluded from A+ even though it runs with the move). Liquidations over the last 16.6 hours even (62% long, mixed zone)."
+      },
+      "levels": {
+        "vah": 50020.85,
+        "poc": 49829.09,
+        "val": 49253.83,
+        "pdh": 50419.29,
+        "pdl": 48915.44,
+        "dayOpen": 49282.2,
+        "vwap": 49176.83,
+        "pwh": 50704.68,
+        "pwl": 44468.0
+      },
+      "zones": [
+        {
+          "range": [
+            49829.09,
+            50145.0
+          ],
+          "dir": "SHORT",
+          "type": "fade_vah",
+          "confluence": 6,
+          "grade": "B",
+          "tcl": null,
+          "vs24h": "against",
+          "why": {
+            "es": "Junta el VAH de ayer (50,020.85) con el POC de ayer (49,829.09) y el maximo del Initial Balance de hoy (IBH 50,145.00), dentro de la zona dorada corta de hoy (49,844.82-50,097.47), reforzado por un FVG bajista de 1 hora que cubre casi todo el cluster (49,932.75-50,128.24, peso 2 por ser del TF de sesion o mayor). Va en contra del movimiento de 24 horas (+0.13%, debil): no puede ser A+ (regla 1c exige vs24h=with), tope B.",
+            "en": "Stacks yesterday's VAH (50,020.85) with yesterday's POC (49,829.09) and today's Initial Balance high (IBH 50,145.00), inside today's short golden zone (49,844.82-50,097.47), reinforced by a bearish 1-hour FVG covering most of the cluster (49,932.75-50,128.24, weight 2 for being the session TF or higher). Runs against the 24h move (+0.13%, weak): cannot be A+ (rule 1c needs vs24h=with), capped at B."
+          },
+          "play": {
+            "trigger": {
+              "es": "Retest de 49,829.09-50,145.00 con cierre de 5 minutos de rechazo bajo 49,850 (segunda prueba del cluster POC/VAH/IBH); una ruptura sostenida sobre 50,145.00 invalida. Sin ese cierre, no vender la mecha sola.",
+              "en": "A retest of 49,829.09-50,145.00 with a 5-minute rejection close under 49,850 (a second test of the POC/VAH/IBH cluster); a sustained break above 50,145.00 invalidates it. Without that close, do not sell the wick alone."
+            },
+            "stop": 50180.0,
+            "tp1": 49253.83,
+            "tp2": 48915.44,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "Para arriesgar $50: unos 0.152 BTC (distancia al stop $330 desde la entrada en 49,850).",
+              "en": "To risk $50: about 0.152 BTC (stop distance $330 from the 49,850 entry)."
+            }
+          },
+          "fvg": [
+            {
+              "tf": "1h",
+              "dir": "bear",
+              "range": [
+                49932.75,
+                50128.24
+              ],
+              "weight": 2,
+              "role": {
+                "es": "confluencia",
+                "en": "confluence"
+              }
+            }
+          ]
+        },
+        {
+          "range": [
+            48915.44,
+            49029.14
+          ],
+          "dir": "LONG",
+          "type": "sweep_pdl",
+          "confluence": 6,
+          "grade": "B",
+          "tcl": null,
+          "vs24h": "with",
+          "why": {
+            "es": "Junta el PDL de ayer (48,915.44, igual al minimo overnight ONL) con el ultimo swing bajo de 5 minutos (sl5 49,029.14), reforzado por un iFVG alcista de 15 minutos que cubre el cluster (48,985.81-49,001.00, peso 2 por ser del TF de sesion o mayor). El precio ya esta por debajo del borde de descuento de hoy (disc25 49,291.40): zona aun mas barata. Va a favor del movimiento de 24 horas (+0.13%, debil) pero es tipo barrida (sweep_pdl), excluido de A+ siempre aunque vaya a favor (regla 1c). Tope B.",
+            "en": "Stacks yesterday's PDL (48,915.44, the same as the overnight low ONL) with the last 5-minute swing low (sl5 49,029.14), reinforced by a bullish 15-minute iFVG covering the cluster (48,985.81-49,001.00, weight 2 for being the session TF or higher). Price already sits below today's discount edge (disc25 49,291.40): an even cheaper zone. Runs with the 24h move (+0.13%, weak) but is a sweep type (sweep_pdl), always excluded from A+ even with the move (rule 1c). Capped at B."
+          },
+          "play": {
+            "trigger": {
+              "es": "Barrida bajo 48,915.44 (PDL de ayer) con cierre de 5 minutos de reclamo de vuelta arriba; o retroceso a 48,915.44-49,029.14 con cierre de reclamo sobre 48,950. Sin ese cierre, no comprar la mecha sola.",
+              "en": "A sweep under 48,915.44 (yesterday's PDL) with a 5-minute reclaim close back up; or a pullback into 48,915.44-49,029.14 with a reclaim close above 48,950. Without that close, do not buy the wick alone."
+            },
+            "stop": 48800.0,
+            "tp1": 49253.83,
+            "tp2": 49829.09,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "Para arriesgar $50: unos 0.333 BTC (distancia al stop $150 desde la entrada en 48,950).",
+              "en": "To risk $50: about 0.333 BTC (stop distance $150 from the 48,950 entry)."
+            }
+          },
+          "fvg": [
+            {
+              "tf": "15m",
+              "dir": "bull",
+              "range": [
+                48985.81,
+                49001.0
+              ],
+              "weight": 2,
+              "role": {
+                "es": "confluencia",
+                "en": "confluence"
+              }
+            }
+          ]
+        }
+      ],
+      "verdict": {
+        "signal": "WAIT",
+        "reason": {
+          "es": "Precio sentado en el cluster VAL/EMA20 (49,212.58-49,253.83), sin zona a tiro ahi mismo. El movimiento de 24 horas es LONG pero debil (+0.13%) y el checklist de tendencia no tiene veredicto (v=0). La venta de referencia (POC/VAH/IBH, 49,829.09-50,145.00) va en contra del movimiento, tope B; la compra de referencia (PDL/ONL, 48,915.44-49,029.14) va a favor pero es tipo barrida, excluida de A+ siempre. Conviccion baja. WAIT, vigilar cual se toca primero con gatillo confirmado.",
+          "en": "Price sits on the VAL/EMA20 cluster (49,212.58-49,253.83), nothing in reach right there. The 24h move is LONG but weak (+0.13%) and the trend checklist has no verdict (v=0). The reference sell (POC/VAH/IBH, 49,829.09-50,145.00) runs against the move, capped at B; the reference buy (PDL/ONL, 48,915.44-49,029.14) runs with it but is a sweep type, always excluded from A+. Conviction low. WAIT, watch which one gets tagged first with a confirmed trigger."
+        }
+      },
+      "counterCase": {
+        "es": "Si el precio rompe con cierre de 5 minutos sobre 50,145.00 (IBH) antes de que el checklist de tendencia de un veredicto, el escenario cambia a buscar continuacion hacia el PDH de ayer (50,419.29): el interes abierto bajando levemente (-0.13% en 24 horas) podria significar que el rally pierde combustible fresco antes de llegar siquiera a la zona de venta, lo que favoreceria un giro mas corto de lo esperado. Lo mantengo como esta, conviccion baja, sin GO.",
+        "en": "If price breaks with a 5-minute close above 50,145.00 (IBH) before the trend checklist gives a verdict, the scenario shifts to looking for continuation toward yesterday's PDH (50,419.29): open interest easing slightly (-0.13% over 24h) could mean the rally is running low on fresh fuel before it even reaches the sell zone, which would favor a shorter-lived turn than expected. I keep it as is, low conviction, no GO."
+      },
+      "predictions": [
+        {
+          "id": "BTC-1",
+          "kind": "level",
+          "text": {
+            "es": "BTC no cierra ninguna vela de 15 minutos por debajo de 48,915.44 (PDL de ayer) antes de las 14:45 UTC de hoy.",
+            "en": "BTC does not close any 15-minute candle below 48,915.44 (yesterday's PDL) before 14:45 UTC today."
+          },
+          "resolveAt": "2026-12-28T14:45:00Z"
+        },
+        {
+          "id": "BTC-2",
+          "kind": "range",
+          "text": {
+            "es": "BTC se mantiene entre 49,029.14 (minimo de hoy hasta ahora) y 50,419.29 (PDH de ayer) en cierres de 15 minutos hasta las 14:45 UTC.",
+            "en": "BTC stays between 49,029.14 (today's low so far) and 50,419.29 (yesterday's PDH) on 15-minute closes until 14:45 UTC."
+          },
+          "resolveAt": "2026-12-28T14:45:00Z"
+        }
+      ]
+    }
+  },
+  "graded": {
+    "plan": "2026-12-27",
+    "line": {
+      "es": "2026-12-27: 1 de 2 zonas resueltas (no rotas) gano, 4 de 8 predicciones acertaron (detalle en state/crypto-state.json).",
+      "en": "2026-12-27: 1 of 2 resolved (non-broken) zones won, 4 of 8 predictions hit (detail in state/crypto-state.json)."
+    }
+  }
+}
