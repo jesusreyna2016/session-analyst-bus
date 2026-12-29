@@ -1,57 +1,56 @@
 {
   "schema": "crypto-plan-1",
-  "runType": "crypto-close",
-  "builtAt": "2026-12-29T01:30:00Z",
+  "runType": "crypto-ny",
+  "builtAt": "2026-12-29T14:53:00Z",
   "date": "2026-12-29",
-  "slot": "close",
-  "validUntil": "2026-12-29T14:45:00Z",
+  "slot": "ny",
+  "validUntil": "2026-12-30T00:00:00Z",
   "dataHealth": {
-    "snapshotAgeMin": 0,
+    "snapshotAgeMin": 8,
     "stale": [],
     "missing": [],
     "notes": [
       {
-        "es": "Feed, regimen y checklist de tendencia de ETH y BTC frescos (0-15 minutos); orb fresco. pdh/pdl de orb y de feed.raw coinciden en las dos monedas, sin senal de congelamiento. El ultimo cierre diario de CME (macro.crypto.cmeGap) sigue fechado jueves 24 de diciembre (no viernes, cierre adelantado por Navidad): la regla del hueco del CME no aplica hoy, cmeGap va en null.",
-        "en": "ETH and BTC feed, regime and trend checklist are fresh (0-15 minutes); orb is fresh. orb's and feed.raw's pdh/pdl match on both coins, no sign of freezing. The last CME daily close (macro.crypto.cmeGap) is still dated Thursday Dec 24 (not a Friday, moved up for Christmas): the CME gap rule does not apply today, cmeGap is null."
+        "es": "Feed, regimen y checklist de tendencia de ETH y BTC frescos en esta corrida (el mas viejo, el checklist de las dos, a unos 53 minutos, dentro del umbral de 75); orb fresco. El ultimo cierre diario de CME (macro.crypto.cmeGap) ahora es del lunes 28 de diciembre (no viernes): la regla del hueco del CME sigue sin aplicar. macro.crypto.dvol fallo esta corrida (error del proveedor); uso en su lugar el dvolRank de cada simbolo (ETH 25, BTC 26, igual de barato que en el close). etfFlows tambien fallo (error del proveedor): flowCtx.etf se deja igual que en el close (in), sin dato nuevo.",
+        "en": "ETH and BTC feed, regime and trend checklist are fresh this run (the oldest, both coins' checklist, about 53 minutes, inside the 75-minute cutoff); orb is fresh. The last CME daily close (macro.crypto.cmeGap) is now dated Monday Dec 28 (not a Friday): the CME gap rule still does not apply. macro.crypto.dvol failed this run (provider error); using each symbol's own dvolRank instead (ETH 25, BTC 26, just as cheap as at the close). etfFlows also failed (provider error): flowCtx.etf is left as it was at the close (in), no new data."
       },
       {
-        "es": "Calificacion de ayer (grade_plans.py --crypto 2026-12-28, close y ny): 0 de 8 predicciones de texto acertaron, 2 zonas se rompieron sin reclamar (sweep_pdl en las dos monedas en el close) y las 6 restantes quedaron sin tocar. El sesgo automatico largo de BTC fallo en el close (-703.54 puntos) y el corto de ETH fallo en la ny (+21.59 puntos): el mercado cayo con fuerza (shock de Cuba) y luego recupero parte de la caida, en contra de las dos llamadas. Detalle completo y contexto en state/crypto-state.json.",
-        "en": "Yesterday's grading (grade_plans.py --crypto 2026-12-28, close and ny): 0 of 8 text predictions hit, 2 zones broke without reclaiming (sweep_pdl on both coins in the close) and the remaining 6 stayed untouched. BTC's automatic long call missed in the close (-703.54 points) and ETH's short call missed in the ny (+21.59 points): the market dropped hard (Cuba shock) and then clawed back part of the drop, against both calls. Full detail and context in state/crypto-state.json."
+        "es": "method/lint_plan.py da 4 WARN (0 ERROR): vs24h de las dos zonas de ETH quedo congelado del close y ya no coincide con el movimiento de 24 horas, que se dio vuelta de SHORT a LONG (regla dura de crypto-ny, no se recalifica); y ninguna moneda tiene una zona viva (sin romper) a 2% del precio (ETH 2.0%, BTC 2.2%), que en crypto-ny es solo aviso, no bloqueo (regla 1c punto 4).",
+        "en": "method/lint_plan.py reports 4 WARNs (0 ERROR): the vs24h of ETH's two zones is frozen from the close and no longer matches the 24h move, which flipped from SHORT to LONG (crypto-ny hard rule, not re-graded); and neither coin has a live (unbroken) zone within 2% of price (ETH 2.0%, BTC 2.2%), which in crypto-ny is advisory only, not a blocker (rule 1c point 4)."
       }
     ]
   },
   "summary": {
-    "es": "Shock activo ahora mismo (live/shock.json): titulares seguidos del ataque militar de EE.UU. a Cuba (accion confirmada por Trump, vuelos comerciales suspendidos, futuros de EE.UU. y cripto golpeados), el ultimo visto hace 5 minutos. La regla dura tapa el verdict en WAIT como maximo en ETH y BTC durante la hora siguiente al ultimo titular (hasta las 02:10 UTC aprox). El movimiento de 24 horas quedo corto pero debil en las dos monedas tras la caida y la recuperacion parcial de ayer (ETH -0.13%, BTC -0.44%; BTC toco bajo 48,000 y ahora cotiza en 49,131.89). El checklist de tendencia da un leve largo en ETH (v=1): la venta que seguiria al movimiento de 24 horas va en contra del checklist, sin A+ posible. En BTC el checklist sigue sin veredicto (v=0) pero las dos zonas a tiro son una oferta sin reclamar en el techo (tipo que la regla 1c no reconoce como A+) y una ruptura de VAH/IBH en contra del movimiento de 24 horas: tampoco hay A+. WAIT en las dos monedas, conviccion baja, riesgo de fondo ALTO. Un titular fresco de liquidacion (Aave acelerando un unwind apalancado de 477M USD en ETH, hace menos de una hora) pesa en especial sobre ETH. Minuta de la Fed (FOMC) el miercoles 30 de diciembre a las 19:00 UTC, alto impacto USD; inventarios de crudo el mismo dia.",
-    "en": "Active shock right now (live/shock.json): follow-on headlines from the US military strike on Cuba (action confirmed by Trump, commercial flights suspended, US futures and crypto hit), the latest seen 5 minutes ago. The hard rule caps the verdict at WAIT on ETH and BTC for the hour following the latest headline (until roughly 02:10 UTC). The 24h move came in short but weak on both coins after yesterday's drop and partial recovery (ETH -0.13%, BTC -0.44%; BTC touched below 48,000 and now trades at 49,131.89). The trend checklist shows a slight long on ETH (v=1): the sell that would follow the 24h move runs against the checklist, so no A+ there. On BTC the checklist still has no verdict (v=0), but both zones in reach are an unreclaimed offer at the ceiling (a type rule 1c does not recognize as A+) and a VAH/IBH break against the 24h move: no A+ there either. WAIT on both coins, low conviction, background risk HIGH. A fresh liquidation headline (Aave accelerating a $477M leveraged ETH unwind, under an hour old) weighs especially on ETH. Fed minutes (FOMC) Wednesday Dec 30 at 19:00 UTC, high-impact USD; crude oil inventories the same day."
+    "es": "El shock de Cuba ya paso (live/shock.json sin eventos activos, el ultimo titular de seguimiento hace poco mas de una hora): la ventana de riesgo de la corrida anterior ya vencio y no hay una nueva. Las dos monedas se dieron vuelta con fuerza durante la noche y la madrugada: ETH barrio el PDH de ayer (hasta 1,587.85, pegado a la invalidacion de la venta) y luego se desplomo hasta 1,542.24 antes de recuperar a 1,550.20 ahora mismo; BTC rompio el Initial Balance al alza hasta 49,299.99 y tambien se desplomo hasta 48,119.23 antes de recuperar a 48,312.20. El movimiento de 24 horas se dio vuelta en ETH (de SHORT debil a LONG +0.58%) y se marco mas en BTC (SHORT -0.54%). Las dos monedas cotizan ahora mismo dentro de su propia tierra de nadie del dia (ETH 1,535.89-1,560.06, BTC 48,262.36-48,682.52), con el checklist de tendencia sin veredicto en las dos y el regimen de 5 minutos en rango (CHOP confirmado en ETH, neutral sin confirmar en BTC). La compra de referencia de la corrida anterior se rompio sin reclamar en las dos monedas (ETH bajo el VAH de ayer, BTC bajo el borde del Initial Balance ya roto) y la venta de referencia queda fuera de alcance util en las dos (ETH 2.0%, BTC 2.2% del precio). NQ y ES abrieron la sesion de NY (08:30 CT) practicamente planos y se deslizan levemente a la baja desde entonces, sin una correlacion clara con el rebote de ETH ahora mismo. AVOID en las dos monedas: no hay borde a tiro, conviccion baja. Minuta de la Fed (FOMC) manana miercoles 30 de diciembre a las 19:00 UTC, alto impacto USD; inventarios de crudo el mismo dia.",
+    "en": "The Cuba shock has passed (live/shock.json shows no active entries, the latest follow-on headline a bit over an hour old): the previous run's risk window has expired and there is no new one. Both coins turned down hard overnight and into the early morning: ETH swept yesterday's PDH (up to 1,587.85, right against the sell zone's invalidation) and then dropped to 1,542.24 before recovering to 1,550.20 right now; BTC broke its Initial Balance up to 49,299.99 and also dropped to 48,119.23 before recovering to 48,312.20. The 24h move flipped on ETH (from weak SHORT to LONG +0.58%) and got more marked on BTC (SHORT -0.54%). Both coins are trading right now inside their own no-man's-land for the day (ETH 1,535.89-1,560.06, BTC 48,262.36-48,682.52), with the trend checklist showing no verdict on either and the 5-minute regime in range mode (confirmed CHOP on ETH, unconfirmed neutral on BTC). The previous run's reference buy broke without reclaiming on both coins (ETH under yesterday's VAH, BTC under the already-broken Initial Balance edge) and the reference sell is now out of useful reach on both (ETH 2.0%, BTC 2.2% of price). NQ and ES opened the NY session (08:30 CT) essentially flat and have drifted slightly lower since, with no clear correlation to ETH's bounce right now. AVOID on both coins: nothing within reach, low conviction. Fed minutes (FOMC) tomorrow, Wednesday Dec 30 at 19:00 UTC, high-impact USD; crude oil inventories the same day."
   },
   "focus": {
     "sym": "ETHUSDT",
     "setup": {
-      "es": "Foco por defecto, ETH. En 1,579.25, justo tras barrer el PDH de ayer (1,583.89) y cerrar de vuelta abajo (sweep PDH:dn, esta misma vela). Zona de venta B en el cluster PDH/ONH/FVG bajista (1,581.95-1,585.51, 0.2% arriba) y zona de compra B en el cluster VAH/EMA50 (1,560.14-1,567.31, 0.8% abajo), ninguna A+ (la venta va en contra del leve largo del checklist; la compra va en contra del movimiento de 24 horas). Shock activo por Cuba: WAIT, no comprometerse hasta que pase la hora de riesgo y aparezca un gatillo confirmado.",
-      "en": "Default focus, ETH. At 1,579.25, right after sweeping yesterday's PDH (1,583.89) and closing back under it (sweep PDH:dn, this very candle). A B sell zone sits at the PDH/ONH/bearish-FVG cluster (1,581.95-1,585.51, 0.2% up) and a B buy zone at the VAH/EMA50 cluster (1,560.14-1,567.31, 0.8% down), neither A+ (the sell runs against the checklist's slight long; the buy runs against the 24h move). Active Cuba shock: WAIT, do not commit until the risk hour passes and a confirmed trigger shows up."
+      "es": "Foco por defecto, ETH. En 1,550.20, dentro de su propia tierra de nadie (1,535.89-1,560.06) tras una noche de ida y vuelta: barrio el PDH de ayer cerca de los 1,588 y luego se desplomo a un minimo de 1,542.24. La compra de referencia del close (cluster VAH/EMA50, 1,560.14-1,567.31) se rompio sin reclamar y la venta de referencia (cluster PDH/ONH, 1,581.95-1,585.51) queda a 2.0% de distancia, fuera de alcance util. Sin checklist de tendencia (v=0) y sin borde nuevo a tiro: nada que jugar ahora mismo, vigilar si se arma una base cerca de 1,550 o si el precio vuelve a probar alguno de los dos clusters con un gatillo de cierre confirmado.",
+      "en": "Default focus, ETH. At 1,550.20, inside its own no-man's-land (1,535.89-1,560.06) after a round trip overnight: swept yesterday's PDH near 1,588 and then dropped to a low of 1,542.24. The close's reference buy (VAH/EMA50 cluster, 1,560.14-1,567.31) broke without reclaiming and the reference sell (PDH/ONH cluster, 1,581.95-1,585.51) sits 2.0% away, out of useful reach. No trend-checklist verdict (v=0) and no new edge in reach: nothing to play right now, watch for a base forming near 1,550 or for price retesting either cluster with a confirmed closing trigger."
     }
   },
-  "riskWindow": {
-    "from": "2026-12-29T01:15:29Z",
-    "to": "2026-12-29T02:10:25Z",
-    "why": {
-      "es": "Shock activo (live/shock.json): titulares seguidos de los ataques de EE.UU. a Cuba (accion militar confirmada, vuelos comerciales suspendidos, futuros de EE.UU. y cripto golpeados), el mas reciente visto hace unos minutos (01:10 UTC). Maximo WAIT en ETH y BTC hasta una hora despues del ultimo titular visto.",
-      "en": "Active shock (live/shock.json): follow-on headlines from the US strikes on Cuba (confirmed military action, commercial flights suspended, US futures and crypto hit), the latest seen a few minutes ago (01:10 UTC). Max WAIT on ETH and BTC until an hour after the latest headline seen."
-    }
-  },
+  "riskWindow": null,
   "cryptoContext": {
-    "risk": "ALTO",
+    "risk": "MEDIO",
     "deriv": {
-      "es": "Fondeo de ETH ligeramente cargado de cortos (-0.003% cada 8 horas); BTC neutral (0.0026%). Interes abierto bajando en las dos monedas (ETH -2.3% en 24 horas, BTC -0.92%): cierres de posiciones tras la caida, no apalancamiento nuevo. Liquidaciones de las ultimas 17 horas mayoria cortas en las dos monedas (ETH 81% cortas, BTC 80% cortas): los cortos que entraron en la caida de Cuba ya se limpiaron bastante en el rebote, ese lado puede estar corto de combustible para una caida adicional inmediata.",
-      "en": "ETH funding lightly shorts-crowded (-0.003% per 8h); BTC neutral (0.0026%). Open interest falling on both coins (ETH -2.3% over 24h, BTC -0.92%): position closing after the drop, not fresh leverage. Liquidations over the last 17 hours were mostly short on both coins (ETH 81% short, BTC 80% short): the shorts who piled in on the Cuba drop have already been swept fairly hard in the bounce, so that side may be short on fuel for an immediate further drop."
+      "es": "Fondeo neutral en las dos monedas ahora (ETH 0.0037% cada 8 horas, antes ligeramente cargado de cortos; BTC 0.0057%, igual que antes). Interes abierto subiendo en ETH (+0.97% en 24 horas, posicion nueva entrando en el rebote) y bajando en BTC (-1.78%, cierres tras la caida). Las liquidaciones de las ultimas 15 horas cambiaron de cara: en ETH quedaron parejas (58% largas), ya no es un lado claramente barrido; en BTC se volvieron mayoria largas (70% largas, antes mayoria cortas): los largos que se metieron en el rebote del Initial Balance ya se limpiaron bastante, ese lado puede estar corto de combustible para otro empuje al alza inmediato.",
+      "en": "Funding is neutral on both coins now (ETH 0.0037% per 8h, was lightly shorts-crowded before; BTC 0.0057%, same as before). Open interest is rising on ETH (+0.97% over 24h, fresh positioning entering the bounce) and falling on BTC (-1.78%, position closing after the drop). Liquidations over the last 15 hours flipped character: on ETH they came in even (58% long), no longer a clearly swept side; on BTC they turned mostly long (70% long, was mostly short before): the longs who piled into the Initial Balance bounce have already been cleared out fairly hard, so that side may be short on fuel for another immediate push higher."
     },
     "dvol": 67.07,
     "fearGreed": 12,
     "cmeGap": null,
-    "ethBtc24hPct": 0.5,
+    "ethBtc24hPct": -0.09,
     "flowCtx": {
-      "ETHUSDT": { "liq": "shorts", "cbp": "sell" },
-      "BTCUSDT": { "liq": "shorts", "cbp": "sell" },
+      "ETHUSDT": {
+        "liq": "mixed",
+        "cbp": "sell"
+      },
+      "BTCUSDT": {
+        "liq": "longs",
+        "cbp": "sell"
+      },
       "etf": "in",
       "expiry": "none"
     },
@@ -60,60 +59,65 @@
         "theme": "geo",
         "headline": "Trump says U.S. launched a 'precision strike' against Cuba",
         "source": "CNBC",
-        "ageH": 2.4,
+        "ageH": 15.2,
         "note": {
-          "es": "Ataque militar confirmado de EE.UU. a Cuba; titulares de seguimiento (acciones de Trump Media cayendo, vuelos comerciales suspendidos, futuros de EE.UU. subdued) siguen llegando, el ultimo hace 5 minutos. Shock activo (live/shock.json), riskWindow hasta aprox 02:10 UTC.",
-          "en": "Confirmed US military strike on Cuba; follow-on headlines (Trump Media shares falling, commercial flights suspended, US futures subdued) keep coming, the latest 5 minutes ago. Active shock (live/shock.json), risk window until roughly 02:10 UTC."
-        }
-      },
-      {
-        "theme": "liquidation",
-        "headline": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
-        "source": "news aggregator",
-        "ageH": 0.9,
-        "note": {
-          "es": "Propuesta de Aave para acelerar un desapalancamiento de 477M USD en ETH, hace menos de una hora: presion de venta adicional especifica de ETH si se ejecuta, va en counterCase de cualquier zona de compra.",
-          "en": "Aave proposal to accelerate a $477M ETH deleveraging, under an hour old: extra ETH-specific sell pressure if it executes, goes in the counter-case of any buy zone."
+          "es": "El ataque militar de EE.UU. a Cuba sigue siendo el tema de fondo de la manana (vuelos comerciales suspendidos hasta el 2 de enero, acciones de Trump Media golpeadas, futuros de EE.UU. levemente debiles), pero sin un titular nuevo en la ultima hora: ya no hay shock activo (live/shock.json vacio), la ventana de riesgo de la corrida anterior vencio y no se repone. Queda como contexto de fondo, no como gatillo.",
+          "en": "The US military strike on Cuba is still the morning's background story (commercial flights suspended until Jan 2, Trump Media shares hit, US futures mildly weak), but with no fresh headline in the last hour: there is no active shock anymore (live/shock.json is empty), the previous run's risk window expired and is not renewed. It stays as background context, not a trigger."
         }
       }
     ],
     "note": {
-      "es": "Miedo extremo profundizando un poco (12/100, era 13 ayer, caida de 1 punto, por debajo del umbral de panico de 15 puntos). Volatilidad implicita bajando (67.07, -1.57% en 24 horas, DVOL rank bajo 25-26 en las dos monedas: barata, favorece fade en bordes). ETH y BTC parejos en el ultimo dia (ETH/BTC +0.5%, dentro del umbral de +-1% que no mueve la conviccion). Prima de Coinbase en venta en las dos monedas (ETH -0.127%, BTC -0.555% muy marcada ahora mismo frente a su propio promedio de -0.124%): venta de EE.UU. mas fuerte en BTC en este instante, podria ser desvio del USDT. Vencimientos de opciones de hoy chicos en las dos monedas (21M ETH, 123M BTC), no activan riskWindow propio. Racha de 3 dias de entradas de ETF en BTC (+2M hoy, +10M en 5 dias) y de salidas en ETH (-10M hoy, 1 dia de racha): ninguna pasa el umbral de +-100M/+-50M para contar como driver fuerte.",
-      "en": "Extreme fear deepening slightly (12/100, was 13 yesterday, a 1-point drop, below the 15-point panic threshold). Implied volatility easing (67.07, -1.57% over 24h, DVOL rank low at 25-26 on both coins: cheap, favors fading range edges). ETH and BTC nearly even over the last day (ETH/BTC +0.5%, inside the +-1% threshold that doesn't move conviction). Coinbase premium in sell territory on both coins (ETH -0.127%, BTC -0.555% quite pronounced right now versus its own -0.124% average): US selling looks stronger in BTC at this instant, could be USDT skew. Today's options expiries are small on both coins (21M ETH, 123M BTC), no risk window of their own. A 3-day streak of BTC ETF inflows (+$2M today, +$10M over 5 days) and ETH outflows (-$10M today, 1-day streak): neither crosses the +-100M/+-50M threshold to count as a strong driver."
+      "es": "Miedo extremo sin cambio (12/100, igual que en el close). Volatilidad implicita: el dato agregado de Deribit fallo esta corrida, pero el rango propio de cada simbolo sigue barato (dvolRank 25 ETH, 26 BTC, igual que en el close): favorece fade en bordes, no rupturas. ETH y BTC parejos en el ultimo dia (ETH/BTC -0.09%, dentro del umbral de +-1% que no mueve conviccion). Prima de Coinbase sigue en venta en las dos monedas (ETH -0.122% de promedio, BTC -0.119%), sin cambio de caracter. El cierre de CME de referencia ahora es del lunes 28 de diciembre (no viernes): la regla del hueco sigue sin aplicar. Vencimientos de opciones de manana chicos en las dos monedas (20M ETH, 71M BTC), no activan riskWindow propio. Sin dato nuevo de flujos de ETF (fallo el proveedor): se mantiene la racha de entradas de BTC y salidas de ETH del close, sin confirmar hoy.",
+      "en": "Extreme fear unchanged (12/100, same as the close). Implied volatility: Deribit's aggregate figure failed this run, but each symbol's own rank stays cheap (dvolRank 25 ETH, 26 BTC, same as the close): favors fading range edges, not breakouts. ETH and BTC nearly even over the last day (ETH/BTC -0.09%, inside the +-1% threshold that doesn't move conviction). Coinbase premium stays in sell territory on both coins (ETH -0.122% average, BTC -0.119%), no change in character. The reference CME close is now dated Monday Dec 28 (not a Friday): the gap rule still does not apply. Tomorrow's options expiries are small on both coins (20M ETH, 71M BTC), no risk window of their own. No new ETF flow data (provider failed): the close's streak of BTC inflows and ETH outflows carries over unconfirmed today."
     }
   },
   "personal": {
-    "patternId": "se-me-escapa",
+    "patternId": "overtrade-chop",
     "note": {
-      "es": "El precio ya reboto fuerte desde el shock de Cuba (BTC de sub-48,000 a 49,131): si algo dispara en este rebote, no es senal de 'se me escapa', es cuchillo cayendo o subiendo con ruido de titular detras, no de nivel. Nada de perseguir la vela del titular.",
-      "en": "Price already bounced hard off the Cuba shock (BTC from sub-$48,000 to $49,131): if anything triggers inside this bounce, it isn't a 'getting away from me' signal, it's a knife move on headline noise, not on a level. Do not chase the headline candle."
+      "es": "Las dos monedas quedaron dentro de su propia tierra de nadie tras la noche de ida y vuelta: dia de rango, no de giros encadenados. Si no hay un borde a tiro, menos tamano, no mas trades por regla.",
+      "en": "Both coins ended up inside their own no-man's-land after the overnight round trip: a range day, not one for chaining flips. With no edge in reach, cut size, do not cap trade count by rule."
     },
     "capLine": {
-      "es": "Stop puesto en el libro al entrar, tamano definido por el riesgo antes de entrar, no anadir a una posicion perdedora",
-      "en": "Resting stop in the book at entry, size set by risk before entry, no adding to a losing position"
+      "es": "Stop puesto en el libro al entrar · tamano definido por el riesgo antes de entrar · no anadir a una posicion perdedora",
+      "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
     }
   },
   "instruments": {
     "ETHUSDT": {
-      "price": 1579.25,
+      "price": 1550.2,
       "biasDay": "SHORT",
       "biasSession": "SHORT",
       "conviction": "baja",
-      "move24h": { "dir": "SHORT", "pct": -0.13 },
-      "regime": "BULL",
-      "tcl": { "v": 1, "flip": 1555.67 },
+      "move24h": {
+        "dir": "LONG",
+        "pct": 0.58
+      },
+      "regime": "CHOP",
+      "tcl": {
+        "v": 0,
+        "flip": 1557.5
+      },
       "context": {
-        "es": "Precio en 1,579.25, acaba de barrer el PDH de ayer (1,583.89, igual al maximo overnight ONH 1,585.51) y cerrar de vuelta abajo en esta misma vela de 5 minutos (sweep PDH:dn). Regimen de 5 minutos BULL pero sin confirmar (score 1 de 3 necesarios), chopIdx 46.8 (ni rango ni tendencia clara). Checklist de tendencia da un leve largo (v=1, flip en 1,555.67): cualquier venta aqui va en contra del checklist. Movimiento de 24 horas SHORT debil (-0.13%), tras el shock de Cuba de ayer que llevo el precio mucho mas abajo y luego lo recupero.",
-        "en": "Price at 1,579.25, just swept yesterday's PDH (1,583.89, same as the overnight high ONH 1,585.51) and closed back under it this very 5-minute candle (sweep PDH:dn). 5-minute regime reads BULL but unconfirmed (score 1 of 3 needed), chopIdx 46.8 (neither clean range nor clean trend). Trend checklist shows a slight long (v=1, flip at 1,555.67): any sell here runs against the checklist. Weak SHORT 24h move (-0.13%), after yesterday's Cuba shock took price much lower and then recovered it."
+        "es": "Precio en 1,550.20, dentro de la tierra de nadie del dia (1,535.89-1,560.06) y de la caja de rango de 5 minutos ya confirmada (1,544.65-1,562.24, chopIdx 46.8). Desde el close la vela barrio el PDH de ayer y el maximo overnight (hasta 1,587.85, pegado a la invalidacion de la venta de referencia) y luego se dio vuelta con fuerza: rompio por debajo del VAH de ayer sin reclamar y cayo hasta un minimo de 1,542.24 antes de recuperar a los 1,550 actuales. El checklist de tendencia perdio el leve largo que tenia y quedo sin veredicto (v=0, antes v=1 largo). Movimiento de 24 horas dado vuelta a LONG debil (+0.58%, antes SHORT -0.13%). NQ y ES abrieron la sesion de NY (08:30 CT) practicamente planos y se deslizan levemente a la baja desde entonces: ETH no muestra correlacion clara con ellos ahora mismo.",
+        "en": "Price at 1,550.20, inside the day's no-man's-land (1,535.89-1,560.06) and the already-confirmed 5-minute range box (1,544.65-1,562.24, chopIdx 46.8). Since the close the candle swept yesterday's PDH and the overnight high (up to 1,587.85, right against the reference sell's invalidation) and then turned down hard: it broke below yesterday's VAH without reclaiming and fell to a low of 1,542.24 before recovering to the current 1,550. The trend checklist lost the slight long it had and now shows no verdict (v=0, was v=1 long). The 24h move flipped to a weak LONG (+0.58%, was SHORT -0.13%). NQ and ES opened the NY session (08:30 CT) essentially flat and have drifted slightly lower since: ETH shows no clear correlation with them right now."
       },
       "levels": {
-        "vah": 1560.14, "poc": 1535.81, "val": 1528.26,
-        "pdh": 1583.89, "pdl": 1521.80, "dayOpen": 1574.69, "vwap": 1574.93,
-        "pwh": 1625.73, "pwl": 1446.31
+        "vah": 1560.14,
+        "poc": 1535.81,
+        "val": 1528.26,
+        "pdh": 1583.89,
+        "pdl": 1521.8,
+        "dayOpen": 1574.69,
+        "vwap": 1564.65,
+        "pwh": 1625.73,
+        "pwl": 1446.31
       },
       "zones": [
         {
-          "range": [1581.95, 1585.51],
+          "range": [
+            1581.95,
+            1585.51
+          ],
           "dir": "SHORT",
           "type": "sweep_pdh",
           "confluence": 4,
@@ -129,7 +133,7 @@
               "es": "Retest de 1,581.95-1,585.51 con cierre de 5 minutos de rechazo bajo 1,581.50 (segunda prueba del cluster PDH/ONH tras la barrida ya vista); una ruptura sostenida sobre 1,587.80 (techo del FVG ibear) invalida. Sin ese cierre, no vender la mecha sola.",
               "en": "A retest of 1,581.95-1,585.51 with a 5-minute rejection close under 1,581.50 (second test of the PDH/ONH cluster after the sweep already seen); a sustained break above 1,587.80 (the ibear FVG top) invalidates it. Without that close, do not sell the wick alone."
             },
-            "stop": 1588.00,
+            "stop": 1588.0,
             "tp1": 1574.69,
             "tp2": 1560.14,
             "maxNotionalUsd": 50000,
@@ -142,14 +146,23 @@
             {
               "tf": "5m",
               "dir": "bear",
-              "range": [1581.95, 1583.16],
+              "range": [
+                1581.95,
+                1583.16
+              ],
               "weight": 1,
-              "role": { "es": "confluencia", "en": "confluence" }
+              "role": {
+                "es": "confluencia",
+                "en": "confluence"
+              }
             }
           ]
         },
         {
-          "range": [1560.14, 1567.31],
+          "range": [
+            1560.14,
+            1567.31
+          ],
           "dir": "LONG",
           "type": "bounce_vah",
           "confluence": 4,
@@ -165,7 +178,7 @@
               "es": "Barrida bajo 1,560.14 (VAH de ayer) con cierre de 5 minutos de reclamo de vuelta arriba; o retroceso a 1,560.14-1,567.31 con cierre de reclamo sobre 1,562. Sin ese cierre, no comprar la mecha sola.",
               "en": "A sweep under 1,560.14 (yesterday's VAH) with a 5-minute reclaim close back up; or a pullback into 1,560.14-1,567.31 with a reclaim close above 1,562. Without that close, do not buy the wick alone."
             },
-            "stop": 1556.00,
+            "stop": 1556.0,
             "tp1": 1574.69,
             "tp2": 1583.89,
             "maxNotionalUsd": 50000,
@@ -178,18 +191,25 @@
             {
               "tf": "1h",
               "dir": "bull",
-              "range": [1563.80, 1567.31],
+              "range": [
+                1563.8,
+                1567.31
+              ],
               "weight": 2,
-              "role": { "es": "confluencia", "en": "confluence" }
+              "role": {
+                "es": "confluencia",
+                "en": "confluence"
+              }
             }
-          ]
+          ],
+          "broken": true
         }
       ],
       "verdict": {
-        "signal": "WAIT",
+        "signal": "AVOID",
         "reason": {
-          "es": "Shock activo por Cuba tapa el verdict en WAIT como maximo (regla dura, riskWindow hasta aprox 02:10 UTC). Aun sin el shock, no hay A+: la venta del cluster PDH/ONH es tipo barrida (excluida siempre) y ademas va contra el leve largo del checklist (tcl contra); la compra en VAH/EMA50 va en contra del movimiento de 24 horas. Conviccion baja. WAIT, vigilar cual zona se toca primero con gatillo confirmado despues de que pase la hora de riesgo.",
-          "en": "Active Cuba shock caps the verdict at WAIT at most (hard rule, risk window until roughly 02:10 UTC). Even without the shock, there is no A+: the sell at the PDH/ONH cluster is a sweep type (always excluded) and also runs against the checklist's slight long (tcl against); the buy at VAH/EMA50 runs against the 24h move. Low conviction. WAIT, watch which zone gets tagged first with a confirmed trigger once the risk hour passes."
+          "es": "El shock de Cuba ya paso, pero eso no abre operativa: el precio quedo dentro de su propia tierra de nadie del dia, sin ningun nivel mapeado a tiro. La compra de referencia de la corrida anterior se rompio sin reclamar y la venta de referencia queda fuera de alcance util (mas del 2% del precio). Checklist de tendencia sin veredicto. Conviccion baja. AVOID, no hay borde a tiro; vigilar si se arma una base nueva o si el precio vuelve a probar alguno de los dos clusters con un gatillo confirmado.",
+          "en": "The Cuba shock has passed, but that does not open up a trade: price ended up inside its own no-man's-land for the day, with no mapped level in reach. The previous run's reference buy broke without reclaiming and the reference sell sits out of useful reach (over 2% from price). Trend checklist has no verdict. Low conviction. AVOID, nothing within reach; watch for a new base to form or for price to retest either cluster with a confirmed trigger."
         }
       },
       "counterCase": {
@@ -218,25 +238,40 @@
       ]
     },
     "BTCUSDT": {
-      "price": 49131.89,
+      "price": 48312.2,
       "biasDay": "SHORT",
       "biasSession": "SHORT",
       "conviction": "baja",
-      "move24h": { "dir": "SHORT", "pct": -0.44 },
-      "regime": "BULL",
-      "tcl": { "v": 0, "flip": 48712.77 },
+      "move24h": {
+        "dir": "SHORT",
+        "pct": -0.54
+      },
+      "regime": "NEUTRAL",
+      "tcl": {
+        "v": 0,
+        "flip": 48601.62
+      },
       "context": {
-        "es": "Precio en 49,131.89, en premium del rango de hoy (dPos 0.65) tras romper el Initial Balance al alza (ibBrk up) y barrer el maximo del IB (sweep IBH:up hace 2 velas). Por encima de VAH de ayer (48,905.12) y de dvah de hoy (49,112.98), acercandose al cluster de resistencia PDH/FVG (49,360-49,442). Checklist de tendencia sin veredicto (v=0). Movimiento de 24 horas SHORT debil (-0.44%) tras el shock de Cuba de ayer (minimo bajo 48,000) y la recuperacion parcial de hoy.",
-        "en": "Price at 49,131.89, in today's premium range (dPos 0.65) after breaking the Initial Balance up (ibBrk up) and sweeping the IB high (sweep IBH:up 2 candles ago). Above yesterday's VAH (48,905.12) and today's dvah (49,112.98), approaching the PDH/FVG resistance cluster (49,360-49,442). Trend checklist has no verdict (v=0). Weak SHORT 24h move (-0.44%) after yesterday's Cuba shock (low under 48,000) and today's partial recovery."
+        "es": "Precio en 48,312.20, dentro de la tierra de nadie del dia (48,262.36-48,682.52). Desde el close la vela rompio el Initial Balance al alza y marco un maximo de 49,299.99, luego se dio vuelta con fuerza: barrio el minimo del Initial Balance sin reclamar y cayo hasta un minimo de 48,119.23 antes de recuperar a los 48,312 actuales. Checklist de tendencia sigue sin veredicto (v=0). Movimiento de 24 horas SHORT, un poco mas marcado que en el close (-0.54%, antes -0.44%). NQ y ES abrieron la sesion de NY (08:30 CT) practicamente planos y se deslizan levemente a la baja desde entonces: BTC tampoco muestra correlacion clara con ellos ahora mismo.",
+        "en": "Price at 48,312.20, inside the day's no-man's-land (48,262.36-48,682.52). Since the close the candle broke the Initial Balance up to a high of 49,299.99, then turned down hard: it swept the Initial Balance low without reclaiming and fell to a low of 48,119.23 before recovering to the current 48,312. Trend checklist still shows no verdict (v=0). 24h move stays SHORT, a bit more marked than at the close (-0.54%, was -0.44%). NQ and ES opened the NY session (08:30 CT) essentially flat and have drifted slightly lower since: BTC also shows no clear correlation with them right now."
       },
       "levels": {
-        "vah": 48905.12, "poc": 48682.60, "val": 48262.28,
-        "pdh": 49442.39, "pdl": 47676.34, "dayOpen": 49024.36, "vwap": 49019.40,
-        "pwh": 50704.68, "pwl": 44468.00
+        "vah": 48905.12,
+        "poc": 48682.6,
+        "val": 48262.28,
+        "pdh": 49442.39,
+        "pdl": 47676.34,
+        "dayOpen": 49024.36,
+        "vwap": 48757.43,
+        "pwh": 50704.68,
+        "pwl": 44468.0
       },
       "zones": [
         {
-          "range": [48841.25, 48905.12],
+          "range": [
+            48841.25,
+            48905.12
+          ],
           "dir": "LONG",
           "type": "retest_break",
           "confluence": 4,
@@ -252,9 +287,9 @@
               "es": "Retroceso a 48,841.25-48,905.12 con cierre de 5 minutos de reclamo sobre 48,870; una ruptura con cierre bajo 48,800 invalida. Sin ese cierre, no comprar la mecha sola.",
               "en": "A pullback into 48,841.25-48,905.12 with a 5-minute reclaim close above 48,870; a close below 48,800 invalidates it. Without that close, do not buy the wick alone."
             },
-            "stop": 48800.00,
+            "stop": 48800.0,
             "tp1": 49040.61,
-            "tp2": 49288.00,
+            "tp2": 49288.0,
             "maxNotionalUsd": 50000,
             "qtyNote": {
               "es": "Para arriesgar $50: unos 0.714 BTC (distancia al stop $70 desde la entrada en 48,870).",
@@ -265,14 +300,24 @@
             {
               "tf": "5m",
               "dir": "bull",
-              "range": [48870.01, 48889.58],
+              "range": [
+                48870.01,
+                48889.58
+              ],
               "weight": 1,
-              "role": { "es": "confluencia", "en": "confluence" }
+              "role": {
+                "es": "confluencia",
+                "en": "confluence"
+              }
             }
-          ]
+          ],
+          "broken": true
         },
         {
-          "range": [49360.69, 49442.39],
+          "range": [
+            49360.69,
+            49442.39
+          ],
           "dir": "SHORT",
           "type": "supply",
           "confluence": 3,
@@ -288,7 +333,7 @@
               "es": "Retest de 49,360.69-49,442.39 con cierre de 5 minutos de rechazo bajo 49,350; una ruptura con cierre sobre 49,480 invalida. Sin ese cierre, no vender la mecha sola.",
               "en": "A retest of 49,360.69-49,442.39 with a 5-minute rejection close under 49,350; a close above 49,480 invalidates it. Without that close, do not sell the wick alone."
             },
-            "stop": 49480.00,
+            "stop": 49480.0,
             "tp1": 49040.61,
             "tp2": 48905.12,
             "maxNotionalUsd": 50000,
@@ -301,18 +346,24 @@
             {
               "tf": "1h",
               "dir": "bear",
-              "range": [49360.69, 49382.91],
+              "range": [
+                49360.69,
+                49382.91
+              ],
               "weight": 2,
-              "role": { "es": "confluencia", "en": "confluence" }
+              "role": {
+                "es": "confluencia",
+                "en": "confluence"
+              }
             }
           ]
         }
       ],
       "verdict": {
-        "signal": "WAIT",
+        "signal": "AVOID",
         "reason": {
-          "es": "Shock activo por Cuba tapa el verdict en WAIT como maximo (regla dura, riskWindow hasta aprox 02:10 UTC). Aun sin el shock, no hay A+: la compra en VAH/IBH va en contra del movimiento de 24 horas, y la venta en el cluster PDH es tipo oferta (ni reversion ni continuacion), ademas con R:R sospechoso. Checklist de tendencia sin veredicto. Conviccion baja. WAIT, vigilar cual zona se toca primero con gatillo confirmado despues de que pase la hora de riesgo.",
-          "en": "Active Cuba shock caps the verdict at WAIT at most (hard rule, risk window until roughly 02:10 UTC). Even without the shock, there is no A+: the VAH/IBH buy runs against the 24h move, and the PDH-cluster sell is a supply type (neither reversion nor continuation), plus a suspicious R:R. Trend checklist has no verdict. Low conviction. WAIT, watch which zone gets tagged first with a confirmed trigger once the risk hour passes."
+          "es": "El shock de Cuba ya paso, pero eso no abre operativa: el precio quedo dentro de su propia tierra de nadie del dia, sin ningun nivel mapeado a tiro. La compra de referencia de la corrida anterior se rompio sin reclamar y la venta de referencia queda fuera de alcance util (mas del 2% del precio). Checklist de tendencia sin veredicto. Conviccion baja. AVOID, no hay borde a tiro; vigilar si se arma una base nueva o si el precio vuelve a probar alguno de los dos clusters con un gatillo confirmado.",
+          "en": "The Cuba shock has passed, but that does not open up a trade: price ended up inside its own no-man's-land for the day, with no mapped level in reach. The previous run's reference buy broke without reclaiming and the reference sell sits out of useful reach (over 2% from price). Trend checklist has no verdict. Low conviction. AVOID, nothing within reach; watch for a new base to form or for price to retest either cluster with a confirmed trigger."
         }
       },
       "counterCase": {
@@ -348,5 +399,8 @@
       "en": "2026-12-28: 0 of 8 predictions hit, 2 zones broke without reclaiming (sweep_pdl on both coins) and 6 stayed untouched; automatic bias missed on BTC close (-703.54 pts) and ETH ny (+21.59 pts). Detail in state/crypto-state.json."
     }
   },
-  "updated": null
+  "updated": {
+    "es": "El shock de Cuba de la corrida anterior ya paso (live/shock.json vacio, ningun titular de seguimiento en la ultima hora): la ventana de riesgo vencio y no se repone. Pero el precio no se quedo quieto: ETH barrio el PDH de ayer hasta 1,587.85 (pegado a la invalidacion de la venta de referencia) y luego se desplomo a un minimo de 1,542.24 antes de recuperar a 1,550.20; BTC rompio el Initial Balance al alza hasta 49,299.99 y tambien se desplomo a un minimo de 48,119.23 antes de recuperar a 48,312.20. Las dos compras de referencia del close (VAH/EMA50 en ETH, VAH/IBH en BTC) se rompieron sin reclamar (se marcan broken) y las dos ventas de referencia quedan fuera de alcance util (ETH 2.0%, BTC 2.2% del precio). El movimiento de 24 horas se dio vuelta en ETH (de SHORT debil a LONG +0.58%) y se marco un poco mas en BTC (de -0.44% a -0.54% SHORT); vs24h de las zonas de ETH quedo desactualizado frente a este giro, sin recalificar (regla dura de esta corrida). El checklist de tendencia perdio el leve largo de ETH y quedo sin veredicto en las dos monedas (v=0). El sesgo de sesion se queda igual en las dos (SHORT): el 1h y el 4h no estan alineados en ninguna direccion, no hay evidencia real de giro. El sesgo del dia, fijado en el close, tampoco se re-deriva (SHORT en las dos). NQ y ES abrieron la sesion de NY (08:30 CT) practicamente planos y se deslizan levemente a la baja desde entonces, sin correlacion clara con el rebote de las dos monedas. Riesgo de fondo baja de ALTO a MEDIO (sin shock activo, sin evento de alto impacto dentro de la ventana de hoy). Las dos monedas terminaron dentro de su propia tierra de nadie, sin zona a tiro: verdict pasa de WAIT a AVOID en las dos, conviccion baja.",
+    "en": "The previous run's Cuba shock has passed (live/shock.json is empty, no follow-on headline in the last hour): the risk window expired and is not renewed. But price did not sit still: ETH swept yesterday's PDH up to 1,587.85 (right against the reference sell's invalidation) and then dropped to a low of 1,542.24 before recovering to 1,550.20; BTC broke its Initial Balance up to 49,299.99 and also dropped to a low of 48,119.23 before recovering to 48,312.20. Both reference buys from the close (VAH/EMA50 on ETH, VAH/IBH on BTC) broke without reclaiming (marked broken) and both reference sells now sit out of useful reach (ETH 2.0%, BTC 2.2% of price). The 24h move flipped on ETH (from weak SHORT to LONG +0.58%) and got a bit more marked on BTC (from -0.44% to -0.54% SHORT); ETH's zones' vs24h is now stale against this flip, not re-graded (this run's hard rule). The trend checklist lost ETH's slight long and shows no verdict on either coin now (v=0). Session bias stays the same on both (SHORT): the 1h and 4h are not aligned in either direction, no real evidence of a flip. The day bias, fixed at the close, is also not re-derived (SHORT on both). NQ and ES opened the NY session (08:30 CT) essentially flat and have drifted slightly lower since, with no clear correlation to either coin's bounce. Background risk drops from HIGH to MEDIUM (no active shock, no high-impact event inside today's window). Both coins ended up inside their own no-man's-land, with no zone in reach: verdict moves from WAIT to AVOID on both, low conviction."
+  }
 }
