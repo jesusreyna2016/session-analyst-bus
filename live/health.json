@@ -1,70 +1,78 @@
 {
- "checkedAt": "2026-12-30T02:32:40Z",
- "status": "ok",
+ "checkedAt": "2026-12-30T08:33:14Z",
+ "status": "down",
  "snapshot": {
-  "builtAt": "2026-12-30T02:30:43.039Z",
-  "ageMin": 2,
-  "state": "OK"
+  "builtAt": "2026-12-30T05:15:30.589Z",
+  "ageMin": 198,
+  "state": "VIEJO"
  },
  "webhook": {
-  "lastSeenMin": 3,
-  "state": "ok"
+  "lastSeenMin": 198,
+  "state": "silencioso"
  },
  "news": {
-  "ageMin": 32,
+  "ageMin": 212,
   "count": 5,
-  "state": "ok"
+  "state": "stale"
  },
  "sa": {
-  "lastRun": "2026-12-29T22:30:00Z",
-  "runType": "pre-asia",
+  "lastRun": "2026-12-30T07:25:00Z",
+  "runType": "pre-london",
   "lateBy": null
  },
  "sources": {
   "NQ": {
-   "orb": { "ageMin": 3, "state": "fresh" },
-   "feed": { "ageMin": 3, "state": "fresh" },
-   "regime": { "ageMin": 28, "state": "fresh" },
-   "trendcl": { "ageMin": 23, "state": "fresh" }
+   "orb": { "ageMin": 198, "state": "dead" },
+   "feed": { "ageMin": 198, "state": "dead" },
+   "regime": { "ageMin": 203, "state": "dead" },
+   "trendcl": { "ageMin": 198, "state": "dead" }
   },
   "ES": {
-   "orb": { "ageMin": 3, "state": "fresh" },
-   "feed": { "ageMin": 3, "state": "fresh" },
-   "regime": { "ageMin": 28, "state": "fresh" },
-   "trendcl": { "ageMin": 32, "state": "fresh" }
+   "orb": { "ageMin": 198, "state": "dead" },
+   "feed": { "ageMin": 198, "state": "dead" },
+   "regime": { "ageMin": 198, "state": "dead" },
+   "trendcl": { "ageMin": 213, "state": "dead" }
   },
   "GC": {
-   "orb": { "ageMin": 3, "state": "fresh" },
-   "feed": { "ageMin": 3, "state": "fresh" },
-   "regime": { "ageMin": 28, "state": "fresh" },
-   "trendcl": { "ageMin": 22, "state": "fresh" }
+   "orb": { "ageMin": 198, "state": "dead" },
+   "feed": { "ageMin": 198, "state": "dead" },
+   "regime": { "ageMin": 208, "state": "dead" },
+   "trendcl": { "ageMin": 206, "state": "dead" }
   },
   "YM": {
-   "orb": { "ageMin": 3, "state": "fresh" },
-   "feed": { "ageMin": 3, "state": "fresh" },
-   "regime": { "ageMin": 8, "state": "fresh" },
-   "trendcl": { "ageMin": 13, "state": "fresh" }
+   "orb": { "ageMin": 198, "state": "dead" },
+   "feed": { "ageMin": 198, "state": "dead" },
+   "regime": { "ageMin": 218, "state": "dead" },
+   "trendcl": { "ageMin": 213, "state": "dead" }
   },
   "CL": {
-   "orb": { "ageMin": 3, "state": "fresh" },
-   "feed": { "ageMin": 3, "state": "fresh" },
-   "regime": { "ageMin": 28, "state": "fresh" },
-   "trendcl": { "ageMin": 32, "state": "fresh" }
+   "orb": { "ageMin": 198, "state": "dead" },
+   "feed": { "ageMin": 198, "state": "dead" },
+   "regime": { "ageMin": 198, "state": "dead" },
+   "trendcl": { "ageMin": 208, "state": "dead" }
   }
  },
  "scalp": {
-  "ingestMin": 3,
-  "snapshotMin": 31,
-  "state": "ok"
+  "ingestMin": 198,
+  "snapshotMin": 212,
+  "state": "atascado"
  },
  "pushes": {
   "counts": { "present": 11, "pending": 1 },
   "missing": [],
   "duplicated": []
  },
- "issues": [],
+ "issues": [
+  "snapshot VIEJO (198 min, congelado desde 23:15 CT)",
+  "webhook TV silencioso (198 min)",
+  "scalp bus atascado (212 min)",
+  "feed@NQ,ES,GC,YM,CL dead (198 min)",
+  "regime@NQ,ES,GC,YM,CL dead (198-218 min)",
+  "trendcl@NQ,ES,GC,YM,CL dead (198-213 min)",
+  "news stale (212 min, FOMC Minutes hoy)"
+ ],
  "note": {
-  "es": "Todo fresco, snapshot 2 min. Franja 20:30 CT: solo vigila salud, no vigila ninguna corrida del Session Analyst (asia-2 desactivada), así que no aplica auto-reparación. Los 5 símbolos (NQ/ES/GC/YM/CL) con orb/feed 3 min, regime 8-28 min y trendcl 13-32 min, todos frescos; webhook TradingView ok (3 min); PDH/PDL feed vs orb coinciden en los 5, nada frozen. Scalp CC ok (ingest 3 min, snapshot 31 min). News con 5 eventos, 32 min de antigüedad, ok. check_pushes limpio: 0 issues, 0 duplicados, 11 presentes y solo este watchdog pendiente (el propio). Journal actualizado hace ~22 h, dentro de umbral. Plan vigente (pre-asia) usa schema sa-plan-2 con 'focus': el chequeo STEROIDS de alcance no aplica. Sin notificación: todo normal.",
-  "en": "All fresh, snapshot 2 min. 20:30 CT slot: health-only, watches no Session Analyst run (asia-2 disabled), so auto-repair doesn't apply. All 5 symbols (NQ/ES/GC/YM/CL) have orb/feed at 3 min, regime at 8-28 min and trendcl at 13-32 min, all fresh; TradingView webhook ok (3 min); feed vs orb PDH/PDL match across all 5, nothing frozen. Scalp CC ok (ingest 3 min, snapshot 31 min). News has 5 events, 32 min old, ok. check_pushes clean: 0 issues, 0 duplicates, 11 present and only this watchdog pending (itself). Journal updated ~22h ago, within threshold. Current plan (pre-asia) uses schema sa-plan-2 with 'focus': the STEROIDS reach check doesn't apply. No notification: everything normal."
+  "es": "DOWN: todo el bus (snapshot, webhook TV, feed/regime de los 5 símbolos, scalp CC) quedó congelado desde 2026-12-29 23:15 CT (05:15 UTC) y lleva ~3.3h sin refrescar, sin recuperarse en esta corrida. PDH/PDL de orb y feed coinciden en los 5 símbolos (nada realmente 'frozen' vía indicador), así que no es un indicador TradingView parado sino el pipeline entero cortado a la vez: patrón igual al confirmado el 2026-12-07 (Netlify sin créditos/plan agotado), probablemente la misma causa, no un bug nuevo. pre-london SÍ salió a tiempo (commit 07:47 UTC) y ya reportó el bus congelado con asterisco (ok:false) en su plan; no toca catch-up, esa corrida se juzga como salida. Scalp CC: ingest y snapshot ambos parados ~3.3-3.5h, mismo origen. News con 5 eventos pero 212 min de antigüedad (FOMC Minutes hoy), stale. Journal actualizado hace ~3.9h, dentro de umbral. check_pushes limpio: 11 presentes, 0 missing, 0 duplicados (solo este watchdog pendiente). Plan vigente usa schema sa-plan-2 con 'focus', sin 'zones': STEROIDS no aplica. Primera corrida en ver esto down (la anterior, 20:30 CT, estaba todo fresco), así que sin racha de 2+ aún por fuente individual. Notifiqué a Jesus.",
+  "en": "DOWN: the whole bus (snapshot, TV webhook, feed/regime for all 5 symbols, Scalp CC) froze at 2026-12-29 23:15 CT (05:15 UTC) and has gone ~3.3h without refreshing, no recovery this run. orb vs feed PDH/PDL match across all 5 symbols (nothing actually 'frozen' via indicator), so this isn't one stuck TradingView indicator but the whole pipeline cutting out at once: same pattern as the confirmed 2026-12-07 incident (Netlify out of credits/plan), likely the same cause, not a new bug. pre-london DID run on time (commit 07:47 UTC) and already flagged the frozen bus with an asterisk (ok:false) in its plan; no catch-up needed, that run counts as having gone out. Scalp CC: both ingest and snapshot stalled ~3.3-3.5h, same root cause. News has 5 events but is 212 min old (FOMC Minutes today), stale. Journal updated ~3.9h ago, within threshold. check_pushes clean: 11 present, 0 missing, 0 duplicated (only this watchdog pending). Current plan uses schema sa-plan-2 with 'focus', no 'zones': STEROIDS doesn't apply. First run to see this down (the prior 20:30 CT run was all fresh), so no 2+ streak yet per individual source. Notified Jesus."
  }
 }
