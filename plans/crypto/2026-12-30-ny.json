@@ -1,0 +1,441 @@
+{
+ "schema": "crypto-plan-1",
+ "runType": "crypto-ny",
+ "builtAt": "2026-12-30T14:51:45Z",
+ "date": "2026-12-30",
+ "slot": "ny",
+ "validUntil": "2026-12-31T00:00:00Z",
+ "dataHealth": {
+  "snapshotAgeMin": 576,
+  "stale": [],
+  "missing": [
+   "feed@ETHUSDT ~576min",
+   "feed@BTCUSDT ~576min",
+   "orb@ETHUSDT ~576min",
+   "orb@BTCUSDT ~576min",
+   "regime@ETHUSDT/BTCUSDT ~576min",
+   "trendcl@ETHUSDT/BTCUSDT ~576min",
+   "etfFlows"
+  ],
+  "notes": [
+   {
+    "es": "live/market.json sigue congelado desde las 23:15 CT / 05:15 UTC (~576 minutos sin dato nuevo del cron de Netlify), el mismo apagon que ya reporto el pre-ny de futuros a las 13:59 CT. Por regla dura (seccion 2 del metodo): feed, orb, regimen y checklist de tendencia de ETH y BTC quedan tratados como muertos, la conviccion no pasa de baja y no hay GO posible, sea cual sea la zona. El precio se deja en null (no inventado); se usa el ultimo dato conocido (05:15 UTC) solo como referencia estructural: ETH y BTC rebotaron desde los minimos de la sesion de Asia (ETH de ~1536 a 1559.11, BTC de ~48050 a 48412.55 en el feed, 48586 en opciones) con una barrida fuerte de liquidaciones cortas en la ultima hora medida mientras el interes abierto caia en las dos monedas (ETH -2.25%, BTC -1.23% en 24 horas): rebote por cierre de cortos, no por compra nueva, el tipo de movimiento que suele revertir en el retest en vez de seguir. No hay forma de confirmar si la zona de venta se llego a tocar durante el apagon ni como abrio el efectivo de NY (08:30 CT). Flujos de ETF (etfFlows) siguen sin datos (misma fuente caida, error 404).",
+    "en": "live/market.json is still frozen since 23:15 CT / 05:15 UTC (~576 minutes with no new data from the Netlify cron), the same outage the futures pre-ny already reported at 13:59 CT. By hard rule (method section 2): ETH and BTC's feed, orb, regime and trend checklist are treated as dead, conviction cannot clear baja and no GO is possible, whatever the zone looks like. Price is left as null (not invented); the last known data point (05:15 UTC) is used only as a structural reference: ETH and BTC bounced off the Asia session lows (ETH from ~1536 to 1559.11, BTC from ~48050 to 48412.55 on the feed, 48586 on options) with a sharp burst of short liquidations in the last measured hour while open interest fell on both coins (ETH -2.25%, BTC -1.23% over 24h): a short-covering bounce, not fresh buying, the kind of move that tends to reverse on the retest rather than continue. There is no way to confirm whether the sell zone got tapped during the blackout, or how the NY cash open (08:30 CT) behaved. ETF flows (etfFlows) still have no data (same source down, 404 error)."
+   },
+   {
+    "es": "Titular nuevo: Coinbase confirmo oficialmente la perdida de 87.5M USD por el exploit de Navidad (03:58 UTC, hace unas 10.9 horas), subiendo de 'analistas dicen' a hecho confirmado, pero sin abrir una ventana nueva: sigue dentro de las 24 horas del titular original (21:36 UTC de ayer) que ya puso el riesgo de fondo en ALTO. La minuta de la Fed (FOMC) de hoy cae a las 19:00 UTC (13:00 CT), dentro de la vigencia de este plan (hasta las 00:00 UTC): se abre riskWindow 18:45-19:30 UTC, nada de GO en esa ventana (aunque ya no hay GO posible de todas formas por el feed muerto).",
+    "en": "New headline: Coinbase officially confirmed the $87.5M loss from the Christmas Day exploit (03:58 UTC, about 10.9 hours ago), upgrading it from 'analysts say' to a confirmed fact, but it does not open a new window: it is still inside the 24 hours of the original headline (21:36 UTC yesterday) that already set background risk to HIGH. Today's Fed minutes (FOMC) land at 19:00 UTC (13:00 CT), inside this plan's validity (until 00:00 UTC): a riskWindow opens for 18:45-19:30 UTC, no GO in that window (though no GO is possible anyway given the dead feed)."
+   }
+  ]
+ },
+ "summary": {
+  "es": "Feed de ETH y BTC muerto desde las 23:15 CT (9 horas 36 minutos sin dato nuevo del cron, el mismo apagon que reporto hoy el pre-ny de futuros): por regla dura, conviccion baja y sin GO posible en ninguna de las dos monedas, sea cual sea la zona. Con el ultimo dato conocido (05:15 UTC), ETH y BTC rebotaron desde los minimos de Asia por cierre de cortos (interes abierto cayendo en las dos monedas), acercando el precio a la venta A+ de cada moneda sin tocarla ni invalidarla; ninguna zona cambio de estado desde el close. Coinbase confirmo oficialmente el hackeo de 87.5M USD (sin abrir ventana nueva, mismo riesgo ALTO de fondo) y la minuta de la Fed de hoy (19:00 UTC) ya cae dentro de lo que queda del dia cripto: riskWindow 18:45-19:30 UTC. WAIT en las dos monedas, vigilar el retest de la venta A+ con rechazo confirmado en cuanto vuelva el dato en vivo.",
+  "en": "ETH and BTC feed has been dead since 23:15 CT (9 hours 36 minutes with no new cron data, the same outage today's futures pre-ny reported): by hard rule, conviction stays low and no GO is possible on either coin, whatever the zone looks like. With the last known data point (05:15 UTC), ETH and BTC bounced off the Asia lows on short covering (open interest falling on both coins), moving price closer to each coin's A+ sell zone without tagging or invalidating it; no zone changed state since the close. Coinbase officially confirmed the $87.5M hack (no new window, same background HIGH risk) and today's Fed minutes (19:00 UTC) now fall inside what's left of the crypto day: riskWindow 18:45-19:30 UTC. WAIT on both coins, watch the A+ sell for a confirmed rejection on the retest once live data returns."
+ },
+ "focus": {
+  "sym": "ETHUSDT",
+  "setup": {
+   "es": "Foco por defecto, ETH, sin cambio de zona. Ultimo dato conocido (05:15 UTC, feed muerto desde entonces): precio en 1,559.11, mas cerca de la venta 1,566.06-1,570.48 (VAH de ayer mas FVG de 15m/1h, A+ del metodo) que en el close, pero sin tocarla ni confirmar rechazo. Con el feed muerto, conviccion baja por regla dura: WAIT, vigilar el retest con cierre de 5 minutos de rechazo en cuanto vuelva el dato en vivo; no vender la mecha ni el nivel sin confirmacion.",
+   "en": "Default focus, ETH, zone unchanged. Last known data point (05:15 UTC, feed dead since then): price at 1,559.11, closer to the 1,566.06-1,570.48 sell (yesterday's VAH plus the 15m/1h FVG cluster, A+ of the method) than at the close, but without tagging it or confirming a rejection. With the feed dead, conviction stays low by hard rule: WAIT, watch the retest for a 5-minute rejection close once live data returns; do not sell the wick or the level without confirmation."
+  }
+ },
+ "riskWindow": {
+  "from": "2026-12-30T18:45:00Z",
+  "to": "2026-12-30T19:30:00Z",
+  "why": {
+   "es": "Minuta de la Fed (FOMC) a las 19:00 UTC (13:00 CT), evento USD de alto impacto dentro de lo que queda del dia cripto.",
+   "en": "Fed minutes (FOMC) at 19:00 UTC (13:00 CT), a high-impact USD event inside what's left of the crypto day."
+  }
+ },
+ "cryptoContext": {
+  "risk": "ALTO",
+  "deriv": {
+   "es": "Fondeo neutral en las dos monedas y mas bajo que en el close (ETH 0.0027% cada 8 horas, BTC 0.0058%), sin carga de ningun lado. Interes abierto ahora cayendo en las dos monedas (ETH -2.25%, BTC -1.23% en 24 horas, frente a +0.69%/-0.56% en el close): el rebote del ultimo dato conocido fue por cierre de posiciones, no por compra nueva. Liquidaciones de las ultimas 14-15 horas mas repartidas que en el close (ETH 61% largas, BTC 51% largas, antes 70%/70%): una barrida fuerte de cortos en la ultima hora medida (shortsUsd muy por encima de longsUsd en ETH y BTC) empareja la cuenta y deja menos combustible de los dos lados para una pierna inmediata.",
+   "en": "Funding neutral on both coins and lower than at the close (ETH 0.0027% per 8h, BTC 0.0058%), no side crowded. Open interest now falling on both coins (ETH -2.25%, BTC -1.23% over 24h, versus +0.69%/-0.56% at the close): the bounce in the last known data point came from position closing, not fresh buying. Liquidations over the last 14-15 hours are more balanced than at the close (ETH 61% long, BTC 51% long, versus 70%/70% before): a sharp burst of short liquidations in the last measured hour (shortsUsd far above longsUsd on both ETH and BTC) evens the ledger and leaves less fuel on either side for an immediate leg."
+  },
+  "dvol": 66.89,
+  "fearGreed": 10,
+  "cmeGap": null,
+  "ethBtc24hPct": 0.26,
+  "flowCtx": {
+   "ETHUSDT": {
+    "liq": "mixed",
+    "cbp": "sell"
+   },
+   "BTCUSDT": {
+    "liq": "mixed",
+    "cbp": "sell"
+   },
+   "etf": null,
+   "expiry": "none"
+  },
+  "drivers": [
+   {
+    "theme": "hack",
+    "headline": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+    "source": "multiple",
+    "ageH": 10.9,
+    "note": {
+     "es": "Coinbase confirmo oficialmente el robo (antes era lectura de analistas sobre un robo ya ejecutado): mismo hecho, ahora confirmado. No abre ventana nueva: sigue dentro de las 24 horas del titular original (21:36 UTC de ayer) que ya subio el riesgo de fondo a ALTO.",
+     "en": "Coinbase officially confirmed the theft (previously an analyst read on an already-executed theft): same fact, now confirmed. It does not open a new window: it is still inside the 24 hours of the original headline (21:36 UTC yesterday) that already raised background risk to HIGH."
+    }
+   },
+   {
+    "theme": "regulation",
+    "headline": "Judge halts CFTC approval of single-stock perpetual futures, says agency 'acted unlawfully'",
+    "source": "The Block / multiple",
+    "ageH": 2.3,
+    "note": {
+     "es": "Sin cambio frente al close: producto especifico de Coinbase/Kalshi, no cripto spot ni perpetuos de ETH/BTC, impacto indirecto y leve, no mueve el sesgo.",
+     "en": "Unchanged from the close: a specific Coinbase/Kalshi product, not crypto spot or ETH/BTC perps, mild indirect impact, does not move the bias."
+    }
+   }
+  ],
+  "note": {
+   "es": "Miedo extremo sin cambio (10/100, igual que en el close): contexto contrario, va en counterCase. Volatilidad implicita casi plana (66.89, -0.17% en 24 horas), rango propio de cada simbolo sigue barato (dvolRank ~24-26): favorece fade en bordes, no rupturas. ETH ahora un poco mas fuerte que BTC en el ultimo dia (ETH/BTC +0.26%, frente a -0.49% en el close), dentro del umbral de +-1% que no mueve conviccion. Prima de Coinbase en venta y empeorando en las dos monedas (ETH -0.117% de promedio 24h frente a -0.087% en el close, BTC -0.126% frente a -0.102%): senal de venta de EE.UU. mas marcada que en el close. Vencimientos de opciones de hoy ya vencieron segun el ultimo dato conocido (quedaba 2.7 horas a las 05:15 UTC); el siguiente vencimiento (manana) es chico en las dos monedas, sin riskWindow propio. Flujos de ETF siguen sin datos (fuente caida).",
+   "en": "Extreme fear unchanged (10/100, same as the close): contrarian context, goes in the counter-case. Implied volatility nearly flat (66.89, -0.17% over 24h), each symbol's own range stays cheap (dvolRank ~24-26): favors fading range edges, not breakouts. ETH now a touch stronger than BTC over the last day (ETH/BTC +0.26%, versus -0.49% at the close), inside the +-1% threshold that doesn't move conviction. Coinbase premium stays in sell territory and worsened on both coins (ETH -0.117% 24h average versus -0.087% at the close, BTC -0.126% versus -0.102%): a clearer US-selling signal than at the close. Today's options expiry already passed per the last known data point (2.7 hours out as of 05:15 UTC); tomorrow's expiry is small on both coins, no risk window of its own. ETF flows still have no data (source down)."
+  }
+ },
+ "personal": {
+  "patternId": "no-stop-averaging",
+  "note": {
+   "es": "Dia de noticias sueltas (hackeo confirmado, Fed por la tarde) sobre un mercado que ya cayo fuerte y encima con el feed muerto desde la madrugada: exactamente el tipo de dia donde promediar en contra sin stop en el libro puede llevarse la cuenta en un solo movimiento, mas aun sin datos en vivo para confirmar nada. Si algo dispara cuando vuelva el dato, parcial obligatorio en TP1 antes de pensar en el runner: solo ~5% de las entradas llegan a TP2 (dato de Mi Mesa, 22 nov), cobra en el primer nivel.",
+   "en": "A day of scattered headlines (confirmed hack, Fed minutes later) on a market that already dropped hard, and on top of that the feed has been dead since the early morning: exactly the kind of day where averaging against a position with no resting stop can take the account in one move, even more so with no live data to confirm anything. If anything triggers once data returns, mandatory partial at TP1 before thinking about the runner: only ~5% of entries reach TP2 (Closed Desk data, Nov 22), bank at the first level."
+  },
+  "capLine": {
+   "es": "Stop puesto en el libro al entrar, tamano definido por el riesgo antes de entrar, no anadir a una posicion perdedora",
+   "en": "Resting stop in the book at entry, size set by risk before entry, no adding to a losing position"
+  }
+ },
+ "instruments": {
+  "ETHUSDT": {
+   "price": null,
+   "biasDay": "SHORT",
+   "biasSession": "SHORT",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -1.38
+   },
+   "regime": "CHOP",
+   "tcl": {
+    "v": -1,
+    "flip": 1545.31
+   },
+   "context": {
+    "es": "Feed muerto desde las 23:15 CT (9h36 sin dato nuevo): precio sin confirmar en vivo. Ultimo dato conocido (05:15 UTC): 1,559.11, rebotando desde los minimos de Asia (~1,536) por cierre de cortos (interes abierto -2.25% en 24h) mientras el movimiento de 24 horas se suaviza a SHORT -1.38% (antes -2.67%). Sigue dentro de su propia zona de no operar y mas cerca de la venta VAH que en el close, pero sin tocarla ni confirmar rechazo. El checklist de tendencia (ultimo dato, tambien muerto) seguia dando corto reducido (v=-1), sin cambio de lectura.",
+    "en": "Feed dead since 23:15 CT (9h36 with no new data): price unconfirmed live. Last known data point (05:15 UTC): 1,559.11, bouncing off the Asia lows (~1,536) on short covering (open interest -2.25% over 24h) while the 24h move softens to SHORT -1.38% (was -2.67%). Still inside its own no-trade zone and closer to the VAH sell than at the close, but without tagging it or confirming a rejection. The trend checklist (last data point, also dead) still read reduced short (v=-1), no change of reading."
+   },
+   "levels": {
+    "vah": 1566.06,
+    "poc": 1549.32,
+    "val": 1527.3,
+    "pdh": 1587.85,
+    "pdl": 1524.3,
+    "dayOpen": 1537.76,
+    "vwap": 1539.04,
+    "pwh": 1625.73,
+    "pwl": 1446.31
+   },
+   "zones": [
+    {
+     "range": [
+      1566.06,
+      1570.48
+     ],
+     "dir": "SHORT",
+     "type": "fade_vah",
+     "confluence": 5,
+     "grade": "A+",
+     "tcl": "favor",
+     "vs24h": "with",
+     "why": {
+      "es": "Junta el VAH de ayer (1,566.06) con un FVG bajista de 15 minutos (1,566.37-1,568.47) y otro de 1 hora que lo cubre (1,566.37-1,570.48, peso 2 por ser del TF de sesion o mayor), dentro de la zona dorada de hoy para cortos (1,563.57-1,574.25). A favor del movimiento de 24 horas (SHORT) y del checklist (v=-1, favor), dentro del 2% del precio: A+ del metodo (regla 1c). Confluencia 5 (nivel de perfil, FVG, zona dorada, contexto de Asia que favorece fade de extremos), por debajo del piso de 6 que pide la seccion 5 para un GO limpio.",
+      "en": "Stacks yesterday's VAH (1,566.06) with a bearish 15-minute FVG (1,566.37-1,568.47) and a 1-hour one covering it (1,566.37-1,570.48, weight 2 for being the session TF or higher), inside today's golden zone for shorts (1,563.57-1,574.25). With the 24h move (SHORT) and the checklist (v=-1, favor), within 2% of price: A+ of the method (rule 1c). Confluence sits at 5 (profile level, FVG, golden zone, the Asia context that favors fading extremes), short of the floor of 6 that section 5 asks for a clean GO."
+     },
+     "play": {
+      "trigger": {
+       "es": "Retest de 1,566.06-1,570.48 con cierre de 5 minutos de rechazo bajo 1,565.50; una ruptura sostenida sobre 1,572.00 invalida. Sin ese cierre, no vender la mecha sola.",
+       "en": "A retest of 1,566.06-1,570.48 with a 5-minute rejection close under 1,565.50; a sustained break above 1,572.00 invalidates it. Without that close, do not sell the wick alone."
+      },
+      "stop": 1574.0,
+      "tp1": 1549.32,
+      "tp2": 1527.3,
+      "maxNotionalUsd": 50000,
+      "qtyNote": {
+       "es": "Para arriesgar $50: unos 9 ETH (distancia al stop $5.50 desde la entrada en 1,568.50).",
+       "en": "To risk $50: about 9 ETH (stop distance $5.50 from the 1,568.50 entry)."
+      }
+     },
+     "fvg": [
+      {
+       "tf": "15m",
+       "dir": "bear",
+       "range": [
+        1566.37,
+        1568.47
+       ],
+       "weight": 2,
+       "role": {
+        "es": "confluencia",
+        "en": "confluence"
+       }
+      },
+      {
+       "tf": "1h",
+       "dir": "bear",
+       "range": [
+        1566.37,
+        1570.48
+       ],
+       "weight": 2,
+       "role": {
+        "es": "confluencia",
+        "en": "confluence"
+       }
+      }
+     ]
+    },
+    {
+     "range": [
+      1524.3,
+      1531.37
+     ],
+     "dir": "LONG",
+     "type": "bounce_val",
+     "confluence": 5,
+     "grade": "B",
+     "tcl": "contra",
+     "vs24h": "against",
+     "why": {
+      "es": "Junta el PDL de ayer (1,524.30) con el VAL (1,527.30) y dos FVG alcistas apilados (5 minutos 1,528.00-1,530.08 y 15 minutos 1,528.97-1,531.37), con el contexto de Asia que favorece fade de extremos. Va en contra del movimiento de 24 horas (SHORT) y del checklist (v=-1, contra): tope B, solo como referencia si el precio cae hasta ahi.",
+      "en": "Stacks yesterday's PDL (1,524.30) with VAL (1,527.30) and two stacked bullish FVGs (5-minute 1,528.00-1,530.08 and 15-minute 1,528.97-1,531.37), with the Asia context that favors fading extremes. Runs against the 24h move (SHORT) and the checklist (v=-1, against): capped at B, only as a reference if price drops that far."
+     },
+     "play": {
+      "trigger": {
+       "es": "Barrida bajo 1,524.30 con cierre de 5 minutos de reclamo de vuelta arriba; o retroceso a 1,524.30-1,531.37 con cierre sobre 1,527. Sin ese cierre, no comprar la mecha sola.",
+       "en": "A sweep under 1,524.30 with a 5-minute reclaim close back up; or a pullback into 1,524.30-1,531.37 with a close above 1,527. Without that close, do not buy the wick alone."
+      },
+      "stop": 1521.0,
+      "tp1": 1537.76,
+      "tp2": 1549.32,
+      "maxNotionalUsd": 50000,
+      "qtyNote": {
+       "es": "Para arriesgar $50: unos 10 ETH (distancia al stop $5.00 desde la entrada en 1,526.00).",
+       "en": "To risk $50: about 10 ETH (stop distance $5.00 from the 1,526.00 entry)."
+      }
+     },
+     "fvg": [
+      {
+       "tf": "5m",
+       "dir": "bull",
+       "range": [
+        1528.0,
+        1530.08
+       ],
+       "weight": 2,
+       "role": {
+        "es": "confluencia",
+        "en": "confluence"
+       }
+      },
+      {
+       "tf": "15m",
+       "dir": "ibull",
+       "range": [
+        1528.97,
+        1531.37
+       ],
+       "weight": 2,
+       "role": {
+        "es": "confluencia",
+        "en": "confluence"
+       }
+      }
+     ]
+    }
+   ],
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "Feed muerto ~9h36 (regla dura: sin feed fresca no hay GO posible, sea cual sea la zona). Con el ultimo dato conocido la venta A+ (1,566.06-1,570.48) quedo a solo 0.45% del precio (1,559.11), mas cerca que en el close, pero sin tocarla ni confirmar rechazo, y el contexto de hoy sigue siendo el mismo punto ciego medido (fondeo, miedo extremo). WAIT, vigilar el retest con rechazo confirmado en cuanto vuelva el dato en vivo.",
+     "en": "Feed dead ~9h36 (hard rule: no fresh feed means no possible GO, whatever the zone looks like). With the last known data point the A+ sell (1,566.06-1,570.48) was only 0.45% from price (1,559.11), closer than at the close, but without tagging it or confirming a rejection, and today's context is still the same measured blind spot (funding, extreme fear). WAIT, watch the retest for a confirmed rejection once live data returns."
+    }
+   },
+   "counterCase": {
+    "es": "Miedo extremo en 10/100 es en si mismo un contrario: una caida que ya asusto a casi todos puede rebotar fuerte sin aviso. Las liquidaciones de las ultimas 17 horas fueron mayoria largas (70%): los largos que quedaban ya se limpiaron, asi que perseguir mas baja solo por liquidacion forzada tiene menos combustible del que parece.",
+    "en": "Extreme fear at 10/100 is itself a contrarian signal: a drop that has already scared almost everyone can bounce hard without warning. Liquidations over the last 17 hours were mostly long (70%): the remaining longs have already been swept, so chasing further downside on forced liquidation alone has less fuel than it looks."
+   },
+   "predictions": [
+    {
+     "id": "ETH-1",
+     "kind": "level",
+     "text": {
+      "es": "ETH no cierra ninguna vela de 15 minutos por encima de 1,572.00 (invalidacion del cluster de venta VAH) antes de las 14:45 UTC de hoy.",
+      "en": "ETH does not close any 15-minute candle above 1,572.00 (the VAH sell cluster's invalidation) before 14:45 UTC today."
+     },
+     "resolveAt": "2026-12-30T14:45:00Z"
+    },
+    {
+     "id": "ETH-2",
+     "kind": "range",
+     "text": {
+      "es": "ETH se mantiene entre 1,521.00 (stop de la zona de compra B) y 1,572.00 (stop de la venta del cluster VAH) en cierres de 15 minutos hasta las 14:45 UTC.",
+      "en": "ETH stays between 1,521.00 (the B buy zone's stop) and 1,572.00 (the VAH sell cluster's stop) on 15-minute closes until 14:45 UTC."
+     },
+     "resolveAt": "2026-12-30T14:45:00Z"
+    }
+   ]
+  },
+  "BTCUSDT": {
+   "price": null,
+   "biasDay": "SHORT",
+   "biasSession": "SHORT",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -1.62
+   },
+   "regime": "CHOP",
+   "tcl": {
+    "v": -2,
+    "flip": 48259.26
+   },
+   "context": {
+    "es": "Feed muerto desde las 23:15 CT (9h36 sin dato nuevo): precio sin confirmar en vivo. Ultimo dato conocido (05:15 UTC): 48,412.55 en el feed (48,586 en opciones), rebotando desde los minimos de Asia (~48,050) por cierre de cortos (interes abierto -1.23% en 24h) mientras el movimiento de 24 horas se suaviza a SHORT -1.62% (antes -2.22%). Sigue dentro de su propia zona de no operar y mas cerca de la venta VAH que en el close, pero sin tocarla ni confirmar rechazo. El checklist de tendencia (ultimo dato, tambien muerto) seguia confirmando corto de tamano normal (v=-2), sin cambio de lectura.",
+    "en": "Feed dead since 23:15 CT (9h36 with no new data): price unconfirmed live. Last known data point (05:15 UTC): 48,412.55 on the feed (48,586 on options), bouncing off the Asia lows (~48,050) on short covering (open interest -1.23% over 24h) while the 24h move softens to SHORT -1.62% (was -2.22%). Still inside its own no-trade zone and closer to the VAH sell than at the close, but without tagging it or confirming a rejection. The trend checklist (last data point, also dead) still confirmed a normal-size short (v=-2), no change of reading."
+   },
+   "levels": {
+    "vah": 48911.26,
+    "poc": 48264.28,
+    "val": 47824.34,
+    "pdh": 49299.99,
+    "pdl": 47735.6,
+    "dayOpen": 48074.97,
+    "vwap": 48108.07,
+    "pwh": 50704.68,
+    "pwl": 44468.0
+   },
+   "zones": [
+    {
+     "range": [
+      48849.37,
+      48920.0
+     ],
+     "dir": "SHORT",
+     "type": "fade_vah",
+     "confluence": 5,
+     "grade": "A+",
+     "tcl": "favor",
+     "vs24h": "with",
+     "why": {
+      "es": "Junta el VAH de ayer (48,911.26) con un FVG bajista de 15 minutos justo debajo (48,849.37-48,858.19, peso 2 por ser del TF de sesion o mayor), dentro de la zona dorada de hoy para cortos (48,702.39-48,965.21). A favor del movimiento de 24 horas (SHORT) y del checklist (v=-2, favor), dentro del 2% del precio: A+ del metodo (regla 1c). Confluencia 5 (nivel de perfil, FVG, zona dorada, contexto de Asia), por debajo del piso de 6 que pide la seccion 5 para un GO limpio.",
+      "en": "Stacks yesterday's VAH (48,911.26) with a bearish 15-minute FVG just below it (48,849.37-48,858.19, weight 2 for being the session TF or higher), inside today's golden zone for shorts (48,702.39-48,965.21). With the 24h move (SHORT) and the checklist (v=-2, favor), within 2% of price: A+ of the method (rule 1c). Confluence sits at 5 (profile level, FVG, golden zone, Asia context), short of the floor of 6 that section 5 asks for a clean GO."
+     },
+     "play": {
+      "trigger": {
+       "es": "Retest de 48,849.37-48,920.00 con cierre de 5 minutos de rechazo bajo 48,840.00; una ruptura sostenida sobre 48,965.21 (techo de la zona dorada) invalida.",
+       "en": "A retest of 48,849.37-48,920.00 with a 5-minute rejection close under 48,840.00; a sustained break above 48,965.21 (the golden zone's top) invalidates it."
+      },
+      "stop": 49050.0,
+      "tp1": 48264.28,
+      "tp2": 47824.34,
+      "maxNotionalUsd": 50000,
+      "qtyNote": {
+       "es": "Para arriesgar $50: unos 0.29 BTC (distancia al stop $170 desde la entrada en 48,880.00).",
+       "en": "To risk $50: about 0.29 BTC (stop distance $170 from the 48,880.00 entry)."
+      }
+     },
+     "fvg": [
+      {
+       "tf": "15m",
+       "dir": "bear",
+       "range": [
+        48849.37,
+        48858.19
+       ],
+       "weight": 2,
+       "role": {
+        "es": "confluencia",
+        "en": "confluence"
+       }
+      }
+     ]
+    },
+    {
+     "range": [
+      47735.6,
+      47824.34
+     ],
+     "dir": "LONG",
+     "type": "bounce_val",
+     "confluence": 3,
+     "grade": "B",
+     "tcl": "contra",
+     "vs24h": "against",
+     "why": {
+      "es": "Junta el PDL de ayer (47,735.60) con el VAL (47,824.34) y el contexto de Asia que favorece fade de extremos. Sin FVG ni EMA en el rango. Va en contra del movimiento de 24 horas (SHORT) y del checklist (v=-2, contra): tope B, solo como referencia si el precio cae hasta ahi.",
+      "en": "Stacks yesterday's PDL (47,735.60) with VAL (47,824.34) and the Asia context that favors fading extremes. No FVG or EMA in the range. Runs against the 24h move (SHORT) and the checklist (v=-2, against): capped at B, only as a reference if price drops that far."
+     },
+     "play": {
+      "trigger": {
+       "es": "Barrida bajo 47,735.60 con cierre de 5 minutos de reclamo de vuelta arriba; o retroceso a 47,735.60-47,824.34 con cierre sobre 47,780. Sin ese cierre, no comprar la mecha sola.",
+       "en": "A sweep under 47,735.60 with a 5-minute reclaim close back up; or a pullback into 47,735.60-47,824.34 with a close above 47,780. Without that close, do not buy the wick alone."
+      },
+      "stop": 47600.0,
+      "tp1": 48074.97,
+      "tp2": 48264.28,
+      "maxNotionalUsd": 50000,
+      "qtyNote": {
+       "es": "Para arriesgar $50: unos 0.31 BTC (distancia al stop $160 desde la entrada en 47,760.00).",
+       "en": "To risk $50: about 0.31 BTC (stop distance $160 from the 47,760.00 entry)."
+      }
+     },
+     "fvg": []
+    }
+   ],
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "Feed muerto ~9h36 (regla dura: sin feed fresca no hay GO posible, sea cual sea la zona). Con el ultimo dato conocido la venta A+ (48,849.37-48,920.00) quedo a 0.54% del precio del feed (48,412.55), mas cerca que en el close, pero sin tocarla ni confirmar rechazo, y el contexto de hoy sigue siendo el mismo punto ciego medido (fondeo, miedo extremo). WAIT, vigilar el retest con rechazo confirmado en cuanto vuelva el dato en vivo.",
+     "en": "Feed dead ~9h36 (hard rule: no fresh feed means no possible GO, whatever the zone looks like). With the last known data point the A+ sell (48,849.37-48,920.00) was 0.54% from the feed price (48,412.55), closer than at the close, but without tagging it or confirming a rejection, and today's context is still the same measured blind spot (funding, extreme fear). WAIT, watch the retest for a confirmed rejection once live data returns."
+    }
+   },
+   "counterCase": {
+    "es": "Miedo extremo en 10/100 favorece un rebote sorpresa mas que mas caida. Las liquidaciones de las ultimas 15 horas fueron mayoria largas (70%): el lado largo ya se limpio bastante, asi que perseguir mas baja solo por liquidacion forzada tiene menos combustible del que parece.",
+    "en": "Extreme fear at 10/100 favors a surprise bounce more than more downside. Liquidations over the last 15 hours were mostly long (70%): the long side has already been swept fairly hard, so chasing further downside on forced liquidation alone has less fuel than it looks."
+   },
+   "predictions": [
+    {
+     "id": "BTC-1",
+     "kind": "level",
+     "text": {
+      "es": "BTC no cierra ninguna vela de 15 minutos por encima de 49,050.00 (invalidacion del cluster de venta VAH) antes de las 14:45 UTC de hoy.",
+      "en": "BTC does not close any 15-minute candle above 49,050.00 (the VAH sell cluster's invalidation) before 14:45 UTC today."
+     },
+     "resolveAt": "2026-12-30T14:45:00Z"
+    },
+    {
+     "id": "BTC-2",
+     "kind": "range",
+     "text": {
+      "es": "BTC se mantiene entre 47,600.00 (stop de la zona de compra B) y 49,050.00 (stop de la venta del cluster VAH) en cierres de 15 minutos hasta las 14:45 UTC.",
+      "en": "BTC stays between 47,600.00 (the B buy zone's stop) and 49,050.00 (the VAH sell cluster's stop) on 15-minute closes until 14:45 UTC."
+     },
+     "resolveAt": "2026-12-30T14:45:00Z"
+    }
+   ]
+  }
+ },
+ "graded": {
+  "plan": "2026-12-29",
+  "line": {
+   "es": "2026-12-29: sesgo corto acerto en las cuatro ventanas; 0/8 predicciones de texto; zonas 2/8 (close 2 de 4, ny 0 de 4).",
+   "en": "2026-12-29: short bias hit in all four windows; 0/8 text predictions; zones 2/8 (close 2 of 4, ny 0 of 4)."
+  }
+ },
+ "updated": {
+  "es": "Feed congelado desde las 23:15 CT (9h36, mismo apagon de datos que reporto el pre-ny de futuros): no se puede confirmar nada en vivo. Con el ultimo dato conocido (05:15 UTC), ETH y BTC rebotaron desde los minimos de Asia por cierre de cortos (interes abierto cayendo en las dos monedas), acercando el precio a la venta A+ de cada moneda sin tocarla ni invalidarla; ninguna zona cambio de estado desde el close, biasDay y biasSession siguen SHORT. Coinbase confirmo el hackeo (87.5M USD) sin abrir ventana nueva; se agrega riskWindow por la minuta de la Fed (19:00 UTC), dentro de lo que queda del dia cripto. Veredicto sin cambios: WAIT en las dos monedas, conviccion baja, sin GO posible por el feed muerto.",
+  "en": "Feed frozen since 23:15 CT (9h36, the same outage the futures pre-ny reported): nothing can be confirmed live. With the last known data point (05:15 UTC), ETH and BTC bounced off the Asia lows on short covering (open interest falling on both coins), moving price closer to each coin's A+ sell without tagging or invalidating it; no zone changed state since the close, biasDay and biasSession stay SHORT. Coinbase confirmed the hack ($87.5M) without opening a new window; a riskWindow is added for the Fed minutes (19:00 UTC), inside what's left of the crypto day. Verdict unchanged: WAIT on both coins, low conviction, no GO possible given the dead feed."
+ }
+}
