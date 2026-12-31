@@ -1,0 +1,2078 @@
+{
+ "date": "2027-01-01",
+ "session": "asia",
+ "runType": "pre-asia",
+ "generatedAt": "2026-12-31T16:40:00-06:00",
+ "schema": "sa-plan-2",
+ "cleanest": "GC",
+ "focus": {
+  "sym": "GC",
+  "verdict": "WAIT",
+  "window": "17:00-02:00 CT",
+  "setup": {
+   "es": "sin borde a tiro confirmable: el bus sigue caido, ya ~41h sin un solo snapshot nuevo (cruza Asia, Londres y NY completas y entra a una 2a Asia). El ultimo dato muestra a GC como el mas limpio estructuralmente de los 5 (13-14 dias, 3 marcos alineados, sin frameConflict), aunque el default de Asia (fade de las 24h) apunta al lado contrario de ese corto de fondo",
+   "en": "no confirmable edge in reach: the bus is still down, now ~41h with not a single new snapshot (spans all of Asia, London and NY, and is entering a 2nd Asia). The last data point shows GC as the structurally cleanest of the 5 (13-14 days, 3 frames aligned, no frameConflict), though Asia's default (fading the 24h move) points the other way from that underlying short"
+  },
+  "trigger": {
+   "es": "ninguno operable hoy: la unica referencia (resistencia FVG 1h/4h 3580.2-3587.0) necesita precio en vivo para confirmarse",
+   "en": "none tradable today: the only reference (1h/4h FVG resistance 3580.2-3587.0) needs live price to confirm"
+  },
+  "invalid": {
+   "es": "n/a hasta que vuelva el bus",
+   "en": "n/a until the bus comes back"
+  },
+  "note": {
+   "es": "hoy no hay nada operable en ninguno de los 5: el bus lleva caido ~41h, ya CUATRO sesiones completas (Asia, Londres, NY y ahora esta 2a Asia) sin un solo dato en vivo, y hoy ademas es 1-ene (feriado, volumen bajo si el bus vuelve). Revisa el cron de Netlify antes de forzar cualquier entrada: esto ya no es un bache.",
+   "en": "nothing tradable today across all 5: the bus has been down ~41h, FOUR full sessions in a row now (Asia, London, NY and now this 2nd Asia) with not a single live data point, and today is also Jan 1 (holiday, low volume if the bus returns). Check the Netlify cron before forcing any entry: this is no longer a hiccup."
+  }
+ },
+ "summary": {
+  "es": [
+   "VIEJO: el bus de datos sigue caido desde las 23:15 CT del 29-dic -- ya ~41h sin un solo snapshot nuevo. Esta es la 6a corrida seguida (pre-london, pre-ny, pre-asia, pre-london, pre-ny y ahora esta pre-asia) sobre el mismo dato congelado: Asia, Londres y NY completas pasaron a oscuras y entramos a una 2a Asia igual. Jesus: esto es una caida operativa real de casi 2 dias, revisa el cron de Netlify ya (mismo patron del apagon del 2026-12-07, probable Netlify sin creditos/plan agotado).",
+   "Ningun instrumento puede ser GO por regla dura (sin feed fresca). Las zonas de abajo son referencia del ultimo dato conocido (hace ~41h), re-puntuadas para Asia, no un plan confirmable. Hoy 1-ene es feriado (Año Nuevo): si el bus vuelve, esperar volumen bajo y mechas mas erraticas.",
+   "NQ: ultimo dato con rebote fuerte desde el minimo, 1h/4h aun sin confirmar el giro (frameConflict abierto, ya van 4 sesiones sin resolver). Asia por defecto fade su propio -0.7% de 24h (largo). WAIT, referencia pullback VWAP/EMA 28049.5-28070.5.",
+   "ES: el mas alineado de los indices en el ultimo dato (sin frameConflict), con la primera grieta de la tendencia larga (cierre bajo VAL de hace 3 dias) aun sin confirmar repeticion. Asia fade su -0.34% (largo). WAIT, referencia VWAP/EMA 7457.0-7460.0.",
+   "GC: el mas limpio estructuralmente (corto de 13-14 dias, 3 marcos alineados), tras el squeeze de 34pts que no rompio nada en el ultimo dato. Asia por defecto fade su -1.62% (largo), tension directa con el corto de fondo. WAIT, resistencia FVG 3580.2-3587.0 como referencia del lado corto si el bus no confirma el fade.",
+   "YM: sigue sin sesgo propio (24h +0.11%, plano). WAIT, fade floja del cluster VAH/PDH 50815-50854 si el complejo lo empuja.",
+   "CL: el mas ordenado de los 5, pero el EIA de hace 2 dias (09:30 CT del 30-dic) sigue sin dato de reaccion por el apagon, y el de hoy (31-dic) tampoco se vio. Asia fade su -3.46% (largo), tambien contra el corto de fondo. WAIT, referencia resistencia 78.60-78.73 por el lado corto.",
+   "mas limpio: GC (sin GO posible por el apagon)",
+   "hoy 1-ene es feriado (Año Nuevo); calendario congelado hace ~41h, no se puede confirmar si hay NFP movido de fecha esta semana por el feriado.",
+   "limite diario $1000 (K=3): con los stops del ultimo dato ninguna zona pasa de 0-2 contratos en full. Sigue siendo micros o pasar hasta que vuelva el bus.",
+   "no se puede calificar que hizo Asia, Londres NI NY de ayer de verdad (sin una sola vela nueva en las 3): grade_plans.py corrio sobre 2026-12-31 y devolvio 'no bars' en los 5 simbolos y las 3 sesiones -- el dia completo queda sin calificacion real, ver reviews/2026-12-31.md."
+  ],
+  "en": [
+   "STALE: the data bus is still down since 23:15 CT on Dec 29 -- now ~41h with not a single new snapshot. This is the 6th run in a row (pre-london, pre-ny, pre-asia, pre-london, pre-ny and now this pre-asia) on the same frozen data: all of Asia, London and NY went dark and we're entering a 2nd Asia the same way. Jesus: this is a real outage of almost 2 days, check the Netlify cron now (same pattern as the 2026-12-07 outage, likely Netlify out of credits/plan).",
+   "No instrument can be GO by hard rule (no fresh feed). The zones below are a reference from the last known data point (~41h ago), re-scored for Asia, not a confirmable plan. Today, Jan 1, is a holiday (New Year's): if the bus returns, expect low volume and choppier wicks.",
+   "NQ: the last data point showed a strong bounce off the low, 1h/4h still hasn't confirmed the turn (frameConflict open, now 4 sessions unresolved). Asia defaults to fading its own -0.7% 24h move (long). WAIT, reference pullback VWAP/EMA 28049.5-28070.5.",
+   "ES: the most aligned of the indices in the last data point (no frameConflict), with the long trend's first crack (close below VAL 3 days ago) still unconfirmed for a repeat. Asia fades its -0.34% (long). WAIT, reference VWAP/EMA 7457.0-7460.0.",
+   "GC: structurally the cleanest (13-14 day short, 3 frames aligned), after the 34pt squeeze that broke nothing in the last data point. Asia defaults to fading its -1.62% (long), direct tension with the underlying short. WAIT, 3580.2-3587.0 FVG resistance as the short-side reference if the bus doesn't confirm the fade.",
+   "YM: still no bias of its own (24h +0.11%, flat). WAIT, a weak fade of the 50815-50854 VAH/PDH cluster if the complex pushes it there.",
+   "CL: the tidiest of the 5, but the EIA from 2 days ago (09:30 CT on Dec 30) still has no reaction data because of the blackout, and today's (Dec 31) wasn't seen either. Asia fades its -3.46% (long), also against the underlying short. WAIT, reference 78.60-78.73 resistance on the short side.",
+   "cleanest: GC (no GO possible because of the blackout)",
+   "today, Jan 1, is a holiday (New Year's); the calendar has been frozen ~41h, no way to confirm whether NFP moved this week because of the holiday.",
+   "$1000 daily limit (K=3): with the last data point's stops, no zone clears 0-2 full contracts. Still micros or pass until the bus comes back.",
+   "no way to grade what Asia, London OR NY actually did yesterday (not a single new bar in any of the three): grade_plans.py ran on 2026-12-31 and returned 'no bars' for all 5 symbols and all 3 sessions -- the whole day is ungraded, see reviews/2026-12-31.md."
+  ]
+ },
+ "alarm": {
+  "es": "datos VIEJOS: el bus sigue caido desde las 23:15 CT del 29-dic, ya ~41h sin un solo snapshot nuevo (6a corrida seguida sobre el mismo dato congelado). Asia, Londres y NY completas pasaron sin un solo dato en vivo y entramos a una 2a Asia igual. Hoy 1-ene ademas es feriado.",
+  "en": "data STALE: the bus has been down since 23:15 CT on Dec 29, now ~41h with not a single new snapshot (6th run in a row on the same frozen data). All of Asia, London and NY passed with zero live data and we're entering a 2nd Asia the same way. Today, Jan 1, is also a holiday."
+ },
+ "dataHealth": {
+  "snapshot": "VIEJO",
+  "builtAtAgeMin": 2484,
+  "stale": [],
+  "missing": [
+   "feed@NQ ~2484min",
+   "feed@ES ~2484min",
+   "feed@GC ~2484min",
+   "feed@YM ~2484min",
+   "feed@CL ~2484min",
+   "regime@NQ/ES/GC/YM/CL ~2484min",
+   "trendcl@NQ/ES/GC/YM/CL ~2484min"
+  ],
+  "notes": {
+   "es": "mismo snapshot que las 5 corridas previas (builtAt 2026-12-30T05:15:30Z), ahora con ~2484min (~41.4h) de edad: cruza ya Asia, Londres y NY completas y entra a una 2a Asia sin un solo dato nuevo. health.json confirma status=down, los 5 simbolos con orb/feed/regime/trendcl 'dead', y liga el patron al apagon del 2026-12-07 (Netlify sin creditos/plan agotado), probable misma causa. Regla dura: feed muerta (>90min) en los 5 simbolos, ningun instrumento pasa de conviccion baja ni puede ser GO. grade_plans.py 2026-12-31 devolvio 'no bars' en NQ/ES/GC/YM/CL para asia/london/ny: el dia de ayer queda sin calificacion real (ver reviews/2026-12-31.md), y update_scorecard.py 2026-12-31 corrio limpio mas sin muestra nueva (hitLog del dia queda vacio por simbolo). Las zonas de abajo se re-puntuaron para Asia (confluencia -1 vs la corrida de NY en los dos niveles de referencia por instrumento, porque el contexto de sesion de NY encajaba mejor que el de Asia sin dato nuevo para afinarlo) sobre el mismo precio congelado. trendcl tambien muerto: su campo tcl va null en todas las zonas. Jesus: esto ya es una caida operativa real de casi 2 dias, revisa el cron de Netlify ya.",
+   "en": "same snapshot as the previous 5 runs (builtAt 2026-12-30T05:15:30Z), now ~2484min (~41.4h) old: it has crossed all of Asia, London and NY and is entering a 2nd Asia with zero new data. health.json confirms status=down, all 5 symbols with orb/feed/regime/trendcl 'dead', and ties the pattern to the 2026-12-07 outage (Netlify out of credits/plan), likely the same cause. Hard rule: feed dead (>90min) on all 5 symbols, no instrument clears baja conviction or can be GO. grade_plans.py for 2026-12-31 returned 'no bars' for NQ/ES/GC/YM/CL across asia/london/ny: yesterday is left ungraded for real (see reviews/2026-12-31.md), and update_scorecard.py for 2026-12-31 ran clean but with no new sample (the day's hitLog is empty per symbol). The zones below were re-scored for Asia (confluence -1 vs the NY run on both reference zones per instrument, because NY's session context fit better than Asia's with no new data to refine it) on the same frozen price. trendcl is also dead: its tcl field is null on every zone. Jesus: this is now a real outage of almost 2 full days, check the Netlify cron now."
+  }
+ },
+ "calendarContext": {
+  "tags": [
+   "feriado"
+  ],
+  "note": {
+   "es": "1-ene-2027 es feriado (Año Nuevo): sesion de feriado, volumen bajo esperado si el bus vuelve a tiempo, EM ajustado -10% (vispera de feriado) en vez del +10-15% de fin de trimestre de ayer. Calendario congelado hace ~41h y ademas desactualizado (news.eventsAhead del snapshot trae fechas de mediados de diciembre, no de esta semana): no se puede confirmar si el NFP de enero se movio de fecha por el feriado (el 1er viernes del mes cae justo hoy).",
+   "en": "Jan 1, 2027 is a holiday (New Year's): a holiday session, low volume expected if the bus returns on time, EM adjusted -10% (holiday eve) instead of yesterday's +10-15% quarter-end. The calendar has been frozen for ~41h and is also stale (the snapshot's news.eventsAhead carries mid-December dates, not this week's): there's no way to confirm whether January's NFP moved because of the holiday (the month's first Friday falls today)."
+  }
+ },
+ "newsRisk": {
+  "level": "NINGUNA",
+  "session": "asia",
+  "events": [],
+  "note": {
+   "es": "sin calendario fiable para esta ventana: el feed de noticias esta congelado hace ~41h y ademas desactualizado (eventsAhead trae fechas de mediados de diciembre). La reaccion real a las FOMC Minutes del 30-dic y a los dos EIA de crudo (30-dic y 31-dic) sigue sin verse tras 3 sesiones completas sin dato. Trata cualquier movimiento, cuando vuelva el bus, con cautela extra por si trae un eco tardio acumulado de 4 sesiones.",
+   "en": "no reliable calendar for this window: the news feed has been frozen for ~41h and is also stale (eventsAhead carries mid-December dates). The real reaction to the Dec 30 FOMC Minutes and to both crude EIAs (Dec 30 and Dec 31) still hasn't been seen after 3 full sessions with no data. Treat any move, once the bus returns, with extra caution in case it carries a late echo built up over 4 sessions."
+  }
+ },
+ "macroContext": {
+  "risk": "MEDIO",
+  "drivers": [
+   {
+    "theme": "fed",
+    "headline": "FOMC Meeting Minutes (13:00 CT del 30-dic, reaccion aun no observada por el apagon)",
+    "source": "calendario",
+    "ageH": 41.4,
+    "affects": [
+     "NQ",
+     "ES",
+     "GC",
+     "YM"
+    ],
+    "dir": "incierto",
+    "note": {
+     "es": "las Minutas salieron durante el apagon, hace 2 sesiones completas: sigue sin haber dato de como reacciono nada",
+     "en": "the Minutes dropped during the blackout, 2 full sessions ago: there is still no data on how anything reacted"
+    }
+   },
+   {
+    "theme": "geo",
+    "headline": "Trump dice que la paciencia con Cuba 'no es ilimitada' tras los ataques de EEUU; tension persiste",
+    "source": "CNBC",
+    "ageH": 41.4,
+    "affects": [
+     "GC",
+     "CL"
+    ],
+    "dir": "risk-off",
+    "note": {
+     "es": "ultimo titular conocido antes del apagon, ya con ~41h de antiguedad",
+     "en": "last known headline before the blackout, now ~41h old"
+    }
+   }
+  ],
+  "earnings": [],
+  "crossAsset": {
+   "tone": "mixto",
+   "notes": {
+    "es": "ultimo dato conocido (05:15 UTC del 30-dic): VIX 15.55 en contango (sin estres real), los 8 lideres del NQ todos en rojo (peor GOOGL -1.59%) con breadth normal, SMH -1.74% underperformando. Nada de esto tiene ~41h de confirmacion.",
+    "en": "last known data (05:15 UTC on Dec 30): VIX 15.55 in contango (no real stress), all 8 of the NQ's leaders red (worst GOOGL -1.59%) with normal breadth, SMH -1.74% underperforming. None of this has ~41h of confirmation."
+   }
+  },
+  "flows": [],
+  "cot": {
+   "CL": "crowded-short (percentil 1)",
+   "GC": "net largo 45.8% OI, sin extremo"
+  },
+  "note": {
+   "es": "sin forma de confirmar el contexto macro en vivo; todo lo anterior es la foto de hace ~41h.",
+   "en": "no way to confirm the live macro context; everything above is the ~41h-old snapshot."
+  }
+ },
+ "personal": {
+  "patternId": "overtrade-chop",
+  "note": {
+   "es": "con el bus caido ~41h y ningun simbolo con GO posible, la tentacion real en esta 2a Asia sigue siendo forzar entradas fuera de plan por aburrimiento, ahora con 4 sesiones seguidas (Asia, Londres, NY y esta) sin un solo dato en vivo: entrar sin nivel confirmado es overtrade en el chop de los datos, no edge. El journal del 29-dic (15 trades, racha de 7 perdidas) confirma que este patron sigue activo.",
+   "en": "with the bus down ~41h and no symbol clear for a GO, the real temptation through this 2nd Asia is still forcing entries off-plan out of boredom, now with 4 sessions in a row (Asia, London, NY and this one) with not a single live data point: entering without a confirmed level is overtrading the data chop, not edge. The Dec 29 journal (15 trades, a 7-loss streak) confirms this pattern is still live."
+  },
+  "capLine": {
+   "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
+   "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+  }
+ },
+ "instruments": {
+  "NQ": {
+   "biasDay": "LONG",
+   "biasSession": "LONG",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -0.7
+   },
+   "prevDay": {
+    "type": {
+     "es": "desconocido: el cierre real de ayer (16:00 CT del 31-dic) tampoco se pudo observar -- 2 dias de futuros seguidos ya sin cierre real (30-dic y 31-dic)",
+     "en": "unknown: yesterday's real close (16:00 CT on Dec 31) could not be observed either -- 2 trading days in a row now with no real close (Dec 30 and Dec 31)"
+    },
+    "closedAt": {
+     "es": "sin dato: ultimo precio conocido sigue siendo 28139.0 a las 23:15 CT del 29-dic, con el dia ya tendencia y 4.8 ATR estirado sobre VWAP -- no es un cierre, es el mismo punto a medio camino de hace 3 corridas",
+     "en": "no data: last known price is still 28139.0 at 23:15 CT on Dec 29, with the day already trending and 4.8 ATR stretched over VWAP -- not a close, the same mid-session point from 3 runs ago"
+    },
+    "prior": {
+     "es": "sin confirmar",
+     "en": "unconfirmed"
+    },
+    "note": {
+     "es": "el ultimo cierre confirmado que SI tenemos sigue siendo el de hace 3 dias (29-dic, dia 9 de la tendencia, cerro en el 16% de su rango con el frameConflict 1h/4h sin resolver). Se usa como prior de respaldo.",
+     "en": "the most recent CONFIRMED close we actually have is still from 3 days ago (Dec 29, day 9 of the trend, closed in the 16% of its range with the 1h/4h frameConflict unresolved). Used as a fallback prior."
+    }
+   },
+   "gap": {
+    "pts": null,
+    "ticks": null,
+    "filled": null,
+    "size": {
+     "es": "desconocido",
+     "en": "unknown"
+    },
+    "note": {
+     "es": "no se puede calcular: no hay cierre confirmado de ayer (pdc real) ni apertura confirmada de hoy; el feed murio antes de los dos.",
+     "en": "cannot be computed: there is no confirmed yesterday close (real pdc) nor a confirmed today open; the feed died before both."
+    }
+   },
+   "weekendGap": null,
+   "smt": {
+    "state": "ninguna",
+    "note": {
+     "es": "raw.smt=none en el ultimo dato conocido (hace ~41h); sin dato nuevo para NQ vs ES.",
+     "en": "raw.smt=none in the last known data point (~41h ago); no new data for NQ vs ES."
+    }
+   },
+   "frameConflict": {
+    "on": true,
+    "note": {
+     "es": "en el ultimo dato conocido el 1h/4h del indicador seguia sin confirmar el giro (bajista, 2 sesiones confirmadas) pese al fondo alcista de 9-11 dias; ~41h sin dato nuevo ya cubren 3 sesiones completas (Asia, Londres, NY) sin saber si se resolvio.",
+     "en": "in the last known data point the indicator's 1h/4h still hadn't confirmed the turn (bearish, 2 confirmed sessions) despite the 9-11 day bullish background; ~41h with no new data now spans 3 full sessions (Asia, London, NY) with no way to know if it resolved."
+    }
+   },
+   "whipsawRisk": {
+    "score": 0.65,
+    "note": {
+     "es": "frameConflict 1h/4h sin resolver (+0.35) mas el apagon que ya cruza una 4a sesion sin confirmar (+0.30, vs +0.25 de la corrida anterior): riesgo alto de que esta 2a Asia tambien abra en terreno totalmente ambiguo.",
+     "en": "unresolved frameConflict (+0.35) plus the blackout now crossing a 4th unconfirmed session (+0.30, vs +0.25 last run): high risk this 2nd Asia also opens on fully ambiguous ground."
+    }
+   },
+   "thesisAlign": {
+    "state": "EVOLVING",
+    "daysHeld": 11,
+    "note": {
+     "es": "tesis larga de 9-11 dias sigue en pie (sin confirmar), pero el frameConflict 1h/4h pide reescritura si se resuelve a corto: si vuelve el bus con precio bajo 27519 cerrado en 1h, la tesis se rompe. daysHeld sube por defecto (ausencia de ruptura no es prueba de confirmacion, pero tampoco de ruptura).",
+     "en": "the 9-11 day long thesis still stands (unconfirmed), but the 1h/4h frameConflict calls for a rewrite if it resolves short: if the bus comes back with price closing an hour below 27519, the thesis breaks. daysHeld rises by default (absence of a break is not proof of confirmation, but it isn't proof of a break either)."
+    }
+   },
+   "counterCase": {
+    "es": "bajista con mas fuerza de la que parece: el 1h/4h lleva 2 sesiones confirmando el giro corto mientras el fondo alcista nunca toco su propia invalidacion real (27519, a 620pts); si el apagon esconde ya una 3a-4a sesion de ese mismo giro, la tendencia de 9-11 dias podria estar mas cerca del final de lo que el plan asume. Lo mantengo pero degrado: sin dato nuevo, la conviccion ya esta forzada a baja por la regla dura de feed muerto.",
+    "en": "bearish with more force than it looks: the 1h/4h has confirmed the short turn for 2 sessions while the bullish background never touched its own real invalidation (27519, 620pts away); if the blackout is hiding a 3rd-4th session of that same turn, the 9-11 day trend could be closer to ending than the plan assumes. I keep it but downgrade: with no new data, conviction is already forced to low by the dead-feed hard rule."
+   },
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "feed muerto ~41h (regla dura: sin feed fresca no hay GO posible, sea cual sea la zona) y el frameConflict real seguia sin resolver en el ultimo dato. Asia por defecto fade su propio -0.7% de 24h (largo), que coincide con el pullback VWAP/EMA20/50 28049.5-28070.5 (A+ del metodo, continuacion contra las 24h, re-puntuado para Asia: confluencia 6, winRate NQ|pullback_cont 0.49 en 48 casos efectivos, symType), pero sin gatillo que confirmar hasta que vuelva el bus.",
+     "en": "feed dead ~41h (hard rule: no fresh feed means no possible GO, whatever the zone looks like) and the real frameConflict was still unresolved in the last data point. Asia defaults to fading its own -0.7% 24h move (long), which lines up with the VWAP/EMA20/50 pullback 28049.5-28070.5 (A+ of the method, continuation against the 24h, re-scored for Asia: confluence 6, NQ|pullback_cont winRate 0.49 on 48 effective cases, symType), but there's no trigger to confirm until the bus comes back."
+    }
+   },
+   "context": {
+    "es": "NQ sigue sin confirmacion desde hace ~41h. El ultimo precio conocido (28139.0, 23:15 CT del 29-dic) ya mostraba un rebote de autoridad desde el minimo del dia, estirado 4.8 ATR sobre VWAP, con el 1h/4h aun leyendo bajista (frameConflict). La tesis larga de 9-11 dias sigue tecnicamente viva (nunca toco 27519) pero el conflicto de marcos pide cautela. Asia por defecto fade el -0.7% de 24h (largo), en la misma direccion que la tesis de fondo. Sin dato nuevo, nada de esto se puede confirmar ni refutar.",
+    "en": "NQ still has no confirmation in ~41h. The last known price (28139.0, 23:15 CT on Dec 29) already showed an authoritative bounce off the day's low, stretched 4.8 ATR over VWAP, with the 1h/4h still reading bearish (frameConflict). The 9-11 day long thesis is still technically alive (never touched 27519) but the frame conflict calls for caution. Asia defaults to fading the 24h -0.7% move (long), the same direction as the underlying thesis. With no new data, none of this can be confirmed or refuted."
+   },
+   "scenarioA": {
+    "text": {
+     "es": "si el bus vuelve y el precio sigue cerca de la zona de pullback, reclamo con rechazo confirmado hacia el high de Asia conocido y el IBH de referencia",
+     "en": "if the bus comes back and price is still near the pullback zone, a confirmed-rejection reclaim toward the known Asia high and the reference IBH"
+    },
+    "trigger": {
+     "es": "cierre 5m dentro de 28049.5-28070.5 con mecha de reclamo debajo",
+     "en": "a 5m close inside 28049.5-28070.5 with a reclaim wick below"
+    },
+    "target": 28141.5,
+    "target2": 28212.0,
+    "entryZone": [
+     28049.5,
+     28070.5
+    ]
+   },
+   "scenarioB": {
+    "text": {
+     "es": "si el precio real esta mucho mas alto o mas bajo que el ultimo dato conocido (muy probable tras ~41h), ninguna de estas zonas aplica: hay que re-anclar todo con el primer dato fresco",
+     "en": "if real price is far from the last known data point (very likely after ~41h), none of these zones apply: everything needs to be re-anchored on the first fresh data point"
+    },
+    "trigger": {
+     "es": "primer snapshot nuevo del bus",
+     "en": "the bus's first new snapshot"
+    },
+    "zone": [
+     27962.75,
+     28262.25
+    ]
+   },
+   "invalidation": {
+    "text": {
+     "es": "cierre 1h bajo 27519 (invalidacion real de la tesis larga, sin confirmar en ~41h)",
+     "en": "a 1h close below 27519 (the long thesis's real invalidation, unconfirmed in ~41h)"
+    },
+    "level": 27519
+   },
+   "predictions": [
+    {
+     "id": "NQ-1",
+     "kind": "range",
+     "resolveAt": "cierre Asia (~02:00 CT)",
+     "text": {
+      "es": "rango de Asia entre 174 y 331 pts (banda ajustada por feriado de Año Nuevo, calibracion Asia n=30)",
+      "en": "Asia range between 174 and 331 pts (band adjusted for the New Year holiday, Asia calibration n=30)"
+     }
+    },
+    {
+     "id": "NQ-2",
+     "kind": "direction",
+     "resolveAt": "cierre Asia",
+     "prob": null,
+     "indeciso": true,
+     "text": {
+      "es": "direccion neta de Asia INDECISA: frameConflict 1h/4h sin resolver desde hace 2 sesiones confirmadas, y el apagon ya cubre Asia, Londres y NY completas entrando a una 2a Asia sin un solo dato nuevo para confirmar cualquier lado",
+      "en": "Asia net direction UNDECIDED: the 1h/4h frameConflict has gone unresolved for 2 confirmed sessions, and the blackout now spans all of Asia, London and NY, entering a 2nd Asia with not a single new data point to confirm either side"
+     }
+    },
+    {
+     "id": "NQ-3",
+     "kind": "level_first",
+     "resolveAt": "cierre Asia",
+     "prob": 0.5,
+     "text": {
+      "es": "se toca antes el pullback VWAP/EMA 28049.5-28070.5 que el cluster retest 28207.25-28262.25 (ambos a distancia similar del ultimo precio conocido)",
+      "en": "the VWAP/EMA pullback 28049.5-28070.5 gets tagged before the 28207.25-28262.25 retest cluster (both are a similar distance from the last known price)"
+     }
+    },
+    {
+     "id": "NQ-4",
+     "kind": "conditional",
+     "resolveAt": "primer dato fresco del bus",
+     "prob": 0.6,
+     "text": {
+      "es": "si el primer dato fresco llega con precio por encima de 28141.5 (high de Asia conocido) y el 1h ya confirma el giro largo, el frameConflict se resuelve y la conviccion puede subir en la siguiente corrida",
+      "en": "if the first fresh data point arrives with price above 28141.5 (the known Asia high) and the 1h already confirms the long turn, the frameConflict resolves and conviction can move up on the next run"
+     }
+    },
+    {
+     "id": "NQ-5",
+     "kind": "scenario",
+     "resolveAt": "cierre Asia",
+     "prob": 0.4,
+     "text": {
+      "es": "se activa el escenario A (reclamo del pullback con rechazo) antes que cualquier ruptura limpia del cluster superior",
+      "en": "scenario A (pullback reclaim with rejection) triggers before any clean break of the upper cluster"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "range": [
+      28049.5,
+      28070.5
+     ],
+     "dir": "LONG",
+     "type": "pullback_cont",
+     "vs24h": "against",
+     "confluence": 6,
+     "distPts": 68.5,
+     "distTicks": 274,
+     "winRate": 0.4923,
+     "winSource": "symType",
+     "winN": 48,
+     "n": 6,
+     "tcl": null,
+     "role": "tactical",
+     "fvg": [
+      {
+       "tf": "5m",
+       "dir": "bull",
+       "range": [
+        28059.0,
+        28090.25
+       ],
+       "weight": 1,
+       "role": {
+        "es": "confluencia",
+        "en": "confluence"
+       }
+      }
+     ],
+     "risk": {
+      "stopPts": 16.0,
+      "stopTk": 64,
+      "stopUsd": 320,
+      "tgtPts": 71.0,
+      "tgtTk": 284,
+      "tgtUsd": 1420,
+      "rr": 4.4,
+      "flag": "OK",
+      "maxContracts": 0
+     },
+     "play": {
+      "window": "17:00-02:00 CT",
+      "trigger": {
+       "es": "cierre 5m dentro de 28049.5-28070.5 (VWAP+EMA20/50) con mecha de reclamo debajo; no comprar sin ese cierre y sin confirmar precio en vivo primero",
+       "en": "a 5m close inside 28049.5-28070.5 (VWAP+EMA20/50) with a reclaim wick below; don't buy without that close and without confirming live price first"
+      },
+      "structStop": {
+       "es": "bajo el swing 5m 28035.00 + 3tk",
+       "en": "below the 28035.00 5m swing + 3tk"
+      },
+      "scale": {
+       "es": "1/2 en TP1 28120.75 (borde del FVG 5m) y BE SOLO despues del parcial; resto a TP2 28141.5 (high de Asia conocido)",
+       "en": "1/2 at TP1 28120.75 (5m FVG edge) and move to BE ONLY after the partial; rest to TP2 28141.5 (known Asia high)"
+      },
+      "ifWrong": {
+       "es": "rapido: cierre 5m bajo 28035 -> fuera; lento: solo mechas sin cierre -> aguanta hasta 28020 (pdc)",
+       "en": "fast: a 5m close below 28035 -> out; slow: wicks only, no close -> hold to 28020 (pdc)"
+      }
+     }
+    },
+    {
+     "range": [
+      28207.25,
+      28262.25
+     ],
+     "dir": "SHORT",
+     "type": "retest_break",
+     "vs24h": "with",
+     "confluence": 2,
+     "distPts": 68.25,
+     "distTicks": 273,
+     "winRate": 0.3673,
+     "winSource": "symType",
+     "winN": 23.5,
+     "n": 7,
+     "tcl": null,
+     "role": "watch",
+     "fvg": [
+      {
+       "tf": "15m",
+       "dir": "bear",
+       "range": [
+        28207.25,
+        28210.25
+       ],
+       "weight": 2,
+       "role": {
+        "es": "gatillo",
+        "en": "trigger"
+       }
+      },
+      {
+       "tf": "15m",
+       "dir": "ibear",
+       "range": [
+        28251.25,
+        28265.0
+       ],
+       "weight": 2,
+       "role": {
+        "es": "confluencia",
+        "en": "confluence"
+       }
+      }
+     ],
+     "risk": {
+      "stopPts": 14.0,
+      "stopTk": 56,
+      "stopUsd": 280,
+      "tgtPts": 65.75,
+      "tgtTk": 263,
+      "tgtUsd": 1315,
+      "rr": 4.7,
+      "flag": "RR_SOSPECHOSO",
+      "maxContracts": 0
+     },
+     "play": {
+      "window": "17:00-02:00 CT (solo si el precio vivo aun esta ahi cuando vuelva el bus)",
+      "trigger": {
+       "es": "sweep de 28262.25 (PDH) y cierre 5m de vuelta bajo 28207.25 (IBH de referencia)",
+       "en": "a sweep of 28262.25 (PDH) and a 5m close back below 28207.25 (reference IBH)"
+      },
+      "structStop": {
+       "es": "sobre el sweep +3tk",
+       "en": "above the sweep +3tk"
+      },
+      "scale": {
+       "es": "1/2 en TP1 28141.5 y BE SOLO despues del parcial; resto a TP2 28090.25 (borde FVG 5m)",
+       "en": "1/2 at TP1 28141.5 and move to BE ONLY after the partial; rest to TP2 28090.25 (5m FVG edge)"
+      },
+      "ifWrong": {
+       "es": "rapido: cierre 5m sobre 28265 -> fuera; lento: solo mechas -> aguanta a 28280",
+       "en": "fast: a 5m close above 28265 -> out; slow: wicks only -> hold to 28280"
+      }
+     }
+    }
+   ],
+   "noTradeZone": [
+    28070.5,
+    28207.25
+   ],
+   "expectedMove": {
+    "low": 174.3,
+    "base": 244.85,
+    "high": 330.62,
+    "lowTk": 697,
+    "baseTk": 979,
+    "highTk": 1322,
+    "dayBudget": 628.8,
+    "dayUsed": 0,
+    "dayUsedPct": 0,
+    "dayRemaining": 628.8,
+    "flag": "EXPANSIÓN",
+    "mult": 1.77,
+    "underCal": null
+   },
+   "keyLevels": [
+    {
+     "name": {
+      "es": "ultimo precio conocido (hace ~41h)",
+      "en": "last known price (~41h ago)"
+     },
+     "price": 28139.0,
+     "distPts": 0,
+     "distTicks": 0
+    },
+    {
+     "name": {
+      "es": "VWAP/EMA20/50",
+      "en": "VWAP/EMA20/50"
+     },
+     "price": 28060.0,
+     "distPts": 79.0,
+     "distTicks": 316
+    },
+    {
+     "name": {
+      "es": "high de Asia conocido / ONH",
+      "en": "known Asia high / ONH"
+     },
+     "price": 28141.5,
+     "distPts": 2.5,
+     "distTicks": 10
+    },
+    {
+     "name": {
+      "es": "IBH de referencia",
+      "en": "reference IBH"
+     },
+     "price": 28212.0,
+     "distPts": 73.0,
+     "distTicks": 292
+    },
+    {
+     "name": {
+      "es": "PDH (de hace 3 dias, el ultimo cierre confirmado)",
+      "en": "PDH (from 3 days ago, the last confirmed close)"
+     },
+     "price": 28262.25,
+     "distPts": 123.25,
+     "distTicks": 493
+    },
+    {
+     "name": {
+      "es": "invalidacion de la tesis larga",
+      "en": "long thesis invalidation"
+     },
+     "price": 27519.0,
+     "distPts": 620.0,
+     "distTicks": 2480
+    }
+   ],
+   "news": []
+  },
+  "ES": {
+   "biasDay": "LONG",
+   "biasSession": "LONG",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -0.34
+   },
+   "prevDay": {
+    "type": {
+     "es": "desconocido: cierre real de ayer (31-dic) tampoco observado -- 2 dias de futuros seguidos sin cierre real",
+     "en": "unknown: yesterday's (Dec 31) real close wasn't observed either -- 2 trading days in a row with no real close"
+    },
+    "closedAt": {
+     "es": "sin dato: ultimo precio conocido sigue siendo 7467.25 a las 23:15 CT del 29-dic, 4.38 ATR estirado sobre VWAP",
+     "en": "no data: last known price is still 7467.25 at 23:15 CT on Dec 29, 4.38 ATR stretched over VWAP"
+    },
+    "prior": {
+     "es": "sin confirmar",
+     "en": "unconfirmed"
+    },
+    "note": {
+     "es": "ultimo cierre confirmado real: hace 3 dias (29-dic, dia 7, cerro por primera vez en la racha bajo el VAL de ayer, 1h ya leyendo bajista). Usado como prior de respaldo.",
+     "en": "last real confirmed close: 3 days ago (Dec 29, day 7, closed below the prior VAL for the first time in the run, 1h already reading bearish). Used as a fallback prior."
+    }
+   },
+   "gap": {
+    "pts": null,
+    "ticks": null,
+    "filled": null,
+    "size": {
+     "es": "desconocido",
+     "en": "unknown"
+    },
+    "note": {
+     "es": "no calculable: sin pdc real ni apertura confirmada de hoy.",
+     "en": "not computable: no real pdc and no confirmed today open."
+    }
+   },
+   "weekendGap": null,
+   "smt": {
+    "state": "ninguna",
+    "note": {
+     "es": "raw.smt=none en el ultimo dato (~41h); NQ/ES sin divergencia visible esa foto.",
+     "en": "raw.smt=none in the last data point (~41h); NQ/ES showed no divergence in that snapshot."
+    }
+   },
+   "frameConflict": {
+    "on": false,
+    "note": {
+     "es": "en el ultimo dato el 1h ya se inclinaba alcista sin conflicto real contra el diario neutral; el cierre bajo VAL de hace 3 dias fue la primera grieta de la tendencia de 7-9 dias, pero no llega a frameConflict formal. Sin dato nuevo en 3 sesiones no se sabe si siguio asi.",
+     "en": "in the last data point the 1h already leaned bullish with no real conflict against the neutral daily; the 3-day-old close below VAL was the first crack in the 7-9 day trend, but it doesn't rise to a formal frameConflict. With no new data across 3 sessions it's unknown whether that held."
+    }
+   },
+   "whipsawRisk": {
+    "score": 0.55,
+    "note": {
+     "es": "sin frameConflict declarado, pero la primera grieta de la tendencia (cierre bajo VAL) mas el apagon que ya cruza una 4a sesion sin confirmar (+0.05 extra vs el calculo de la corrida anterior) suman mas riesgo de chop del habitual.",
+     "en": "no declared frameConflict, but the trend's first crack (close below VAL) plus the blackout now crossing a 4th unconfirmed session (+0.05 extra vs last run) add more chop risk than usual."
+    }
+   },
+   "thesisAlign": {
+    "state": "EVOLVING",
+    "daysHeld": 9,
+    "note": {
+     "es": "tesis larga de 7-9 dias sigue viva (nunca toco 7276.75), pero el cierre bajo VAL de hace 3 dias pide reescritura si se repite. daysHeld sube por defecto (sin evidencia de ruptura ni de confirmacion).",
+     "en": "the 7-9 day long thesis still stands (never touched 7276.75), but the 3-day-old close below VAL calls for a rewrite if it repeats. daysHeld rises by default (no evidence of a break, but none of confirmation either)."
+    }
+   },
+   "counterCase": {
+    "es": "bajista con mas fuerza de lo que parece: hace 3 dias cerro por primera vez en 7-9 dias bajo el VAL anterior con el 1h ya leyendo bajista; si eso se repitio en cualquiera de las 3 sesiones a oscuras, la tendencia larga podria estar agotandose antes de tocar su propia invalidacion (7276.75, a 190pts). Lo mantengo pero degrado: un solo cierre no basta para girar y sigue sin haber dato para confirmar repeticion.",
+    "en": "bearish with more force than it looks: 3 days ago it closed below the prior VAL for the first time in 7-9 days with the 1h already reading bearish; if that repeated in any of the 3 dark sessions, the long trend could be closer to exhaustion than it looks before touching its own invalidation (7276.75, 190pts away). I keep it but downgrade: one close isn't enough to flip and there's still no data to confirm a repeat."
+   },
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "feed muerto ~41h (regla dura: sin GO posible). Asia por defecto fade su propio -0.34% de 24h (largo), que coincide con el pullback VWAP/EMA 7457.0-7460.0 (A+ del metodo, continuacion contra las 24h, re-puntuado para Asia: confluencia 5, winRate ES|pullback_cont 0.42 en 26 casos efectivos, symType), sin gatillo confirmable.",
+     "en": "feed dead ~41h (hard rule: no GO possible). Asia defaults to fading its own -0.34% 24h move (long), which lines up with the VWAP/EMA pullback 7457.0-7460.0 (A+ of the method, continuation against the 24h, re-scored for Asia: confluence 5, ES|pullback_cont winRate 0.42 on 26 effective cases, symType), no confirmable trigger."
+    }
+   },
+   "context": {
+    "es": "ES sin confirmacion desde hace ~41h. Ultimo precio conocido 7467.25 (23:15 CT del 29-dic), ya con rebote fuerte desde el minimo del dia y 4.38 ATR estirado. Hace 3 dias (el ultimo cierre real) fue la primera vez en 7-9 dias que ES cerro bajo el VAL anterior: grieta a vigilar si el bus vuelve y se confirma repeticion. Asia por defecto fade el -0.34% de 24h (largo), misma direccion que la tesis de fondo.",
+    "en": "ES has had no confirmation in ~41h. Last known price 7467.25 (23:15 CT on Dec 29), already with a strong bounce off the day's low and 4.38 ATR stretched. 3 days ago (the last real close) was the first time in 7-9 days ES closed below the prior VAL: a crack to watch if the bus returns and a repeat is confirmed. Asia defaults to fading the 24h -0.34% move (long), the same direction as the underlying thesis."
+   },
+   "scenarioA": {
+    "text": {
+     "es": "si el precio sigue cerca del ultimo dato, reclamo del pullback con rechazo hacia el high de Asia conocido y el IBH de referencia",
+     "en": "if price is still near the last data point, a pullback reclaim with rejection toward the known Asia high and reference IBH"
+    },
+    "trigger": {
+     "es": "cierre 5m dentro de 7457.0-7460.0 con mecha de reclamo debajo",
+     "en": "a 5m close inside 7457.0-7460.0 with a reclaim wick below"
+    },
+    "target": 7467.75,
+    "target2": 7479.5,
+    "entryZone": [
+     7457.0,
+     7460.0
+    ]
+   },
+   "scenarioB": {
+    "text": {
+     "es": "si el precio real diverge mucho del ultimo dato (probable tras ~41h), ninguna zona aplica hasta re-anclar con dato fresco",
+     "en": "if real price has diverged a lot from the last data point (likely after ~41h), no zone applies until re-anchored on fresh data"
+    },
+    "trigger": {
+     "es": "primer snapshot nuevo del bus",
+     "en": "the bus's first new snapshot"
+    },
+    "zone": [
+     7438.0,
+     7488.0
+    ]
+   },
+   "invalidation": {
+    "text": {
+     "es": "cierre 1h bajo 7276.75 (invalidacion real, sin confirmar en ~41h)",
+     "en": "a 1h close below 7276.75 (the real invalidation, unconfirmed in ~41h)"
+    },
+    "level": 7276.75
+   },
+   "predictions": [
+    {
+     "id": "ES-1",
+     "kind": "range",
+     "resolveAt": "cierre Asia (~02:00 CT)",
+     "text": {
+      "es": "rango de Asia entre 26.8 y 49.6 pts (banda ajustada por feriado de Año Nuevo, calibracion Asia n=30)",
+      "en": "Asia range between 26.8 and 49.6 pts (band adjusted for the New Year holiday, Asia calibration n=30)"
+     }
+    },
+    {
+     "id": "ES-2",
+     "kind": "direction",
+     "resolveAt": "cierre Asia",
+     "prob": 0.5,
+     "text": {
+      "es": "direccion neta de Asia sin lectura de conviccion real: ~41h sin dato nuevo, se mantiene cerca de 0.5",
+      "en": "Asia net direction with no real conviction read: ~41h with no new data, stays near 0.5"
+     }
+    },
+    {
+     "id": "ES-3",
+     "kind": "level_first",
+     "resolveAt": "cierre Asia",
+     "prob": 0.55,
+     "text": {
+      "es": "se toca antes el pullback VWAP/EMA 7457.0-7460.0 que el cluster retest 7472.25-7479.5",
+      "en": "the VWAP/EMA pullback 7457.0-7460.0 gets tagged before the 7472.25-7479.5 retest cluster"
+     }
+    },
+    {
+     "id": "ES-4",
+     "kind": "conditional",
+     "resolveAt": "primer dato fresco del bus",
+     "prob": 0.55,
+     "text": {
+      "es": "si el primer dato fresco confirma otro cierre bajo el VAL anterior, la tesis larga pasa a CONFLICT en la siguiente corrida",
+      "en": "if the first fresh data point confirms another close below the prior VAL, the long thesis moves to CONFLICT on the next run"
+     }
+    },
+    {
+     "id": "ES-5",
+     "kind": "scenario",
+     "resolveAt": "cierre Asia",
+     "prob": 0.45,
+     "text": {
+      "es": "se activa el escenario A (reclamo del pullback) antes que una ruptura limpia del cluster superior",
+      "en": "scenario A (pullback reclaim) triggers before a clean break of the upper cluster"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "range": [
+      7457.0,
+      7460.0
+     ],
+     "dir": "LONG",
+     "type": "pullback_cont",
+     "vs24h": "against",
+     "confluence": 5,
+     "distPts": 7.25,
+     "distTicks": 29,
+     "winRate": 0.42,
+     "winSource": "symType",
+     "winN": 26,
+     "n": 3,
+     "tcl": null,
+     "role": "tactical",
+     "fvg": [
+      {
+       "tf": "5m",
+       "dir": "bull",
+       "range": [
+        7459.0,
+        7462.5
+       ],
+       "weight": 1,
+       "role": {
+        "es": "confluencia",
+        "en": "confluence"
+       }
+      }
+     ],
+     "risk": {
+      "stopPts": 3.5,
+      "stopTk": 14,
+      "stopUsd": 175,
+      "tgtPts": 12.25,
+      "tgtTk": 49,
+      "tgtUsd": 612.5,
+      "rr": 3.5,
+      "flag": "OK",
+      "maxContracts": 1
+     },
+     "play": {
+      "window": "17:00-02:00 CT",
+      "trigger": {
+       "es": "cierre 5m dentro de 7457.0-7460.0 (VWAP+EMA20/50) con mecha de reclamo debajo; confirmar precio en vivo antes de nada",
+       "en": "a 5m close inside 7457.0-7460.0 (VWAP+EMA20/50) with a reclaim wick below; confirm live price before anything"
+      },
+      "structStop": {
+       "es": "bajo el swing 5m 7456.00 + 2tk",
+       "en": "below the 7456.00 5m swing + 2tk"
+      },
+      "scale": {
+       "es": "1/2 en TP1 7462.5 (borde FVG 5m) y BE SOLO despues del parcial; resto a TP2 7472.25 (VAH de hace 3 dias)",
+       "en": "1/2 at TP1 7462.5 (5m FVG edge) and move to BE ONLY after the partial; rest to TP2 7472.25 (VAH from 3 days ago)"
+      },
+      "ifWrong": {
+       "es": "rapido: cierre 5m bajo 7456 -> fuera; lento: solo mechas -> aguanta a 7450.25",
+       "en": "fast: a 5m close below 7456 -> out; slow: wicks only -> hold to 7450.25"
+      }
+     }
+    },
+    {
+     "range": [
+      7472.25,
+      7479.5
+     ],
+     "dir": "SHORT",
+     "type": "retest_break",
+     "vs24h": "with",
+     "confluence": 2,
+     "distPts": 5.0,
+     "distTicks": 20,
+     "winRate": 0.4674,
+     "winSource": "symType",
+     "winN": 39,
+     "n": 6,
+     "tcl": null,
+     "role": "watch",
+     "fvg": [],
+     "risk": {
+      "stopPts": 3.0,
+      "stopTk": 12,
+      "stopUsd": 150,
+      "tgtPts": 12.5,
+      "tgtTk": 50,
+      "tgtUsd": 625,
+      "rr": 4.2,
+      "flag": "RR_SOSPECHOSO",
+      "maxContracts": 2
+     },
+     "play": {
+      "window": "17:00-02:00 CT (solo si el precio vivo aun esta ahi cuando vuelva el bus)",
+      "trigger": {
+       "es": "sweep de 7479.5 (IBH de referencia) y cierre 5m de vuelta bajo 7472.25 (VAH)",
+       "en": "a sweep of 7479.5 (reference IBH) and a 5m close back below 7472.25 (VAH)"
+      },
+      "structStop": {
+       "es": "sobre el sweep +2tk",
+       "en": "above the sweep +2tk"
+      },
+      "scale": {
+       "es": "1/2 en TP1 7467.75 y BE SOLO despues del parcial; resto a TP2 7460.0 (VWAP/EMA)",
+       "en": "1/2 at TP1 7467.75 and move to BE ONLY after the partial; rest to TP2 7460.0 (VWAP/EMA)"
+      },
+      "ifWrong": {
+       "es": "rapido: cierre 5m sobre 7481 -> fuera; lento: solo mechas -> aguanta a 7484.5",
+       "en": "fast: a 5m close above 7481 -> out; slow: wicks only -> hold to 7484.5"
+      }
+     }
+    }
+   ],
+   "noTradeZone": [
+    7460.0,
+    7472.25
+   ],
+   "expectedMove": {
+    "low": 26.8,
+    "base": 36.23,
+    "high": 49.63,
+    "lowTk": 107,
+    "baseTk": 145,
+    "highTk": 199,
+    "dayBudget": 112.8,
+    "dayUsed": 0,
+    "dayUsedPct": 0,
+    "dayRemaining": 112.8,
+    "flag": "EXPANSIÓN",
+    "mult": 1.46,
+    "underCal": null
+   },
+   "keyLevels": [
+    {
+     "name": {
+      "es": "ultimo precio conocido (hace ~41h)",
+      "en": "last known price (~41h ago)"
+     },
+     "price": 7467.25,
+     "distPts": 0,
+     "distTicks": 0
+    },
+    {
+     "name": {
+      "es": "VWAP/EMA20/50",
+      "en": "VWAP/EMA20/50"
+     },
+     "price": 7458.75,
+     "distPts": 8.5,
+     "distTicks": 34
+    },
+    {
+     "name": {
+      "es": "high de Asia conocido / ONH",
+      "en": "known Asia high / ONH"
+     },
+     "price": 7467.75,
+     "distPts": 0.5,
+     "distTicks": 2
+    },
+    {
+     "name": {
+      "es": "VAH (de hace 3 dias)",
+      "en": "VAH (from 3 days ago)"
+     },
+     "price": 7472.25,
+     "distPts": 5.0,
+     "distTicks": 20
+    },
+    {
+     "name": {
+      "es": "IBH de referencia",
+      "en": "reference IBH"
+     },
+     "price": 7479.5,
+     "distPts": 12.25,
+     "distTicks": 49
+    },
+    {
+     "name": {
+      "es": "invalidacion de la tesis larga",
+      "en": "long thesis invalidation"
+     },
+     "price": 7276.75,
+     "distPts": 190.5,
+     "distTicks": 762
+    }
+   ],
+   "news": []
+  },
+  "GC": {
+   "biasDay": "SHORT",
+   "biasSession": "LONG",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -1.62
+   },
+   "prevDay": {
+    "type": {
+     "es": "desconocido: cierre real de ayer (31-dic) tampoco observado",
+     "en": "unknown: yesterday's (Dec 31) real close wasn't observed either"
+    },
+    "closedAt": {
+     "es": "sin dato: ultimo precio conocido sigue siendo 3574.6 a las 23:15 CT del 29-dic, tras un squeeze violento de 34pts (5.1 ATR) sin romper los 3 marcos bajistas",
+     "en": "no data: last known price is still 3574.6 at 23:15 CT on Dec 29, after a violent 34pt squeeze (5.1 ATR) without breaking the 3 bearish frames"
+    },
+    "prior": {
+     "es": "sin confirmar",
+     "en": "unconfirmed"
+    },
+    "note": {
+     "es": "ultimo cierre confirmado real: hace 3 dias (29-dic, dia 12 del corto, rompio con cierre todo el rango de la semana pasada, cerrando en el 6.7% de su rango, la caida mas pareja de la racha).",
+     "en": "last real confirmed close: 3 days ago (Dec 29, day 12 of the short, broke with a close through all of last week's range, closing in the 6.7% of its range, the most even drop of the run)."
+    }
+   },
+   "gap": {
+    "pts": null,
+    "ticks": null,
+    "filled": null,
+    "size": {
+     "es": "desconocido",
+     "en": "unknown"
+    },
+    "note": {
+     "es": "no calculable: sin pdc real ni apertura confirmada de hoy.",
+     "en": "not computable: no real pdc and no confirmed today open."
+    }
+   },
+   "weekendGap": null,
+   "smt": {
+    "state": "ninguna",
+    "note": {
+     "es": "GC no participa en SMT (solo NQ/ES/YM).",
+     "en": "GC doesn't participate in SMT (only NQ/ES/YM)."
+    }
+   },
+   "frameConflict": {
+    "on": false,
+    "note": {
+     "es": "en el ultimo dato los 3 marcos seguian totalmente alineados bajistas (d/h4/h1); el squeeze de 34pts no rompio ninguno. Sin dato nuevo en 3 sesiones no se sabe si eso cambio.",
+     "en": "in the last data point all 3 frames stayed fully aligned bearish (d/h4/h1); the 34pt squeeze broke none of them. With no new data across 3 sessions it's unknown whether that changed."
+    }
+   },
+   "whipsawRisk": {
+    "score": 0.6,
+    "note": {
+     "es": "sin frameConflict declarado; el squeeze violento (34pts, el mas fuerte de la racha de 12-14 dias) ya dejaba mas riesgo de ida y vuelta que un dia tranquilo, y el apagon que ahora cruza una 4a sesion sin confirmar (+0.05 extra) suma mas incertidumbre, mas la tension propia de que Asia por defecto fade contra el corto de fondo.",
+     "en": "no declared frameConflict; the violent squeeze (34pts, the strongest of the 12-14 day run) already left more round-trip risk than a quiet day, and the blackout now crossing a 4th unconfirmed session (+0.05 extra) adds more uncertainty, plus the built-in tension of Asia's default fade running against the underlying short."
+    }
+   },
+   "thesisAlign": {
+    "state": "ALIGN",
+    "daysHeld": 14,
+    "note": {
+     "es": "corto de 13-14 dias sigue reforzado (nunca cerro sobre 3708); el squeeze de hace 3 dias fue fuerte pero no rompio estructura. daysHeld sube por defecto, sin confirmar en ~41h.",
+     "en": "the 13-14 day short stays reinforced (never closed above 3708); the 3-day-old squeeze was strong but broke no structure. daysHeld rises by default, unconfirmed in ~41h."
+    }
+   },
+   "counterCase": {
+    "es": "alcista si el squeeze de 34pts resulta ser el inicio de un giro real y no otro round-trip: R-GC-corto-muere-intrasesion ya va 5/6 a favor del corto (la ruptura muere sin cierre 1h de verdad), pero 2-3 sesiones seguidas sosteniendo sin devolver confirmarian el cambio. Ademas Asia por defecto fade el -1.62% de 24h (largo), justo el lado contrario del corto de fondo -- si eso se jugo en cualquiera de las 3 sesiones a oscuras con fuerza, el corto podria estar mas golpeado de lo que el ultimo dato muestra. Lo mantengo: el patron medido pesa mas que un solo squeeze y los 3 marcos HTF nunca se rompieron con cierre; sin dato nuevo no hay forma de saber si eso siguio igual.",
+    "en": "bullish if the 34pt squeeze turns out to be the start of a real turn and not another round-trip: R-GC-corto-muere-intrasesion already runs 5/6 in favor of the short (the breakout dies without a real 1h close), but 2-3 sessions in a row holding without giving it back would confirm the change. Also, Asia defaults to fading the 24h -1.62% move (long), exactly the opposite side of the underlying short -- if that played out hard in any of the 3 dark sessions, the short could be more bruised than the last data point shows. I keep it: the measured pattern outweighs a single squeeze and the 3 HTF frames never broke on a close; with no new data there's no way to know if that held."
+   },
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "feed muerto ~41h (regla dura, sin GO posible). El unico rebote a mano ya jugo en una sesion que paso a oscuras (squeeze 34pts); Asia por defecto fade su -1.62% de 24h (largo), justo contra el corto de fondo, pero sin dato en vivo para confirmar ni la fade ni la continuacion. Referencia del lado corto: resistencia del cluster FVG 1h/4h 3580.2-3587.0 (continuacion con las 24h, capada en B, re-puntuada para Asia: confluencia 3, nunca GO). La golden zone 3600.9-3617.1 sigue en tierra de nadie: winRate bajo el umbral, no entra a la tabla.",
+     "en": "feed dead ~41h (hard rule, no GO possible). The only bounce in hand already played in a session that went dark (34pt squeeze); Asia defaults to fading its 24h -1.62% move (long), exactly against the underlying short, but there's no live data to confirm either the fade or the continuation. Short-side reference: the 1h/4h FVG cluster resistance 3580.2-3587.0 (continuation with the 24h, capped at B, re-scored for Asia: confluence 3, never GO). The 3600.9-3617.1 golden zone stays no-man's-land: winRate below the threshold, it doesn't make the table."
+    }
+   },
+   "context": {
+    "es": "GC sin confirmacion desde hace ~41h. Ultimo precio conocido 3574.6 (23:15 CT del 29-dic), tras un squeeze de 34pts (el mas violento de los 12-14 dias de corto) que no rompio ningun marco. El corto de fondo sigue tecnicamente intacto (nunca cerro sobre 3708), pero Asia por defecto fade el -1.62% de 24h (largo), justo el lado contrario: tension directa entre el default de sesion y la tesis de dias. La golden zone 3600.9-3617.1 queda fuera de tabla: su winRate de Asia (0.1486, winN10) cae bajo el umbral y la baja a tierra de nadie.",
+    "en": "GC has had no confirmation in ~41h. Last known price 3574.6 (23:15 CT on Dec 29), after a 34pt squeeze (the most violent of the 12-14 day short) that broke no frame. The underlying short stays technically intact (never closed above 3708), but Asia defaults to fading the 24h -1.62% move (long), exactly the opposite side: direct tension between the session default and the multi-day thesis. The 3600.9-3617.1 golden zone drops out of the table: its Asia winRate (0.1486, winN10) falls below the threshold, downgrading it to no-man's-land."
+   },
+   "scenarioA": {
+    "text": {
+     "es": "si el precio sigue cerca del ultimo dato, rechazo del cluster FVG 1h/4h de vuelta hacia el IBL de referencia",
+     "en": "if price is still near the last data point, a rejection of the 1h/4h FVG cluster back toward the reference IBL"
+    },
+    "trigger": {
+     "es": "rechazo del FVG 1h 3580.2-3587.0 con cierre 5m de vuelta bajo 3580.2",
+     "en": "a rejection of the 1h FVG 3580.2-3587.0 with a 5m close back below 3580.2"
+    },
+    "target": 3572.4,
+    "target2": 3559.1,
+    "entryZone": [
+     3580.2,
+     3587.0
+    ]
+   },
+   "scenarioB": {
+    "text": {
+     "es": "si Asia juega su fade por defecto (largo) contra el corto de fondo y el precio real diverge mucho del ultimo dato, ninguna zona definida aplica hasta re-anclar con dato fresco",
+     "en": "if Asia plays its default fade (long) against the underlying short and real price has diverged a lot from the last data point, no defined zone applies until re-anchored on fresh data"
+    },
+    "trigger": {
+     "es": "primer snapshot nuevo del bus",
+     "en": "the bus's first new snapshot"
+    },
+    "zone": [
+     3541.3,
+     3637.7
+    ]
+   },
+   "invalidation": {
+    "text": {
+     "es": "cierre 1h sobre 3708 (invalidacion real del corto, sin confirmar en ~41h)",
+     "en": "a 1h close above 3708 (the short's real invalidation, unconfirmed in ~41h)"
+    },
+    "level": 3708
+   },
+   "predictions": [
+    {
+     "id": "GC-2",
+     "kind": "direction",
+     "resolveAt": "cierre Asia",
+     "prob": 0.5,
+     "text": {
+      "es": "direccion neta de Asia sin lectura de conviccion real: default de fade (largo) contra el corto de fondo, ~41h sin dato nuevo para desempatar",
+      "en": "Asia net direction with no real conviction read: default fade (long) against the underlying short, ~41h with no new data to break the tie"
+     }
+    },
+    {
+     "id": "GC-3",
+     "kind": "level_first",
+     "resolveAt": "cierre Asia",
+     "prob": 0.55,
+     "text": {
+      "es": "se toca antes el cluster FVG 1h/4h 3580.2-3587.0 que la golden zone 3600.9-3617.1",
+      "en": "the 1h/4h FVG cluster 3580.2-3587.0 gets tagged before the 3600.9-3617.1 golden zone"
+     }
+    },
+    {
+     "id": "GC-4",
+     "kind": "conditional",
+     "resolveAt": "primer dato fresco del bus",
+     "prob": 0.6,
+     "text": {
+      "es": "si el primer dato fresco confirma 2-3 sesiones seguidas sin devolver la ruptura del squeeze, R-GC-corto-muere-intrasesion pasa a 'medida' en el proximo repaso",
+      "en": "if the first fresh data point confirms 2-3 sessions in a row without giving back the squeeze breakout, R-GC-corto-muere-intrasesion moves to 'measured' at the next review"
+     }
+    },
+    {
+     "id": "GC-5",
+     "kind": "scenario",
+     "resolveAt": "cierre Asia",
+     "prob": 0.45,
+     "text": {
+      "es": "se activa el escenario A (fade por defecto hacia el cluster FVG) antes que el B (rechazo y nuevo minimo)",
+      "en": "scenario A (default fade toward the FVG cluster) triggers before B (rejection and a fresh low)"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "range": [
+      3580.2,
+      3587.0
+     ],
+     "dir": "SHORT",
+     "type": "pullback_cont",
+     "vs24h": "with",
+     "confluence": 3,
+     "distPts": 5.6,
+     "distTicks": 56,
+     "winRate": 0.5043,
+     "winSource": "symType",
+     "winN": 19,
+     "n": 0,
+     "tcl": null,
+     "role": "watch",
+     "fvg": [
+      {
+       "tf": "1h",
+       "dir": "bear",
+       "range": [
+        3580.2,
+        3587.0
+       ],
+       "weight": 2,
+       "role": {
+        "es": "gatillo + invalidacion",
+        "en": "trigger + invalidation"
+       }
+      },
+      {
+       "tf": "4h",
+       "dir": "bear",
+       "range": [
+        3575.5,
+        3587.0
+       ],
+       "weight": 2,
+       "role": {
+        "es": "confluencia",
+        "en": "confluence"
+       }
+      }
+     ],
+     "risk": {
+      "stopPts": 7.0,
+      "stopTk": 70,
+      "stopUsd": 700,
+      "tgtPts": 27.0,
+      "tgtTk": 270,
+      "tgtUsd": 2700,
+      "rr": 3.9,
+      "flag": "RR_SOSPECHOSO",
+      "maxContracts": 0
+     },
+     "play": {
+      "window": "17:00-02:00 CT",
+      "trigger": {
+       "es": "rechazo del FVG 1h 3580.2-3587.0 con cierre 5m de vuelta bajo 3580.2; confirmar precio en vivo primero",
+       "en": "a rejection of the 1h FVG 3580.2-3587.0 with a 5m close back below 3580.2; confirm live price first"
+      },
+      "structStop": {
+       "es": "sobre el FVG 4h 3587.0 + 7tk",
+       "en": "above the 4h FVG 3587.0 + 7tk"
+      },
+      "scale": {
+       "es": "1/2 en TP1 3572.4 (IBL de referencia) y BE SOLO despues del parcial; resto a TP2 3559.1",
+       "en": "1/2 at TP1 3572.4 (reference IBL) and move to BE ONLY after the partial; rest to TP2 3559.1"
+      },
+      "ifWrong": {
+       "es": "rapido: cierre 5m sobre 3587 -> fuera; lento: solo mechas -> aguanta a 3594.7",
+       "en": "fast: a 5m close above 3587 -> out; slow: wicks only -> hold to 3594.7"
+      }
+     }
+    }
+   ],
+   "noTradeZone": [
+    3559.1,
+    3580.2
+   ],
+   "expectedMove": {
+    "low": 31.67,
+    "base": 39.72,
+    "high": 51.62,
+    "lowTk": 317,
+    "baseTk": 397,
+    "highTk": 516,
+    "dayBudget": 83.2,
+    "dayUsed": 0,
+    "dayUsedPct": 0,
+    "dayRemaining": 83.2,
+    "flag": "EXPANSIÓN",
+    "mult": 2.17,
+    "underCal": null
+   },
+   "keyLevels": [
+    {
+     "name": {
+      "es": "ultimo precio conocido (hace ~41h)",
+      "en": "last known price (~41h ago)"
+     },
+     "price": 3574.6,
+     "distPts": 0,
+     "distTicks": 0
+    },
+    {
+     "name": {
+      "es": "EMA20 1h / VAL (de hace 3 dias)",
+      "en": "1h EMA20 / VAL (from 3 days ago)"
+     },
+     "price": 3575.0,
+     "distPts": 0.4,
+     "distTicks": 4
+    },
+    {
+     "name": {
+      "es": "cluster FVG 1h/4h",
+      "en": "1h/4h FVG cluster"
+     },
+     "price": 3583.6,
+     "distPts": 9.0,
+     "distTicks": 90
+    },
+    {
+     "name": {
+      "es": "PWL / minimo de la semana pasada",
+      "en": "PWL / last week's low"
+     },
+     "price": 3581.6,
+     "distPts": 7.0,
+     "distTicks": 70
+    },
+    {
+     "name": {
+      "es": "golden zone (tierra de nadie hoy)",
+      "en": "golden zone (no-man's-land today)"
+     },
+     "price": 3609.0,
+     "distPts": 34.4,
+     "distTicks": 344
+    },
+    {
+     "name": {
+      "es": "invalidacion del corto de 13-14 dias",
+      "en": "13-14 day short invalidation"
+     },
+     "price": 3708.0,
+     "distPts": 133.4,
+     "distTicks": 1334
+    }
+   ],
+   "news": []
+  },
+  "YM": {
+   "biasDay": "LONG",
+   "biasSession": "NEUTRAL",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "FLAT",
+    "pct": 0.11
+   },
+   "prevDay": {
+    "type": {
+     "es": "desconocido: cierre real de ayer (31-dic) tampoco observado",
+     "en": "unknown: yesterday's (Dec 31) real close wasn't observed either"
+    },
+    "closedAt": {
+     "es": "sin dato: ultimo precio conocido sigue siendo 50854 a las 23:15 CT del 29-dic, pegado al cluster VAH/PDH",
+     "en": "no data: last known price is still 50854 at 23:15 CT on Dec 29, sitting at the VAH/PDH cluster"
+    },
+    "prior": {
+     "es": "sin confirmar",
+     "en": "unconfirmed"
+    },
+    "note": {
+     "es": "ultimo cierre confirmado real: hace 3 dias (29-dic, dia 4, cerro casi plano -0.10% pese a la caida de NQ/ES, sin sesgo de sesion propio, R-YM-arrastre-sin-confirmar vigente).",
+     "en": "last real confirmed close: 3 days ago (Dec 29, day 4, closed nearly flat -0.10% despite the NQ/ES drop, with no session bias of its own, R-YM-arrastre-sin-confirmar still in force)."
+    }
+   },
+   "gap": {
+    "pts": null,
+    "ticks": null,
+    "filled": null,
+    "size": {
+     "es": "desconocido",
+     "en": "unknown"
+    },
+    "note": {
+     "es": "no calculable: sin pdc real ni apertura confirmada de hoy.",
+     "en": "not computable: no real pdc and no confirmed today open."
+    }
+   },
+   "weekendGap": null,
+   "smt": {
+    "state": "ninguna",
+    "note": {
+     "es": "raw.smt=none en el ultimo dato (~41h).",
+     "en": "raw.smt=none in the last data point (~41h)."
+    }
+   },
+   "frameConflict": {
+    "on": false,
+    "note": {
+     "es": "diario neutral, 1h/4h con lectura alcista sin fuerza real en el ultimo dato: sin conflicto declarado, solo indefinicion, igual que en las corridas anteriores.",
+     "en": "daily neutral, 1h/4h reading bullish without real strength in the last data point: no declared conflict, just indecision, same as the previous runs."
+    }
+   },
+   "whipsawRisk": {
+    "score": 0.55,
+    "note": {
+     "es": "regimen CHOP leve en el ultimo dato, sin frameConflict; YM sigue sin sesgo propio y el apagon que ya cruza una 4a sesion sin confirmar (+0.05 extra) no ayuda.",
+     "en": "a light CHOP regime in the last data point, no frameConflict; YM still has no bias of its own and the blackout now crossing a 4th unconfirmed session (+0.05 extra) doesn't help."
+    }
+   },
+   "thesisAlign": {
+    "state": "ALIGN",
+    "daysHeld": 6,
+    "note": {
+     "es": "tesis larga de 4-6 dias sigue en pie (nunca cerro bajo 50345), pero YM sigue sin edge de sesion propio. daysHeld sube por defecto, sin confirmar en ~41h.",
+     "en": "the 4-6 day long thesis still stands (never closed below 50345), but YM still has no edge of its own. daysHeld rises by default, unconfirmed in ~41h."
+    }
+   },
+   "counterCase": {
+    "es": "bajista si el complejo (NQ/ES) arrastra con fuerza: YM no tiene sesgo propio y su patron de arrastre-sin-confirmar ya lleva 4 ocurrencias; si NQ/ES abrieron cualquiera de las 3 sesiones a oscuras con un fade largo que fallo y revirtio a corto, YM seguiria ese lado sin resistencia propia. Lo mantengo: sin dato nuevo no hay forma de confirmar ni refutar el arrastre.",
+    "en": "bearish if the complex (NQ/ES) drags hard: YM has no bias of its own and its drag-without-confirmation pattern already has 4 occurrences; if NQ/ES opened any of the 3 dark sessions with a long fade that failed and reverted short, YM would follow that side with no resistance of its own. I keep it: with no new data there's no way to confirm or refute the drag."
+   },
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "sin edge propio (24h practicamente plano, +0.11%) y feed muerto ~41h (sin GO posible por regla dura). En el ultimo dato el precio quedo pegado al cluster VAH/PDH 50815-50854, una fade floja re-puntuada para Asia (confluencia 3, winRate YM|poc_reversion 0.41 en 10 casos efectivos, symType) que solo tiene sentido si el complejo lo empuja con fuerza.",
+     "en": "no edge of its own (24h practically flat, +0.11%) and feed dead ~41h (no GO possible by hard rule). In the last data point price ended up sitting at the VAH/PDH cluster 50815-50854, a weak fade re-scored for Asia (confluence 3, YM|poc_reversion winRate 0.41 on 10 effective cases, symType) that only makes sense if the complex pushes it there hard."
+    }
+   },
+   "context": {
+    "es": "YM sin confirmacion desde hace ~41h. Ultimo precio conocido 50854 (23:15 CT del 29-dic), pegado al cluster VAH/PDH sin sesgo propio, igual que las ultimas sesiones (R-YM-arrastre-sin-confirmar). La tesis larga de 4-6 dias sigue viva (nunca cerro bajo 50345) pero sin edge de sesion.",
+    "en": "YM has had no confirmation in ~41h. Last known price 50854 (23:15 CT on Dec 29), sitting at the VAH/PDH cluster with no bias of its own, same as the last few sessions (R-YM-arrastre-sin-confirmar). The 4-6 day long thesis still stands (never closed below 50345) but with no session edge."
+   },
+   "scenarioA": {
+    "text": {
+     "es": "si el complejo empuja con fuerza y el precio sigue cerca del cluster VAH/PDH, fade hacia VWAP/POC",
+     "en": "if the complex pushes hard and price is still near the VAH/PDH cluster, a fade toward VWAP/POC"
+    },
+    "trigger": {
+     "es": "cierre 5m bajo 50853 (VAH) tras tocar el cluster",
+     "en": "a 5m close below 50853 (VAH) after tagging the cluster"
+    },
+    "target": 50833,
+    "target2": 50815,
+    "entryZone": [
+     50815.0,
+     50854.0
+    ]
+   },
+   "scenarioB": {
+    "text": {
+     "es": "sin sesgo propio, YM sigue al complejo: si NQ/ES revierten a corto, YM sigue ese lado sin resistencia",
+     "en": "with no bias of its own, YM follows the complex: if NQ/ES reverse short, YM follows that side with no resistance"
+    },
+    "trigger": {
+     "es": "reversion confirmada del complejo NQ/ES",
+     "en": "a confirmed NQ/ES reversal"
+    },
+    "zone": [
+     50698,
+     50943
+    ]
+   },
+   "invalidation": {
+    "text": {
+     "es": "cierre 1h bajo 50345 sostenido (invalidacion real, sin confirmar en ~41h)",
+     "en": "a sustained 1h close below 50345 (the real invalidation, unconfirmed in ~41h)"
+    },
+    "level": 50345
+   },
+   "predictions": [
+    {
+     "id": "YM-1",
+     "kind": "range",
+     "resolveAt": "cierre Asia (~02:00 CT)",
+     "text": {
+      "es": "rango de Asia entre 119 y 232 pts (banda ajustada por feriado de Año Nuevo, calibracion Asia n=30)",
+      "en": "Asia range between 119 and 232 pts (band adjusted for the New Year holiday, Asia calibration n=30)"
+     }
+    },
+    {
+     "id": "YM-2",
+     "kind": "direction",
+     "resolveAt": "cierre Asia",
+     "prob": null,
+     "indeciso": true,
+     "text": {
+      "es": "direccion neta de Asia INDECISA: 24h practicamente plano, sesgo de sesion NEUTRAL y sin fuentes propias que desempaten, mas ~41h sin dato",
+      "en": "Asia net direction UNDECIDED: 24h practically flat, NEUTRAL session bias, no sources of its own to break the tie, plus ~41h with no data"
+     }
+    },
+    {
+     "id": "YM-3",
+     "kind": "level_first",
+     "resolveAt": "cierre Asia",
+     "prob": 0.5,
+     "text": {
+      "es": "se toca antes el VAH/PDH 50853-50943 que el VAL/minimo de hoy 50761-50698",
+      "en": "the VAH/PDH 50853-50943 gets tagged before the VAL/today's low 50761-50698"
+     }
+    },
+    {
+     "id": "YM-4",
+     "kind": "conditional",
+     "resolveAt": "primer dato fresco del bus",
+     "prob": 0.55,
+     "text": {
+      "es": "si NQ/ES abren con direccion clara cuando vuelva el bus, YM la sigue sin resistencia propia (R-YM-arrastre-sin-confirmar)",
+      "en": "if NQ/ES open with a clear direction when the bus returns, YM follows it with no resistance of its own (R-YM-arrastre-sin-confirmar)"
+     }
+    },
+    {
+     "id": "YM-5",
+     "kind": "scenario",
+     "resolveAt": "cierre Asia",
+     "prob": 0.4,
+     "text": {
+      "es": "se activa el escenario A (fade del cluster VAH/PDH) antes que una ruptura limpia",
+      "en": "scenario A (VAH/PDH cluster fade) triggers before a clean breakout"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "range": [
+      50815.0,
+      50854.0
+     ],
+     "dir": "SHORT",
+     "type": "poc_reversion",
+     "vs24h": "flat",
+     "confluence": 3,
+     "distPts": 39.0,
+     "distTicks": 39,
+     "winRate": 0.4071,
+     "winSource": "symType",
+     "winN": 10,
+     "n": 4,
+     "tcl": null,
+     "role": "tactical",
+     "fvg": [],
+     "risk": {
+      "stopPts": 21.0,
+      "stopTk": 21,
+      "stopUsd": 105,
+      "tgtPts": 27.0,
+      "tgtTk": 27,
+      "tgtUsd": 135,
+      "rr": 1.3,
+      "flag": "AJUSTADO",
+      "maxContracts": 2
+     },
+     "play": {
+      "window": "17:00-02:00 CT",
+      "trigger": {
+       "es": "cierre 5m bajo 50853 (VAH) tras tocar el cluster VAH/PDH; confirmar precio en vivo primero",
+       "en": "a 5m close below 50853 (VAH) after tagging the VAH/PDH cluster; confirm live price first"
+      },
+      "structStop": {
+       "es": "sobre el swing 5m 50875 + 2tk",
+       "en": "above the 50875 5m swing + 2tk"
+      },
+      "scale": {
+       "es": "1/2 en TP1 50833 (VWAP) y BE SOLO despues del parcial; resto a TP2 50815 (POC)",
+       "en": "1/2 at TP1 50833 (VWAP) and move to BE ONLY after the partial; rest to TP2 50815 (POC)"
+      },
+      "ifWrong": {
+       "es": "rapido: cierre 5m sobre 50877 -> fuera; lento: solo mechas -> aguanta a 50896",
+       "en": "fast: a 5m close above 50877 -> out; slow: wicks only -> hold to 50896"
+      }
+     }
+    }
+   ],
+   "noTradeZone": [
+    50761.0,
+    50815.0
+   ],
+   "expectedMove": {
+    "low": 118.72,
+    "base": 166.77,
+    "high": 231.78,
+    "lowTk": 119,
+    "baseTk": 167,
+    "highTk": 232,
+    "dayBudget": 642.4,
+    "dayUsed": 0,
+    "dayUsedPct": 0,
+    "dayRemaining": 642.4,
+    "flag": "EXPANSIÓN",
+    "mult": 1.18,
+    "underCal": null
+   },
+   "keyLevels": [
+    {
+     "name": {
+      "es": "ultimo precio conocido (hace ~41h)",
+      "en": "last known price (~41h ago)"
+     },
+     "price": 50854.0,
+     "distPts": 0,
+     "distTicks": 0
+    },
+    {
+     "name": {
+      "es": "VAH",
+      "en": "VAH"
+     },
+     "price": 50853.0,
+     "distPts": 1.0,
+     "distTicks": 1
+    },
+    {
+     "name": {
+      "es": "high de Asia conocido / ONH",
+      "en": "known Asia high / ONH"
+     },
+     "price": 50875.0,
+     "distPts": 21.0,
+     "distTicks": 21
+    },
+    {
+     "name": {
+      "es": "PDH (de hace 3 dias)",
+      "en": "PDH (from 3 days ago)"
+     },
+     "price": 50943.0,
+     "distPts": 89.0,
+     "distTicks": 89
+    },
+    {
+     "name": {
+      "es": "VWAP",
+      "en": "VWAP"
+     },
+     "price": 50833.0,
+     "distPts": 21.0,
+     "distTicks": 21
+    },
+    {
+     "name": {
+      "es": "invalidacion de tesis",
+      "en": "thesis invalidation"
+     },
+     "price": 50345.0,
+     "distPts": 509.0,
+     "distTicks": 509
+    }
+   ],
+   "news": []
+  },
+  "CL": {
+   "biasDay": "SHORT",
+   "biasSession": "LONG",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -3.46
+   },
+   "prevDay": {
+    "type": {
+     "es": "desconocido: cierre real de ayer (31-dic) tampoco observado, y los EIA de las 09:30 CT del 30-dic Y del 31-dic cayeron los dos dentro del apagon",
+     "en": "unknown: yesterday's (Dec 31) real close wasn't observed either, and BOTH the Dec 30 and Dec 31 09:30 CT EIA prints landed inside the blackout"
+    },
+    "closedAt": {
+     "es": "sin dato: ultimo precio conocido sigue siendo 78.29 a las 23:15 CT del 29-dic, el mas ordenado de los 5, sin squeeze",
+     "en": "no data: last known price is still 78.29 at 23:15 CT on Dec 29, the tidiest of the 5, no squeeze"
+    },
+    "prior": {
+     "es": "sin confirmar",
+     "en": "unconfirmed"
+    },
+    "note": {
+     "es": "ultimo cierre confirmado real: hace 3 dias (29-dic, dia 4, rompio con cierre todo el rango de la semana, 3 marcos totalmente alineados bajistas, sin EIA en curso esa noche).",
+     "en": "last real confirmed close: 3 days ago (Dec 29, day 4, broke with a close through the whole week's range, 3 frames fully aligned bearish, no EIA in progress that night)."
+    }
+   },
+   "gap": {
+    "pts": null,
+    "ticks": null,
+    "filled": null,
+    "size": {
+     "es": "desconocido",
+     "en": "unknown"
+    },
+    "note": {
+     "es": "no calculable: sin pdc real ni apertura confirmada de hoy.",
+     "en": "not computable: no real pdc and no confirmed today open."
+    }
+   },
+   "weekendGap": null,
+   "smt": {
+    "state": "ninguna",
+    "note": {
+     "es": "CL no participa en SMT (solo indices NQ/ES/YM).",
+     "en": "CL doesn't participate in SMT (only the NQ/ES/YM indices)."
+    }
+   },
+   "frameConflict": {
+    "on": false,
+    "note": {
+     "es": "en el ultimo dato los 3 marcos seguian totalmente alineados bajistas, sin el squeeze de GC/NQ/ES; los dos EIA (30-dic y 31-dic) cayeron dentro del apagon y su reaccion sigue siendo desconocida.",
+     "en": "in the last data point all 3 frames stayed fully aligned bearish, without GC/NQ/ES's squeeze; both EIAs (Dec 30 and Dec 31) landed inside the blackout and their reaction is still unknown."
+    }
+   },
+   "whipsawRisk": {
+    "score": 0.5,
+    "note": {
+     "es": "sin frameConflict; arranque calmado en el ultimo dato (stretchAtr 0.71, el mas bajo de los 5), pero DOS EIA seguidos quedaron sin observar y el apagon ya cruza una 4a sesion sin confirmar (+0.05 extra): un dato de inventario doble sin ver puede mover el rango de golpe cuando vuelva el bus.",
+     "en": "no frameConflict; a calm start in the last data point (stretchAtr 0.71, the lowest of the 5), but TWO EIAs in a row went unobserved and the blackout now crosses a 4th unconfirmed session (+0.05 extra): two unseen inventory prints can move the range abruptly once the bus returns."
+    }
+   },
+   "thesisAlign": {
+    "state": "ALIGN",
+    "daysHeld": 6,
+    "note": {
+     "es": "corto de 4-6 dias sigue reforzado en el ultimo dato (3 marcos alineados), pero R-CL-reversal-completo-sin-catalizador seguia activa: el minimo nuevo se hizo SIN el EIA en curso. Ya van DOS EIA publicados (30-dic y 31-dic) sin reaccion observada -- justo el catalizador que faltaba, dos veces seguidas sin verse. daysHeld sube por defecto.",
+     "en": "the 4-6 day short stays reinforced in the last data point (3 frames aligned), but R-CL-reversal-completo-sin-catalizador was still active: the fresh low was made WITHOUT the EIA in progress. TWO EIAs have now printed (Dec 30 and Dec 31) with no observed reaction -- exactly the missing catalyst, twice in a row unseen. daysHeld rises by default."
+    }
+   },
+   "counterCase": {
+    "es": "alcista si el COT crowded-short extremo (percentil 1, el mas extremo de los 5 simbolos) finalmente dispara el rebote de posicionamiento, mas aun con DOS EIA ya publicados sin que sepamos la reaccion de ninguno -- un doble dato bajista en inventarios pudo haber sido vendido y recomprado, o viceversa, dos veces. Asia ademas por defecto fade el -3.46% de 24h (largo), contra el corto de fondo. Lo mantengo pero degrado: el patron de reversal-completo-sin-catalizador ya fallo 2-3 veces tratando de refutarse (provisional) y los 3 marcos seguian alineados bajistas en el ultimo dato; sin ver la reaccion real a NINGUNO de los dos EIA no hay como confirmar nada.",
+    "en": "bullish if the extreme crowded-short COT (percentile 1, the most extreme of the 5 symbols) finally triggers the positioning bounce, especially with TWO EIAs already out and no known reaction to either -- a double bearish inventory print could have been sold and bought back, or the reverse, twice. Asia also defaults to fading the 24h -3.46% move (long), against the underlying short. I keep it but downgrade: the reversal-without-catalyst pattern already failed 2-3 times trying to refute itself (provisional) and the 3 frames stayed aligned bearish in the last data point; without seeing the real reaction to EITHER EIA there's no way to confirm anything."
+   },
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "feed muerto ~41h (sin GO posible por regla dura) y DOS EIA seguidos (30-dic y 31-dic, ambos 09:30 CT) se publicaron SIN que se pueda ver ninguna reaccion: tratar cualquier nivel como no confirmado hasta ver como quedo el mercado despues de esos datos. Asia por defecto fade su -3.46% de 24h (largo), contra el corto de 4-6 dias que sigue alineado en el ultimo dato; referencia del lado corto: resistencia vieja 78.60-78.73, re-puntuada para Asia (confluencia 3).",
+     "en": "feed dead ~41h (no GO possible by hard rule) and TWO EIAs in a row (Dec 30 and Dec 31, both 09:30 CT) printed WITHOUT being able to see any reaction: treat any level as unconfirmed until seeing where the market landed after those prints. Asia defaults to fading its 24h -3.46% move (long), against the 4-6 day short that stays aligned in the last data point; short-side reference: old resistance 78.60-78.73, re-scored for Asia (confluence 3)."
+    }
+   },
+   "context": {
+    "es": "CL sin confirmacion desde hace ~41h, con un agravante doble: los EIA de crudo del 30-dic Y del 31-dic (ambos 09:30 CT) ya se publicaron dentro del apagon, sin ningun dato de como reacciono el mercado ninguna de las dos veces. Ultimo precio conocido 78.29 (23:15 CT del 29-dic), el mas ordenado de los 5, minimo nuevo (77.87) sin squeeze. El corto de 4-6 dias sigue tecnicamente alineado (3 marcos bajistas), pero Asia por defecto fade el -3.46% de 24h (largo), justo el lado contrario.",
+    "en": "CL has had no confirmation in ~41h, with a double aggravating factor: both the Dec 30 AND Dec 31 crude EIAs (09:30 CT) already printed inside the blackout, with zero data on how the market reacted either time. Last known price 78.29 (23:15 CT on Dec 29), the tidiest of the 5, a fresh low (77.87) with no squeeze. The 4-6 day short stays technically aligned (3 bearish frames), but Asia defaults to fading the 24h -3.46% move (long), exactly the opposite side."
+   },
+   "scenarioA": {
+    "text": {
+     "es": "si el precio sigue cerca del ultimo dato y el corto se mantiene, rechazo de la resistencia vieja de vuelta hacia el minimo de hoy",
+     "en": "if price is still near the last data point and the short holds, a rejection of the old resistance back toward today's low"
+    },
+    "trigger": {
+     "es": "rechazo de 78.60-78.73 con cierre 5m bajo 78.60",
+     "en": "a rejection of 78.60-78.73 with a 5m close below 78.60"
+    },
+    "target": 78.29,
+    "target2": 78.03,
+    "entryZone": [
+     78.6,
+     78.73
+    ]
+   },
+   "scenarioB": {
+    "text": {
+     "es": "si CUALQUIERA de los dos EIA (o ambos) disparo un rebote real (crowded-short + sorpresa), reclamo del iFVG y rumbo al gap sin rellenar",
+     "en": "if EITHER EIA (or both) triggered a real bounce (crowded-short + surprise), a reclaim of the iFVG heading to the unfilled gap"
+    },
+    "trigger": {
+     "es": "reclamo del iFVG 5m 78.04-78.07 con cierre 5m de vuelta sobre 78.07",
+     "en": "a reclaim of the 5m iFVG 78.04-78.07 with a 5m close back above 78.07"
+    },
+    "zone": [
+     77.87,
+     78.07
+    ]
+   },
+   "invalidation": {
+    "text": {
+     "es": "cierre 1h sobre 81.83 (invalidacion real del corto, sin confirmar en ~41h)",
+     "en": "a 1h close above 81.83 (the short's real invalidation, unconfirmed in ~41h)"
+    },
+    "level": 81.83
+   },
+   "predictions": [
+    {
+     "id": "CL-1",
+     "kind": "range",
+     "resolveAt": "cierre Asia (~02:00 CT)",
+     "text": {
+      "es": "rango de Asia entre 0.67 y 1.13 USD (banda ajustada por feriado de Año Nuevo, calibracion Asia n=30)",
+      "en": "Asia range between 0.67 and 1.13 USD (band adjusted for the New Year holiday, Asia calibration n=30)"
+     }
+    },
+    {
+     "id": "CL-2",
+     "kind": "direction",
+     "resolveAt": "cierre Asia",
+     "prob": 0.5,
+     "text": {
+      "es": "direccion neta de Asia sin lectura de conviccion real: default de fade (largo) contra el corto de fondo, dos EIA sin reaccion observada",
+      "en": "Asia net direction with no real conviction read: default fade (long) against the underlying short, two EIAs with no observed reaction"
+     }
+    },
+    {
+     "id": "CL-3",
+     "kind": "level_first",
+     "resolveAt": "cierre Asia",
+     "prob": 0.5,
+     "text": {
+      "es": "se toca antes la resistencia vieja 78.60-78.73 que el iFVG de reclamo 78.04-78.07",
+      "en": "the old resistance 78.60-78.73 gets tagged before the 78.04-78.07 reclaim iFVG"
+     }
+    },
+    {
+     "id": "CL-4",
+     "kind": "conditional",
+     "resolveAt": "primer dato fresco del bus",
+     "prob": 0.55,
+     "text": {
+      "es": "si el primer dato fresco muestra los dos EIA rechazados (precio recupero sobre 78.93/pdc), R-CL-reversal-completo-sin-catalizador se refuerza; si confirma el corto con cierre bajo 78.19, el patron se debilita",
+      "en": "if the first fresh data point shows both EIAs rejected (price recovered above 78.93/pdc), R-CL-reversal-completo-sin-catalizador strengthens; if it confirms the short with a close below 78.19, the pattern weakens"
+     }
+    },
+    {
+     "id": "CL-5",
+     "kind": "scenario",
+     "resolveAt": "cierre Asia",
+     "prob": 0.45,
+     "text": {
+      "es": "se activa el escenario A (rechazo de la resistencia vieja) antes que el B (reclamo post-EIA)",
+      "en": "scenario A (old resistance rejection) triggers before B (post-EIA reclaim)"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "range": [
+      78.6,
+      78.73
+     ],
+     "dir": "SHORT",
+     "type": "retest_break",
+     "vs24h": "with",
+     "confluence": 3,
+     "distPts": 0.31,
+     "distTicks": 31,
+     "winRate": 0.4157,
+     "winSource": "symType",
+     "winN": 21.5,
+     "n": 1,
+     "tcl": null,
+     "role": "watch",
+     "fvg": [
+      {
+       "tf": "15m",
+       "dir": "bear",
+       "range": [
+        78.67,
+        78.69
+       ],
+       "weight": 2,
+       "role": {
+        "es": "confluencia",
+        "en": "confluence"
+       }
+      }
+     ],
+     "risk": {
+      "stopPts": 0.2,
+      "stopTk": 20,
+      "stopUsd": 200,
+      "tgtPts": 0.7,
+      "tgtTk": 70,
+      "tgtUsd": 700,
+      "rr": 3.5,
+      "flag": "RR_SOSPECHOSO",
+      "maxContracts": 1
+     },
+     "play": {
+      "window": "17:00-02:00 CT",
+      "trigger": {
+       "es": "rechazo de la resistencia vieja 78.60-78.73 con cierre 5m bajo 78.60; confirmar precio en vivo primero",
+       "en": "a rejection of the old 78.60-78.73 resistance with a 5m close below 78.60; confirm live price first"
+      },
+      "structStop": {
+       "es": "sobre el swing 5m 78.71 + 2tk",
+       "en": "above the 78.71 5m swing + 2tk"
+      },
+      "scale": {
+       "es": "1/2 en TP1 78.29 (ultimo cierre conocido) y BE SOLO despues del parcial; resto a TP2 78.03",
+       "en": "1/2 at TP1 78.29 (last known close) and move to BE ONLY after the partial; rest to TP2 78.03"
+      },
+      "ifWrong": {
+       "es": "rapido: cierre 5m sobre 78.80 -> fuera; lento: solo mechas -> aguanta a 78.93 (pdc)",
+       "en": "fast: a 5m close above 78.80 -> out; slow: wicks only -> hold to 78.93 (pdc)"
+      }
+     }
+    },
+    {
+     "range": [
+      77.87,
+      78.07
+     ],
+     "dir": "LONG",
+     "type": "liq_reclaim",
+     "vs24h": "against",
+     "confluence": 2,
+     "distPts": 0.22,
+     "distTicks": 22,
+     "winRate": 0.36,
+     "winSource": "symType",
+     "winN": 8,
+     "n": 4,
+     "tcl": null,
+     "role": "watch",
+     "fvg": [
+      {
+       "tf": "5m",
+       "dir": "ibull",
+       "range": [
+        78.04,
+        78.07
+       ],
+       "weight": 1,
+       "role": {
+        "es": "gatillo",
+        "en": "trigger"
+       }
+      }
+     ],
+     "risk": {
+      "stopPts": 0.15,
+      "stopTk": 15,
+      "stopUsd": 150,
+      "tgtPts": 0.65,
+      "tgtTk": 65,
+      "tgtUsd": 650,
+      "rr": 4.3,
+      "flag": "RR_SOSPECHOSO",
+      "maxContracts": 1
+     },
+     "play": {
+      "window": "17:00-02:00 CT (solo si el precio vivo aun esta ahi cuando vuelva el bus)",
+      "trigger": {
+       "es": "reclamo del iFVG 5m 78.04-78.07 con cierre 5m de vuelta sobre 78.07",
+       "en": "a reclaim of the 5m iFVG 78.04-78.07 with a 5m close back above 78.07"
+      },
+      "structStop": {
+       "es": "bajo el minimo conocido 77.87 + 2tk",
+       "en": "below the known low 77.87 + 2tk"
+      },
+      "scale": {
+       "es": "1/2 en TP1 78.37 (VWAP) y BE SOLO despues del parcial; resto a TP2 78.72",
+       "en": "1/2 at TP1 78.37 (VWAP) and move to BE ONLY after the partial; rest to TP2 78.72"
+      },
+      "ifWrong": {
+       "es": "rapido: cierre 5m bajo 77.85 -> fuera; lento: solo mechas -> aguanta a 77.87",
+       "en": "fast: a 5m close below 77.85 -> out; slow: wicks only -> hold to 77.87"
+      }
+     }
+    }
+   ],
+   "noTradeZone": [
+    78.07,
+    78.6
+   ],
+   "expectedMove": {
+    "low": 0.67,
+    "base": 0.9,
+    "high": 1.13,
+    "lowTk": 67,
+    "baseTk": 90,
+    "highTk": 113,
+    "dayBudget": 2.66,
+    "dayUsed": 0,
+    "dayUsedPct": 0,
+    "dayRemaining": 2.66,
+    "flag": "EXPANSIÓN",
+    "mult": 1.69,
+    "underCal": null
+   },
+   "keyLevels": [
+    {
+     "name": {
+      "es": "ultimo precio conocido (hace ~41h)",
+      "en": "last known price (~41h ago)"
+     },
+     "price": 78.29,
+     "distPts": 0,
+     "distTicks": 0
+    },
+    {
+     "name": {
+      "es": "VWAP",
+      "en": "VWAP"
+     },
+     "price": 78.37,
+     "distPts": 0.08,
+     "distTicks": 8
+    },
+    {
+     "name": {
+      "es": "minimo conocido / ONL",
+      "en": "known low / ONL"
+     },
+     "price": 77.87,
+     "distPts": 0.42,
+     "distTicks": 42
+    },
+    {
+     "name": {
+      "es": "resistencia vieja / minimo de hace 3 dias",
+      "en": "old resistance / low from 3 days ago"
+     },
+     "price": 78.66,
+     "distPts": 0.37,
+     "distTicks": 37
+    },
+    {
+     "name": {
+      "es": "gap sin rellenar / PDC (de hace 3 dias)",
+      "en": "unfilled gap / PDC (from 3 days ago)"
+     },
+     "price": 78.93,
+     "distPts": 0.64,
+     "distTicks": 64
+    },
+    {
+     "name": {
+      "es": "invalidacion del corto de 4-6 dias",
+      "en": "4-6 day short invalidation"
+     },
+     "price": 81.83,
+     "distPts": 3.54,
+     "distTicks": 354
+    }
+   ],
+   "news": [
+    {
+     "title": {
+      "es": "Natural Gas Storage (semana pasada, sin reaccion observada por el apagon)",
+      "en": "Natural Gas Storage (last week, no observed reaction because of the blackout)"
+     },
+     "ct": "sin ventana nueva confirmada para esta sesion (calendario congelado ~41h)",
+     "handsOff": []
+    }
+   ]
+  }
+ },
+ "dayThesis": {
+  "NQ": {
+   "es": "tesis larga de 9-11 dias sin confirmar desde hace ~41h; frameConflict 1h/4h abierto por 2 sesiones. Asia por defecto fade su -0.7% de 24h (largo), misma direccion que la tesis de fondo. Referencia: pullback VWAP/EMA 28049.5-28070.5 (confluencia 6). Sin GO posible por regla dura de feed muerto; esta es ya la 4a sesion seguida (Asia, Londres, NY y esta 2a Asia) sin un solo dato en vivo.",
+   "en": "9-11 day long thesis unconfirmed for ~41h; the 1h/4h frameConflict has been open for 2 sessions. Asia defaults to fading its 24h -0.7% move (long), the same direction as the underlying thesis. Reference: VWAP/EMA pullback 28049.5-28070.5 (confluence 6). No GO possible by the dead-feed hard rule; this is now the 4th session in a row (Asia, London, NY and this 2nd Asia) with not a single live data point."
+  },
+  "ES": {
+   "es": "tesis larga de 7-9 dias con la primera grieta (cierre bajo VAL de hace 3 dias) sin confirmar repeticion por el apagon. Asia por defecto fade su -0.34% (largo), misma direccion que la tesis. Referencia: pullback VWAP/EMA 7457.0-7460.0 (confluencia 5). Sin GO posible; 4a sesion seguida sin dato.",
+   "en": "7-9 day long thesis with its first crack (3-day-old close below VAL) unconfirmed for a repeat because of the blackout. Asia defaults to fading its -0.34% move (long), the same direction as the thesis. Reference: VWAP/EMA pullback 7457.0-7460.0 (confluence 5). No GO possible; 4th session in a row with no data."
+  },
+  "GC": {
+   "es": "corto de 13-14 dias, el mas limpio de los 5, tras un squeeze violento sin rotura estructural; sin dato fresco en 3 sesiones para confirmar si siguio asi. Asia por defecto fade su -1.62% (largo), justo contra el corto de fondo: tension directa sin forma de resolverla hoy. Referencia del lado corto: resistencia cluster FVG 1h/4h 3580.2-3587.0 (confluencia 3, capada en B). Sin GO posible; 4a sesion seguida sin dato.",
+   "en": "13-14 day short, the cleanest of the 5, after a violent squeeze with no structural break; no fresh data across 3 sessions to confirm whether it held. Asia defaults to fading its -1.62% move (long), exactly against the underlying short: direct tension with no way to resolve it today. Short-side reference: 1h/4h FVG cluster resistance 3580.2-3587.0 (confluence 3, capped at B). No GO possible; 4th session in a row with no data."
+  },
+  "YM": {
+   "es": "sin sesgo propio desde hace 6 dias, sigue al complejo; el apagon de 3 sesiones no deja ver si eso cambio. Referencia: fade cluster VAH/PDH 50815-50854 (confluencia 3). Sin GO posible; 4a sesion seguida sin dato.",
+   "en": "no bias of its own for 6 days, follows the complex; the 3-session blackout leaves no way to see if that changed. Reference: VAH/PDH cluster fade 50815-50854 (confluence 3). No GO possible; 4th session in a row with no data."
+  },
+  "CL": {
+   "es": "corto de 4-6 dias reforzado, pero DOS EIA seguidos (30-dic y 31-dic) se publicaron dentro del apagon sin reaccion observada: tratar como fragil hasta confirmar. Asia por defecto fade su -3.46% (largo), tambien contra el corto de fondo. Referencia del lado corto: resistencia vieja 78.60-78.73 (confluencia 3). Sin GO posible; 4a sesion seguida sin dato.",
+   "en": "4-6 day short reinforced, but TWO EIAs in a row (Dec 30 and Dec 31) printed inside the blackout with no observed reaction: treat as fragile until confirmed. Asia defaults to fading its -3.46% move (long), also against the underlying short. Short-side reference: old resistance 78.60-78.73 (confidence 3). No GO possible; 4th session in a row with no data."
+  }
+ },
+ "alertLevels": [
+  {
+   "sym": "NQ",
+   "price": 28070.5,
+   "band": [
+    28049.5,
+    28070.5
+   ],
+   "dir": "LONG",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "pullback VWAP/EMA (referencia, sin confirmar)",
+    "en": "VWAP/EMA pullback (reference, unconfirmed)"
+   }
+  },
+  {
+   "sym": "NQ",
+   "price": 27519.0,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "label": {
+    "es": "invalida la tesis larga de NQ",
+    "en": "invalidates NQ's long thesis"
+   }
+  },
+  {
+   "sym": "ES",
+   "price": 7460.0,
+   "band": [
+    7457.0,
+    7460.0
+   ],
+   "dir": "LONG",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "pullback VWAP/EMA (referencia, sin confirmar)",
+    "en": "VWAP/EMA pullback (reference, unconfirmed)"
+   }
+  },
+  {
+   "sym": "ES",
+   "price": 7276.75,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "label": {
+    "es": "invalida la tesis larga de ES",
+    "en": "invalidates ES's long thesis"
+   }
+  },
+  {
+   "sym": "GC",
+   "price": 3580.2,
+   "band": [
+    3580.2,
+    3587.0
+   ],
+   "dir": "SHORT",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "resistencia FVG 1h/4h (referencia)",
+    "en": "1h/4h FVG resistance (reference)"
+   }
+  },
+  {
+   "sym": "GC",
+   "price": 3708.0,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "label": {
+    "es": "invalida el corto de 13-14 dias de GC",
+    "en": "invalidates GC's 13-14 day short"
+   }
+  },
+  {
+   "sym": "YM",
+   "price": 50854.0,
+   "band": [
+    50815.0,
+    50854.0
+   ],
+   "dir": "SHORT",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "fade cluster VAH/PDH (referencia)",
+    "en": "VAH/PDH cluster fade (reference)"
+   }
+  },
+  {
+   "sym": "YM",
+   "price": 50345.0,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "label": {
+    "es": "invalida la tesis larga de YM",
+    "en": "invalidates YM's long thesis"
+   }
+  },
+  {
+   "sym": "CL",
+   "price": 78.6,
+   "band": [
+    78.6,
+    78.73
+   ],
+   "dir": "SHORT",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "resistencia vieja (referencia)",
+    "en": "old resistance (reference)"
+   }
+  },
+  {
+   "sym": "CL",
+   "price": 81.83,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "label": {
+    "es": "invalida el corto de 4-6 dias de CL",
+    "en": "invalidates CL's 4-6 day short"
+   }
+  }
+ ],
+ "reviewYesterday": "2026-12-31"
+}
