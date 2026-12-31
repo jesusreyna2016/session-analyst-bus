@@ -1,118 +1,121 @@
 {
- "schema": "crypto-plan-1",
- "runType": "crypto-close",
- "builtAt": "2026-12-31T01:20:00Z",
- "date": "2026-12-31",
- "slot": "close",
- "validUntil": "2026-12-31T14:45:00Z",
- "dataHealth": {
-  "snapshotAgeMin": 1205,
-  "stale": [],
-  "missing": [
-   "feed@ETHUSDT ~1205min",
-   "feed@BTCUSDT ~1205min",
-   "orb@ETHUSDT ~1205min",
-   "orb@BTCUSDT ~1205min",
-   "regime@ETHUSDT ~1210min",
-   "regime@BTCUSDT ~1215min",
-   "trendcl@ETHUSDT ~1220min",
-   "trendcl@BTCUSDT ~1217min",
-   "etfFlows"
-  ],
-  "notes": [
-   {
-    "es": "live/market.json sigue exactamente en el mismo snapshot que reporto el crypto-ny de ayer (congelado desde las 05:15 UTC del 30, visto por primera vez hace unas 9.6 horas en esa corrida): a esta hora son ~1205 minutos (20 horas y 5 minutos) sin un solo dato nuevo del cron de Netlify, el apagon mas largo del bus desde el del 19-20 de diciembre. Por regla dura (crypto.md seccion 1 y seccion 2 de instructions.md): feed, orb, regimen y checklist de tendencia de ETH y BTC ya no son solo 'muertos' (>90 min), llevan mas de 13 veces ese umbral, asi que las dos monedas salen por completo del plan (instruments vacio, sin PDH/PDL ni perfil nuevos del dia que acaba de cerrar). No se inventa ningun nivel.",
-    "en": "live/market.json is still on the exact same snapshot the crypto-ny run reported yesterday (frozen since 05:15 UTC on the 30th, first seen about 9.6 hours into that run): at this hour that is ~1205 minutes (20 hours 5 minutes) with no new data at all from the Netlify cron, the longest bus outage since the one on December 19-20. By hard rule (crypto.md section 1 and instructions.md section 2): ETH and BTC's feed, orb, regime and trend checklist are no longer just 'dead' (>90 min), they are over 13 times that threshold, so both coins drop out of the plan completely (empty instruments, no new PDH/PDL or profile from the day that just closed). No level is made up."
-   },
-   {
-    "es": "A diferencia del apagon del 18 de diciembre (donde las velas de 5 minutos de respaldo seguian llegando tras caerse el snapshot principal), esta vez la misma fuente que alimenta bars/ (la calificacion del dia y move24h.py) tambien se congelo a las 05:07-05:15 UTC del 30: no hay ningun dato de precio mas fresco que esa hora en todo el repo. El calculo de movimiento de 24 horas (move24h.py) solo puede repetir la misma ventana ya usada ayer (hasta las 05:07 UTC): ETH -1.38% y BTC -1.62%, SHORT las dos, sin informacion nueva.",
-    "en": "Unlike the December 18 outage (where the 5-minute backup candles kept arriving after the main snapshot died), this time the same source that feeds bars/ (used for the day's grading and move24h.py) also froze at 05:07-05:15 UTC on the 30th: there is no price data anywhere in the repo fresher than that hour. The 24h move calculation (move24h.py) can only repeat the same window already used yesterday (through 05:07 UTC): ETH -1.38% and BTC -1.62%, both SHORT, no new information."
-   },
-   {
-    "es": "El contexto fuera del grafico (fondeo, interes abierto, DVOL, miedo extremo, prima de Coinbase, liquidaciones, vencimientos de opciones) de abajo viene integro del mismo snapshot congelado de las 05:15 UTC de ayer: ya se reporto igual en la ny de ayer, sin forma de confirmar si cambio algo en las ultimas ~11 horas. La minuta de la Fed de ayer (19:00 UTC) y el hackeo de Coinbase confirmado (03:58 UTC de ayer) ya quedaron atras sin poder confirmarse que paso con ellos. El calendario tampoco se pudo refrescar: el unico evento USD del snapshot dentro de la vigencia de este plan es el inventario de gas natural (impacto medio, materia prima, no activa la regla de riskWindow de CPI/NFP/FOMC/PCE).",
-    "en": "The off-chart context below (funding, open interest, DVOL, extreme fear, Coinbase premium, liquidations, options expiries) all comes from the same frozen 05:15 UTC snapshot from yesterday: already reported the same way in yesterday's ny run, with no way to confirm whether anything changed in the last ~11 hours. Yesterday's Fed minutes (19:00 UTC) and the confirmed Coinbase hack (03:58 UTC yesterday) are now behind us with no way to confirm what happened with them. The calendar could not be refreshed either: the only USD event in the snapshot inside this plan's window is natural gas storage (medium impact, a commodity event, does not trigger the CPI/NFP/FOMC/PCE riskWindow rule)."
-   }
-  ]
- },
- "summary": {
-  "es": "Apagon total del bus desde las 05:15 UTC de ayer (~20 horas, 1205 minutos): feed, orb, regimen y checklist de tendencia de ETH y BTC muertos muy por encima del umbral, y esta vez ni las velas de 5 minutos de respaldo tienen dato mas fresco. Por regla dura las dos monedas salen del plan: sin zonas, sin PDH/PDL ni perfil nuevos, sin sesgo y sin GO posible en este cierre. Calificando el dia que cerro (2026-12-30): el sesgo automatico de 24 horas fallo en las dos monedas (el dia giro al alza tras el plan), y las ocho predicciones de texto (close y ny) quedan sin poder resolverse por falta de velas en la ventana completa, no por fallo confirmado. Sin dato nuevo de ningun tipo: no perseguir niveles viejos ni memoria del precio de ayer, esperar a que vuelva el feed en vivo.",
-  "en": "Total bus outage since 05:15 UTC yesterday (~20 hours, 1205 minutes): ETH and BTC's feed, orb, regime and trend checklist are dead well past the threshold, and this time not even the 5-minute backup candles have anything fresher. By hard rule both coins drop out of the plan: no zones, no new PDH/PDL or profile, no bias and no GO possible at this close. Grading the day that just closed (2026-12-30): the automatic 24h bias failed on both coins (the day turned higher after the plan was built), and all eight text predictions (close and ny) cannot be resolved for lack of candles across the full window, not a confirmed miss. With no fresh data of any kind: do not chase yesterday's levels or price memory, wait for the live feed to return."
- },
- "focus": {
-  "sym": "ETHUSDT",
-  "setup": {
-   "es": "Sin plan operable en este cierre: feed, orb y velas de respaldo llevan 20 horas muertos y no hay niveles nuevos ni fiables del dia que acaba de cerrar. Ultimo precio conocido (05:07-05:15 UTC de ayer): ETH ~1,550-1,560. No hay zona que citar sin datos frescos: esperar la proxima corrida con el mercado recuperado antes de operar nada.",
-   "en": "No tradeable plan at this close: the feed, orb and backup candles have been dead for 20 hours and there are no reliable new levels from the day that just closed. Last known price (05:07-05:15 UTC yesterday): ETH ~1,550-1,560. No zone to cite without fresh data: wait for the next run with the market feed back before trading anything."
-  }
- },
- "riskWindow": null,
- "cryptoContext": {
-  "risk": "MEDIO",
-  "deriv": {
-   "es": "A las 05:15 UTC de ayer (~20 horas, ultimo dato): fondeo neutral en las dos monedas (ETH 0.0027% cada 8 horas, BTC 0.0058%), sin carga de ningun lado. Interes abierto cayendo en las dos (ETH -2.25%, BTC -1.23% en 24 horas), el rebote de entonces fue por cierre de cortos, no compra nueva. Liquidaciones de esas ~14 horas mas repartidas (ETH 61% largas, BTC 51% largas). Sin dato fresco desde entonces.",
-   "en": "As of 05:15 UTC yesterday (~20 hours, last data point): funding neutral on both coins (ETH 0.0027% per 8h, BTC 0.0058%), no side crowded. Open interest falling on both (ETH -2.25%, BTC -1.23% over 24h), the bounce back then came from short covering, not fresh buying. Liquidations over those ~14 hours more balanced (ETH 61% long, BTC 51% long). No fresh data since then."
+  "schema": "crypto-plan-1",
+  "runType": "crypto-ny",
+  "builtAt": "2026-12-31T14:48:00Z",
+  "date": "2026-12-31",
+  "slot": "ny",
+  "validUntil": "2027-01-01T00:00:00Z",
+  "dataHealth": {
+    "snapshotAgeMin": 2013,
+    "stale": [],
+    "missing": [
+      "feed@ETHUSDT ~2013min",
+      "feed@BTCUSDT ~2013min",
+      "orb@ETHUSDT ~2013min",
+      "orb@BTCUSDT ~2013min",
+      "regime@ETHUSDT ~2018min",
+      "regime@BTCUSDT ~2023min",
+      "trendcl@ETHUSDT ~2028min",
+      "trendcl@BTCUSDT ~2025min",
+      "etfFlows"
+    ],
+    "notes": [
+      {
+        "es": "Sigue el mismo apagon total del bus que en el cierre de hoy: live/market.json no tiene ni un solo dato nuevo desde las 05:15 UTC del 30 de diciembre. A esta hora (14:48 UTC del 31) son ~2013 minutos (33.5 horas) sin refresco, 13.5 horas mas que en el cierre de esta manana. health.json y heartbeat.json del lado de futuros confirman status=down en la misma corrida (pre-london, pre-ny, pre-asia, pre-london y pre-ny de hoy, cinco corridas seguidas sobre el mismo snapshot congelado desde las 23:15 CT del 29). Por regla dura sigue igual: ETH y BTC fuera del plan, instruments vacio, nada que actualizar por simbolo porque no hay simbolo con datos.",
+        "en": "Same total bus outage as this morning's close: live/market.json has not a single new data point since 05:15 UTC on December 30. At this hour (14:48 UTC on the 31st) that is ~2013 minutes (33.5 hours) with no refresh, 13.5 hours longer than at this morning's close. The futures-side health.json and heartbeat.json confirm status=down on the same run (pre-london, pre-ny, pre-asia, pre-london and today's pre-ny, five runs in a row over the same snapshot frozen since 23:15 CT on the 29th). By hard rule nothing changes: ETH and BTC stay out of the plan, instruments empty, nothing to update per symbol because there is no symbol with data."
+      },
+      {
+        "es": "No se puede leer la apertura de NY (08:30 CT) de NQ/ES ni si ETH acompaño o diverge: el feed de futuros esta igual de muerto que el de cripto, viene del mismo snapshot parado. move24h.py repite exactamente los mismos numeros que en el cierre (ETH -1.38%, BTC -1.62%, las dos SHORT) porque bars/ tampoco tiene una sola vela nueva del 31 de diciembre.",
+        "en": "There is no way to read the NY cash open (08:30 CT) for NQ/ES or whether ETH followed or diverged: the futures feed is just as dead as crypto's, same frozen snapshot. move24h.py repeats the exact same numbers as the close (ETH -1.38%, BTC -1.62%, both SHORT) because bars/ has not a single new candle from December 31 either."
+      },
+      {
+        "es": "Contexto fuera del grafico (fondeo, OI, DVOL, miedo extremo, prima de Coinbase, liquidaciones, titulares) sin cambio posible de confirmar: mismo snapshot que el cierre de esta manana, sin dato mas fresco. live/shock.json no trae ningun shock dentro de los ultimos 60 minutos (el unico activo es el titular de Trump/Cuba de las 04:30 UTC del 30, ya viejo). Sin riskWindow nuevo.",
+        "en": "Off-chart context (funding, OI, DVOL, extreme fear, Coinbase premium, liquidations, headlines) has no way to be confirmed as changed: same snapshot as this morning's close, nothing fresher. live/shock.json carries no shock within the last 60 minutes (the only active one is the Trump/Cuba headline from 04:30 UTC on the 30th, already old). No new riskWindow."
+      }
+    ]
   },
-  "dvol": 66.89,
-  "fearGreed": 10,
-  "cmeGap": null,
-  "ethBtc24hPct": 0.26,
-  "flowCtx": {
-   "ETHUSDT": {
-    "liq": "mixed",
-    "cbp": "sell"
-   },
-   "BTCUSDT": {
-    "liq": "mixed",
-    "cbp": "sell"
-   },
-   "etf": null,
-   "expiry": "none"
+  "summary": {
+    "es": "Update ligero de NY sobre el mismo apagon del cierre de hoy: ya son ~33.5 horas (2013 minutos) sin un solo dato nuevo en todo el bus, 13.5 horas mas que esta manana, y futuros esta igual de muerto (no se pudo leer la apertura de NY ni si ETH acompaño). Sigue sin plan operable: instruments vacio en las dos monedas, sin zonas, sin sesgo nuevo y sin GO posible. Nada material cambio desde el cierre: no hay nada que re-evaluar sin datos nuevos.",
+    "en": "Light NY update over the same outage as today's close: it is now ~33.5 hours (2013 minutes) with not one new data point across the whole bus, 13.5 hours longer than this morning, and futures are just as dead (could not read the NY open or whether ETH followed). Still no tradeable plan: instruments empty on both coins, no zones, no new bias and no GO possible. Nothing material changed since the close: there is nothing to re-evaluate without fresh data."
   },
-  "drivers": [
-   {
-    "theme": "hack",
-    "headline": "Coinbase confirms $87.5M loss from Christmas Day exploit",
-    "source": "multiple",
-    "ageH": 27.7,
-    "note": {
-     "es": "Mismo hecho ya reportado ayer (confirmado a las 03:58 UTC de ayer): la ventana dura de riesgo ALTO de 24 horas del titular original (21:36 UTC del 29) ya vencio hace mas de 3 horas segun el reloj. Sin noticias frescas no se puede confirmar si surgio algo nuevo desde entonces: el riesgo de fondo baja a MEDIO por la regla, no por certeza de que todo este tranquilo.",
-     "en": "Same fact already reported yesterday (confirmed at 03:58 UTC yesterday): the original headline's (21:36 UTC on the 29th) 24-hour hard HIGH-risk window expired over 3 hours ago by the clock. With no fresh news there is no way to confirm whether anything new broke since then: background risk drops to MEDIO by rule, not out of certainty that things are quiet."
+  "focus": {
+    "sym": "ETHUSDT",
+    "setup": {
+      "es": "Sin plan operable en este update de NY: el apagon ya lleva 33.5 horas, 13.5 mas que en el cierre de esta manana, y sigue sin una sola vela nueva en todo el bus (cripto y futuros). Ultimo precio conocido (05:07-05:15 UTC del 30 de diciembre): ETH ~1,550-1,560. Nada que citar sin datos frescos: esperar a que vuelva el feed en vivo antes de operar nada.",
+      "en": "No tradeable plan at this NY update: the outage is now 33.5 hours long, 13.5 more than this morning's close, and still not a single new candle anywhere on the bus (crypto or futures). Last known price (05:07-05:15 UTC on December 30): ETH ~1,550-1,560. Nothing to cite without fresh data: wait for the live feed to return before trading anything."
     }
-   },
-   {
-    "theme": "fed",
-    "headline": "FOMC Meeting Minutes",
-    "source": "calendar snapshot",
-    "ageH": 6.3,
-    "note": {
-     "es": "Minuta de la Fed de ayer a las 19:00 UTC, dentro de la vigencia del plan de ayer: ya quedo atras sin poder confirmar si disparo algo, por falta de dato fresco.",
-     "en": "Yesterday's Fed minutes at 19:00 UTC, inside yesterday's plan window: already behind us with no way to confirm whether it moved anything, for lack of fresh data."
-    }
-   }
-  ],
-  "note": {
-   "es": "Todo el contexto de arriba es del snapshot congelado de las 05:15 UTC de ayer (~20 horas), el mismo que ya uso la ny de ayer: miedo extremo sin cambio conocido (10/100), volatilidad implicita casi plana en el ultimo dato (66.89), prima de Coinbase en venta en las dos monedas. Vencimientos de opciones de ayer ya vencieron segun el ultimo dato; no hay forma de saber si hay uno nuevo hoy. Flujos de ETF siguen sin datos (fuente caida, error 404). Nada de esto se pudo refrescar en las ultimas ~11 horas.",
-   "en": "All the context above is from yesterday's frozen 05:15 UTC snapshot (~20 hours old), the same one yesterday's ny run already used: extreme fear unchanged as far as known (10/100), implied volatility nearly flat in the last reading (66.89), Coinbase premium in sell territory on both coins. Yesterday's options expiries already passed per the last data point; there is no way to know if there is a new one today. ETF flows still have no data (source down, 404 error). None of this could be refreshed over the last ~11 hours."
-  }
- },
- "personal": {
-  "patternId": "se-me-escapa",
-  "note": {
-   "es": "Veinte horas sin dato en vivo y el precio ya se movio desde el ultimo nivel conocido: cuando vuelva el feed, si ETH o BTC ya estan lejos de los niveles de ayer, eso no es una señal para perseguir, es la señal de esperar el siguiente nivel limpio con gatillo.",
-   "en": "Twenty hours with no live data and price has already moved from the last known level: when the feed comes back, if ETH or BTC are already far from yesterday's levels, that is not a signal to chase, it is the signal to wait for the next clean level with a trigger."
   },
-  "capLine": {
-   "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
-   "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+  "riskWindow": null,
+  "cryptoContext": {
+    "risk": "MEDIO",
+    "deriv": {
+      "es": "A las 05:15 UTC de ayer (~20 horas, ultimo dato): fondeo neutral en las dos monedas (ETH 0.0027% cada 8 horas, BTC 0.0058%), sin carga de ningun lado. Interes abierto cayendo en las dos (ETH -2.25%, BTC -1.23% en 24 horas), el rebote de entonces fue por cierre de cortos, no compra nueva. Liquidaciones de esas ~14 horas mas repartidas (ETH 61% largas, BTC 51% largas). Sin dato fresco desde entonces.",
+      "en": "As of 05:15 UTC yesterday (~20 hours, last data point): funding neutral on both coins (ETH 0.0027% per 8h, BTC 0.0058%), no side crowded. Open interest falling on both (ETH -2.25%, BTC -1.23% over 24h), the bounce back then came from short covering, not fresh buying. Liquidations over those ~14 hours more balanced (ETH 61% long, BTC 51% long). No fresh data since then."
+    },
+    "dvol": 66.89,
+    "fearGreed": 10,
+    "cmeGap": null,
+    "ethBtc24hPct": 0.26,
+    "flowCtx": {
+      "ETHUSDT": {
+        "liq": "mixed",
+        "cbp": "sell"
+      },
+      "BTCUSDT": {
+        "liq": "mixed",
+        "cbp": "sell"
+      },
+      "etf": null,
+      "expiry": "none"
+    },
+    "drivers": [
+      {
+        "theme": "hack",
+        "headline": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+        "source": "multiple",
+        "ageH": 27.7,
+        "note": {
+          "es": "Mismo hecho ya reportado ayer (confirmado a las 03:58 UTC de ayer): la ventana dura de riesgo ALTO de 24 horas del titular original (21:36 UTC del 29) ya vencio hace mas de 3 horas segun el reloj. Sin noticias frescas no se puede confirmar si surgio algo nuevo desde entonces: el riesgo de fondo baja a MEDIO por la regla, no por certeza de que todo este tranquilo.",
+          "en": "Same fact already reported yesterday (confirmed at 03:58 UTC yesterday): the original headline's (21:36 UTC on the 29th) 24-hour hard HIGH-risk window expired over 3 hours ago by the clock. With no fresh news there is no way to confirm whether anything new broke since then: background risk drops to MEDIO by rule, not out of certainty that things are quiet."
+        }
+      },
+      {
+        "theme": "fed",
+        "headline": "FOMC Meeting Minutes",
+        "source": "calendar snapshot",
+        "ageH": 6.3,
+        "note": {
+          "es": "Minuta de la Fed de ayer a las 19:00 UTC, dentro de la vigencia del plan de ayer: ya quedo atras sin poder confirmar si disparo algo, por falta de dato fresco.",
+          "en": "Yesterday's Fed minutes at 19:00 UTC, inside yesterday's plan window: already behind us with no way to confirm whether it moved anything, for lack of fresh data."
+        }
+      }
+    ],
+    "note": {
+      "es": "Todo el contexto de arriba sigue siendo el snapshot congelado de las 05:15 UTC del 30 de diciembre, ahora ~33.5 horas (sin cambio desde el cierre de esta manana): miedo extremo sin confirmar si cambio (10/100), volatilidad implicita en el ultimo dato (66.89), prima de Coinbase en venta en las dos monedas. Flujos de ETF siguen sin datos (fuente caida). Nada de esto se pudo refrescar en esta corrida tampoco.",
+      "en": "All the context above is still the frozen 05:15 UTC snapshot from December 30, now ~33.5 hours old (unchanged since this morning's close): extreme fear unconfirmed either way (10/100), implied volatility at the last reading (66.89), Coinbase premium in sell territory on both coins. ETF flows still have no data (source down). None of this could be refreshed on this run either."
+    }
+  },
+  "personal": {
+    "patternId": "se-me-escapa",
+    "note": {
+      "es": "Veinte horas sin dato en vivo y el precio ya se movio desde el ultimo nivel conocido: cuando vuelva el feed, si ETH o BTC ya estan lejos de los niveles de ayer, eso no es una señal para perseguir, es la señal de esperar el siguiente nivel limpio con gatillo.",
+      "en": "Twenty hours with no live data and price has already moved from the last known level: when the feed comes back, if ETH or BTC are already far from yesterday's levels, that is not a signal to chase, it is the signal to wait for the next clean level with a trigger."
+    },
+    "capLine": {
+      "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
+      "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+    }
+  },
+  "instruments": {},
+  "graded": {
+    "plan": "2026-12-30",
+    "line": {
+      "es": "El 30 de diciembre el sesgo automatico de 24 horas fallo en las dos monedas en el close (ETH SHORT con el precio 12.79 puntos en contra, BTC SHORT con 105.34 en contra): el dia giro al alza. Las ocho predicciones de texto (las mismas en close y ny, la ny no re-deriva) no se pudieron resolver: las velas de respaldo solo cubren unas 4 de las 14.5 horas que pedia el resolveAt de las 14:45 UTC, asi que quedan sin resolver, no falladas. Zonas del close: las dos ventas A+ (fade_vah de ETH y BTC) y la compra B de ETH (bounce_val) quedaron sin tocar en la ventana parcial; la compra B de BTC (bounce_val) se toco y rompio sin reclamar. La ny no tuvo ni una vela dentro de su propia ventana: sus cuatro zonas (las mismas del close) quedan sin poder calificarse, no sin tocar.",
+      "en": "On December 30 the automatic 24h bias failed on both coins at the close (ETH SHORT with price 12.79 points against it, BTC SHORT with 105.34 against it): the day turned higher. All eight text predictions (the same in close and ny, ny does not re-derive) could not be resolved: the backup candles only cover about 4 of the 14.5 hours the 14:45 UTC resolveAt needed, so they stay unresolved, not failed. Close zones: both A+ sells (ETH and BTC fade_vah) and ETH's B buy (bounce_val) went untouched within the partial window; BTC's B buy (bounce_val) was touched and broke through without reclaiming. The ny run had not a single candle inside its own window: its four zones (same as the close) could not be graded at all, not simply untouched."
+    }
+  },
+  "updated": {
+    "es": "Sin cambios materiales desde el cierre de hoy (2026-12-31 close, 01:20 UTC): el apagon del bus sigue igual, ahora 13.5 horas mas largo (33.5 horas en total), sin una sola vela nueva en cripto ni en futuros. No se pudo leer la apertura de NY (08:30 CT) de NQ/ES ni si ETH acompaño o diverge, ni refrescar titulares, shock o contexto fuera del grafico: todo viene del mismo snapshot. instruments sigue vacio, focus sigue sin plan operable. Nada que re-evaluar sin datos nuevos.",
+    "en": "No material change since today's close (2026-12-31 close, 01:20 UTC): the bus outage is unchanged, now 13.5 hours longer (33.5 hours total), with not one new candle in crypto or futures. Could not read the NY open (08:30 CT) for NQ/ES or whether ETH followed or diverged, nor refresh headlines, shock or off-chart context: everything comes from the same snapshot. instruments is still empty, focus still has no tradeable plan. Nothing to re-evaluate without fresh data."
   }
- },
- "instruments": {},
- "graded": {
-  "plan": "2026-12-30",
-  "line": {
-   "es": "El 30 de diciembre el sesgo automatico de 24 horas fallo en las dos monedas en el close (ETH SHORT con el precio 12.79 puntos en contra, BTC SHORT con 105.34 en contra): el dia giro al alza. Las ocho predicciones de texto (las mismas en close y ny, la ny no re-deriva) no se pudieron resolver: las velas de respaldo solo cubren unas 4 de las 14.5 horas que pedia el resolveAt de las 14:45 UTC, asi que quedan sin resolver, no falladas. Zonas del close: las dos ventas A+ (fade_vah de ETH y BTC) y la compra B de ETH (bounce_val) quedaron sin tocar en la ventana parcial; la compra B de BTC (bounce_val) se toco y rompio sin reclamar. La ny no tuvo ni una vela dentro de su propia ventana: sus cuatro zonas (las mismas del close) quedan sin poder calificarse, no sin tocar.",
-   "en": "On December 30 the automatic 24h bias failed on both coins at the close (ETH SHORT with price 12.79 points against it, BTC SHORT with 105.34 against it): the day turned higher. All eight text predictions (the same in close and ny, ny does not re-derive) could not be resolved: the backup candles only cover about 4 of the 14.5 hours the 14:45 UTC resolveAt needed, so they stay unresolved, not failed. Close zones: both A+ sells (ETH and BTC fade_vah) and ETH's B buy (bounce_val) went untouched within the partial window; BTC's B buy (bounce_val) was touched and broke through without reclaiming. The ny run had not a single candle inside its own window: its four zones (same as the close) could not be graded at all, not simply untouched."
-  }
- },
- "updated": null
 }
